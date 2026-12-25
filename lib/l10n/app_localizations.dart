@@ -1432,6 +1432,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pause'**
   String get pause;
+
+  /// No description provided for @addItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItem;
+
+  /// No description provided for @editItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get editItem;
+
+  /// No description provided for @itemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get itemName;
+
+  /// No description provided for @automatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get automatic;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @removeTicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ticked items'**
+  String get removeTicked;
+
+  /// No description provided for @clearList.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the list'**
+  String get clearList;
+
+  /// No description provided for @clearListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the list?'**
+  String get clearListTitle;
+
+  /// No description provided for @clearListMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All items will be removed from the shopping list.'**
+  String get clearListMessage;
+
+  /// No description provided for @inTheBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'In the basket'**
+  String get inTheBasket;
+
+  /// No description provided for @actionsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String actionsFor(String name);
+
+  /// No description provided for @addToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shopping list'**
+  String get addToList;
+
+  /// No description provided for @addToListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick what you already have at home.'**
+  String get addToListHint;
+
+  /// No description provided for @addCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 item} other{Add {count} items}}'**
+  String addCount(int count);
+
+  /// No description provided for @addedToList.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item added to the shopping list.} other{{count} items added to the shopping list.}}'**
+  String addedToList(int count);
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @backupMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup'**
+  String get backupMake;
+
+  /// No description provided for @backupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves everything in one file. Keep it somewhere other than this phone.'**
+  String get backupHint;
+
+  /// No description provided for @backupWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The file contains all your recipes, photos and videos, and is not protected by a password. Videos may show where they were recorded.'**
+  String get backupWarning;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @backupBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the backup…'**
+  String get backupBusy;
+
+  /// No description provided for @backupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved.'**
+  String get backupDone;
+
+  /// No description provided for @backupDoneMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Backup saved. 1 photo or video was missing and is not in it.} other{Backup saved. {count} photos or videos were missing and are not in it.}}'**
+  String backupDoneMissing(int count);
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved. Check that there is enough free space.'**
+  String get backupFailed;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get restore;
+
+  /// No description provided for @restoreChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the backup…'**
+  String get restoreChecking;
+
+  /// No description provided for @restoreInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is damaged or is not a Recipe Flow backup. Nothing was changed.'**
+  String get restoreInvalid;
+
+  /// No description provided for @restoreNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of Recipe Flow. Update the app first.'**
+  String get restoreNewer;
+
+  /// No description provided for @restoreNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be read. Check that there is enough free space.'**
+  String get restoreNoSpace;
+
+  /// No description provided for @restoreBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get restoreBusy;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring failed. Nothing was changed.'**
+  String get restoreFailed;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup has been restored.'**
+  String get restoreDone;
+
+  /// No description provided for @backupFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup of {date}'**
+  String backupFrom(String date);
+
+  /// No description provided for @recipeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recipe} other{{count} recipes}}'**
+  String recipeCount(int count);
+
+  /// No description provided for @mediaCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo or video} other{{count} photos and videos}}'**
+  String mediaCount(int count);
+
+  /// No description provided for @missingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo or video was missing when it was made} other{{count} photos or videos were missing when it was made}}'**
+  String missingCount(int count);
+
+  /// No description provided for @restoreHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How to restore'**
+  String get restoreHow;
+
+  /// No description provided for @mergeOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my recipes'**
+  String get mergeOption;
+
+  /// No description provided for @mergeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps what is on this phone and adds what is missing.'**
+  String get mergeHint;
+
+  /// No description provided for @replaceOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace everything'**
+  String get replaceOption;
+
+  /// No description provided for @replaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes what is on this phone and puts the backup in its place.'**
+  String get replaceHint;
+
+  /// No description provided for @replaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace everything?'**
+  String get replaceTitle;
+
+  /// No description provided for @replaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All recipes, photos, videos, cooking history and the shopping list on this phone are deleted. This cannot be undone.'**
+  String get replaceMessage;
+
+  /// No description provided for @replaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceAll;
+
+  /// No description provided for @conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recipe is different in the backup} other{{count} recipes are different in the backup}}'**
+  String conflicts(int count);
+
+  /// No description provided for @keepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the one on this phone'**
+  String get keepMine;
+
+  /// No description provided for @useBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the one from the backup'**
+  String get useBackup;
+
+  /// No description provided for @keepBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both'**
+  String get keepBoth;
 }
 
 class _AppLocalizationsDelegate

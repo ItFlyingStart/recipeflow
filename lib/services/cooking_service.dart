@@ -122,20 +122,20 @@ class CookingService with WidgetsBindingObserver {
 
   Future<void> remove(CookingTimer timer) async {
     await _repository.deleteTimer(timer);
-    await _forget([timer]);
+    await forget([timer]);
   }
 
   /// Starts cooking, which stops any other session.
   Future<void> startSession(Recipe recipe, {double? portions}) async {
     final timers = await _repository.timers();
     await _repository.start(recipe, portions: portions);
-    await _forget(timers);
+    await forget(timers);
   }
 
   Future<void> stopSession(CookingSession session) async {
     final timers = await _repository.timers();
     await _repository.stop(session.id);
-    await _forget(timers);
+    await forget(timers);
   }
 
   Future<void> completeSession(
@@ -145,7 +145,7 @@ class CookingService with WidgetsBindingObserver {
   }) async {
     final timers = await _repository.timers();
     await _repository.complete(session.id, rating: rating, notes: notes);
-    await _forget(timers);
+    await forget(timers);
   }
 
   /// Runs [delete], which deletes a recipe, and then drops its timers.
@@ -155,10 +155,13 @@ class CookingService with WidgetsBindingObserver {
   ) async {
     final timers = await _repository.timersOfRecipe(recipeId);
     await delete();
-    await _forget(timers);
+    await forget(timers);
   }
 
-  Future<void> _forget(List<CookingTimer> timers) async {
+  Future<List<CookingTimer>> runningTimers() => _repository.timers();
+
+  /// Drops notifications and messages of [timers], which no longer exist.
+  Future<void> forget(List<CookingTimer> timers) async {
     final ids = {for (final t in timers) t.id};
     if (ringing.value.any((t) => ids.contains(t.id))) {
       ringing.value = [

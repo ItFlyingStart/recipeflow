@@ -790,4 +790,219 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pause => 'Pause';
+
+  @override
+  String get addItem => 'Add item';
+
+  @override
+  String get editItem => 'Edit item';
+
+  @override
+  String get itemName => 'Item';
+
+  @override
+  String get automatic => 'Automatic';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get removeTicked => 'Remove ticked items';
+
+  @override
+  String get clearList => 'Clear the list';
+
+  @override
+  String get clearListTitle => 'Clear the list?';
+
+  @override
+  String get clearListMessage =>
+      'All items will be removed from the shopping list.';
+
+  @override
+  String get inTheBasket => 'In the basket';
+
+  @override
+  String actionsFor(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get addToList => 'Add to shopping list';
+
+  @override
+  String get addToListHint => 'Untick what you already have at home.';
+
+  @override
+  String addCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count items',
+      one: 'Add 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addedToList(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added to the shopping list.',
+      one: '1 item added to the shopping list.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backup => 'Backup';
+
+  @override
+  String get backupMake => 'Make a backup';
+
+  @override
+  String get backupHint =>
+      'Saves everything in one file. Keep it somewhere other than this phone.';
+
+  @override
+  String get backupWarning =>
+      'The file contains all your recipes, photos and videos, and is not protected by a password. Videos may show where they were recorded.';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get backupBusy => 'Making the backup…';
+
+  @override
+  String get backupDone => 'Backup saved.';
+
+  @override
+  String backupDoneMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Backup saved. $count photos or videos were missing and are not in it.',
+      one: 'Backup saved. 1 photo or video was missing and is not in it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupFailed =>
+      'The backup could not be saved. Check that there is enough free space.';
+
+  @override
+  String get restore => 'Restore a backup';
+
+  @override
+  String get restoreChecking => 'Checking the backup…';
+
+  @override
+  String get restoreInvalid =>
+      'This file is damaged or is not a Recipe Flow backup. Nothing was changed.';
+
+  @override
+  String get restoreNewer =>
+      'This backup was made by a newer version of Recipe Flow. Update the app first.';
+
+  @override
+  String get restoreNoSpace =>
+      'The backup could not be read. Check that there is enough free space.';
+
+  @override
+  String get restoreBusy => 'Restoring…';
+
+  @override
+  String get restoreFailed => 'Restoring failed. Nothing was changed.';
+
+  @override
+  String get restoreDone => 'The backup has been restored.';
+
+  @override
+  String backupFrom(String date) {
+    return 'Backup of $date';
+  }
+
+  @override
+  String recipeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recipes',
+      one: '1 recipe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos and videos',
+      one: '1 photo or video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String missingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos or videos were missing when it was made',
+      one: '1 photo or video was missing when it was made',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreHow => 'How to restore';
+
+  @override
+  String get mergeOption => 'Add to my recipes';
+
+  @override
+  String get mergeHint =>
+      'Keeps what is on this phone and adds what is missing.';
+
+  @override
+  String get replaceOption => 'Replace everything';
+
+  @override
+  String get replaceHint =>
+      'Deletes what is on this phone and puts the backup in its place.';
+
+  @override
+  String get replaceTitle => 'Replace everything?';
+
+  @override
+  String get replaceMessage =>
+      'All recipes, photos, videos, cooking history and the shopping list on this phone are deleted. This cannot be undone.';
+
+  @override
+  String get replaceAll => 'Replace';
+
+  @override
+  String conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recipes are different in the backup',
+      one: '1 recipe is different in the backup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keepMine => 'Keep the one on this phone';
+
+  @override
+  String get useBackup => 'Use the one from the backup';
+
+  @override
+  String get keepBoth => 'Keep both';
 }

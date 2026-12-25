@@ -3,14 +3,21 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:recipeflow/data/backup_format.dart';
 import 'package:recipeflow/data/recipe_repository.dart';
 import 'package:recipeflow/data/settings_repository.dart';
+import 'package:recipeflow/data/shopping_repository.dart';
 import 'package:recipeflow/domain/app_settings.dart';
 import 'package:recipeflow/domain/recipe.dart';
+import 'package:recipeflow/domain/shopping.dart';
+import 'package:recipeflow/features/backup/restore_page.dart';
 import 'package:recipeflow/features/cooking/cooking_screen.dart';
 import 'package:recipeflow/features/cooking/timer_alarm.dart';
 import 'package:recipeflow/features/editor/editor_screen.dart';
 import 'package:recipeflow/features/editor/part_pages.dart';
+import 'package:recipeflow/features/recipe/recipe_screen.dart';
+import 'package:recipeflow/features/shopping/add_ingredients_page.dart';
+import 'package:recipeflow/services/backup_service.dart';
 
 import '../support.dart';
 
@@ -57,6 +64,20 @@ void main() {
                 ),
                 isNew: true,
               );
+            }
+            if (filled) {
+              final recipe = fullRecipe();
+              await ShoppingRepository(db).addAll([
+                for (final i in itemsFor(recipe, recipe.ingredients, language))
+                  ShoppingItem(
+                    name: i.name,
+                    quantity: i.quantity,
+                    unit: i.unit,
+                    freeText: i.freeText,
+                    aisle: i.aisle,
+                    checked: i.quantity == null,
+                  ),
+              ]);
             }
             await pumpApp(tester, db);
             Future<void> check(String screen) async {
@@ -144,6 +165,8 @@ void main() {
               return;
             }
             await checkAll('home');
+            await openTab(Icons.shopping_basket_outlined);
+            await checkAll('shopping list');
             await openTab(Icons.menu_book_outlined);
             await checkAll('library');
 
@@ -182,6 +205,33 @@ void main() {
             await tester.pumpAndSettle();
             router.pop();
             await tester.pumpAndSettle();
+            final navigator = Navigator.of(
+              tester.element(find.byType(RecipeScreen)),
+            );
+            for (final page in [
+              AddIngredientsPage(recipe: fullRecipe()),
+              RestorePage(
+                backup: PreparedBackup(
+                  contents: BackupContents(
+                    createdAt: DateTime(2026),
+                    recipes: [fullRecipe()],
+                    drafts: [],
+                    sessions: [],
+                    shopping: [],
+                    settings: const AppSettings(),
+                  ),
+                  conflicts: 2,
+                ),
+              ),
+            ]) {
+              unawaited(
+                navigator.push(MaterialPageRoute<void>(builder: (_) => page)),
+              );
+              await tester.pumpAndSettle();
+              await checkAll('${page.runtimeType}');
+              navigator.pop();
+              await tester.pumpAndSettle();
+            }
             unawaited(router.push('/edit/$id'));
             await tester.pumpAndSettle();
             await checkAll('editor');

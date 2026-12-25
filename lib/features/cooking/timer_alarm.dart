@@ -25,7 +25,7 @@ class _TimerAlarmState extends ConsumerState<TimerAlarm> {
   void initState() {
     super.initState();
     unawaited(ref.read(notificationsProvider).listen(_openCooking));
-    unawaited(ref.read(mediaCleanUpProvider)());
+    unawaited(ref.read(startUpProvider)());
   }
 
   void _openCooking() {

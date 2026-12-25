@@ -18,6 +18,7 @@ import '../../domain/cooking.dart';
 import '../../domain/links.dart';
 import '../../domain/quantity.dart';
 import '../../domain/recipe.dart';
+import '../shopping/add_ingredients_page.dart';
 
 class RecipeScreen extends ConsumerStatefulWidget {
   const RecipeScreen({required this.id, super.key});
@@ -356,6 +357,21 @@ class _RecipeView extends StatelessWidget {
           ingredient: ingredient,
           recipe: recipe,
           portions: wanted,
+        ),
+      if (recipe.ingredients.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                fullscreenDialog: true,
+                builder: (_) =>
+                    AddIngredientsPage(recipe: recipe, portions: wanted),
+              ),
+            ),
+            icon: const Icon(Icons.add_shopping_cart),
+            label: Text(l10n.addToList),
+          ),
         ),
     ];
   }

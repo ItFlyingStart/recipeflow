@@ -12,7 +12,13 @@ class SettingsRepository {
   final AppDatabase _db;
 
   /// Unknown or missing values fall back to the defaults.
-  Stream<AppSettings> watch() => _db.select(_db.settings).watch().map((rows) {
+  Stream<AppSettings> watch() =>
+      _db.select(_db.settings).watch().map(_settings);
+
+  Future<AppSettings> load() async =>
+      _settings(await _db.select(_db.settings).get());
+
+  static AppSettings _settings(List<Setting> rows) {
     final values = {for (final row in rows) row.key: row.value};
     final language = values[_language];
     return AppSettings(
@@ -24,7 +30,7 @@ class SettingsRepository {
       textSize:
           TextSize.values.asNameMap()[values[_textSize]] ?? TextSize.device,
     );
-  });
+  }
 
   /// Null follows the device language.
   Future<void> setLanguage(String? languageCode) =>

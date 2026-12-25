@@ -1,15 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../data/backup_repository.dart';
 import '../data/cooking_repository.dart';
 import '../data/database.dart';
 import '../data/open_database.dart';
 import '../data/recipe_repository.dart';
 import '../data/settings_repository.dart';
+import '../data/shopping_repository.dart';
 import '../domain/app_settings.dart';
 import '../domain/cooking.dart';
 import '../domain/library.dart';
 import '../domain/recipe.dart';
+import '../domain/shopping.dart';
+import '../services/backup_service.dart';
 import '../services/bell.dart';
 import '../services/cooking_service.dart';
 import '../services/media_picker.dart';
@@ -76,12 +81,49 @@ final cookingServiceProvider = Provider<CookingService>((ref) {
   return service;
 });
 
+final shoppingRepositoryProvider = Provider<ShoppingRepository>(
+  (ref) => ShoppingRepository(ref.watch(databaseProvider)),
+);
+
+final shoppingProvider = StreamProvider<List<ShoppingItem>>(
+  (ref) => ref.watch(shoppingRepositoryProvider).watch(),
+);
+
+/// Sends a text to another app.
+final shareTextProvider = Provider<Future<void> Function(String)>(
+  (ref) =>
+      (text) => SharePlus.instance.share(ShareParams(text: text)),
+);
+
 /// Set in `main`, because finding its folder takes a moment.
 final mediaStoreProvider = Provider<MediaStore>(
   (ref) => throw UnimplementedError(),
 );
 
 final mediaPickerProvider = Provider<MediaPicker>((ref) => DeviceMediaPicker());
+
+final backupServiceProvider = Provider<BackupService>(
+  (ref) => BackupService(
+    BackupRepository(ref.watch(databaseProvider)),
+    ref.watch(mediaStoreProvider),
+    ref.watch(cookingServiceProvider),
+    ref.watch(backupFilesProvider),
+  ),
+);
+
+final backupFilesProvider = Provider<BackupFiles>((ref) => DeviceBackupFiles());
+
+/// Deletes what an interrupted backup or edit left behind.
+final startUpProvider = Provider<Future<void> Function()>(
+  (ref) => () async {
+    try {
+      await ref.read(backupServiceProvider).discard();
+    } on Exception {
+      // Only costs storage; the next start tries again.
+    }
+    await ref.read(mediaCleanUpProvider)();
+  },
+);
 
 /// Deletes photos and videos that nothing uses any more.
 final mediaCleanUpProvider = Provider<Future<void> Function()>(

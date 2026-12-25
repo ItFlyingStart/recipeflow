@@ -427,5 +427,116 @@
         "type": "String"
       }
     }
-  }
+  },
+  "addItem": "Add item",
+  "editItem": "Edit item",
+  "itemName": "Item",
+  "automatic": "Automatic",
+  "share": "Share",
+  "removeTicked": "Remove ticked items",
+  "clearList": "Clear the list",
+  "clearListTitle": "Clear the list?",
+  "clearListMessage": "All items will be removed from the shopping list.",
+  "inTheBasket": "In the basket",
+  "actionsFor": "Actions for {name}",
+  "@actionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addToList": "Add to shopping list",
+  "addToListHint": "Untick what you already have at home.",
+  "addCount": "{count, plural, =1{Add 1 item} other{Add {count} items}}",
+  "@addCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addedToList": "{count, plural, =1{1 item added to the shopping list.} other{{count} items added to the shopping list.}}",
+  "@addedToList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backup": "Backup",
+  "backupMake": "Make a backup",
+  "backupHint": "Saves everything in one file. Keep it somewhere other than this phone.",
+  "backupWarning": "The file contains all your recipes, photos and videos, and is not protected by a password. Videos may show where they were recorded.",
+  "continueLabel": "Continue",
+  "backupBusy": "Making the backup…",
+  "backupDone": "Backup saved.",
+  "backupDoneMissing": "{count, plural, =1{Backup saved. 1 photo or video was missing and is not in it.} other{Backup saved. {count} photos or videos were missing and are not in it.}}",
+  "@backupDoneMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFailed": "The backup could not be saved. Check that there is enough free space.",
+  "restore": "Restore a backup",
+  "restoreChecking": "Checking the backup…",
+  "restoreInvalid": "This file is damaged or is not a Recipe Flow backup. Nothing was changed.",
+  "restoreNewer": "This backup was made by a newer version of Recipe Flow. Update the app first.",
+  "restoreNoSpace": "The backup could not be read. Check that there is enough free space.",
+  "restoreBusy": "Restoring…",
+  "restoreFailed": "Restoring failed. Nothing was changed.",
+  "restoreDone": "The backup has been restored.",
+  "backupFrom": "Backup of {date}",
+  "@backupFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCount": "{count, plural, =1{1 recipe} other{{count} recipes}}",
+  "@recipeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaCount": "{count, plural, =1{1 photo or video} other{{count} photos and videos}}",
+  "@mediaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missingCount": "{count, plural, =1{1 photo or video was missing when it was made} other{{count} photos or videos were missing when it was made}}",
+  "@missingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreHow": "How to restore",
+  "mergeOption": "Add to my recipes",
+  "mergeHint": "Keeps what is on this phone and adds what is missing.",
+  "replaceOption": "Replace everything",
+  "replaceHint": "Deletes what is on this phone and puts the backup in its place.",
+  "replaceTitle": "Replace everything?",
+  "replaceMessage": "All recipes, photos, videos, cooking history and the shopping list on this phone are deleted. This cannot be undone.",
+  "replaceAll": "Replace",
+  "conflicts": "{count, plural, =1{1 recipe is different in the backup} other{{count} recipes are different in the backup}}",
+  "@conflicts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "keepMine": "Keep the one on this phone",
+  "useBackup": "Use the one from the backup",
+  "keepBoth": "Keep both"
 }

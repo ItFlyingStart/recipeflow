@@ -791,4 +791,220 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pause => 'Pauzeren';
+
+  @override
+  String get addItem => 'Product toevoegen';
+
+  @override
+  String get editItem => 'Product bewerken';
+
+  @override
+  String get itemName => 'Product';
+
+  @override
+  String get automatic => 'Automatisch';
+
+  @override
+  String get share => 'Delen';
+
+  @override
+  String get removeTicked => 'Afgevinkte producten verwijderen';
+
+  @override
+  String get clearList => 'Lijst leegmaken';
+
+  @override
+  String get clearListTitle => 'De lijst leegmaken?';
+
+  @override
+  String get clearListMessage =>
+      'Alle producten worden van de boodschappenlijst verwijderd.';
+
+  @override
+  String get inTheBasket => 'In het mandje';
+
+  @override
+  String actionsFor(String name) {
+    return 'Acties voor $name';
+  }
+
+  @override
+  String get addToList => 'Op de boodschappenlijst';
+
+  @override
+  String get addToListHint => 'Haal het vinkje weg bij wat je al in huis hebt.';
+
+  @override
+  String addCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count producten toevoegen',
+      one: '1 product toevoegen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addedToList(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count producten op de boodschappenlijst gezet.',
+      one: '1 product op de boodschappenlijst gezet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backup => 'Back-up';
+
+  @override
+  String get backupMake => 'Back-up maken';
+
+  @override
+  String get backupHint =>
+      'Bewaart alles in één bestand. Zet het ergens anders dan op deze telefoon.';
+
+  @override
+  String get backupWarning =>
+      'Het bestand bevat al je recepten, foto\'s en video\'s en is niet beveiligd met een wachtwoord. In video\'s kan staan waar ze zijn opgenomen.';
+
+  @override
+  String get continueLabel => 'Doorgaan';
+
+  @override
+  String get backupBusy => 'Back-up maken…';
+
+  @override
+  String get backupDone => 'Back-up opgeslagen.';
+
+  @override
+  String backupDoneMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Back-up opgeslagen. $count foto\'\'s of video\'\'s ontbraken en zitten er niet in.',
+      one: 'Back-up opgeslagen. 1 foto of video ontbrak en zit er niet in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupFailed =>
+      'De back-up kon niet worden opgeslagen. Controleer of er genoeg vrije ruimte is.';
+
+  @override
+  String get restore => 'Back-up terugzetten';
+
+  @override
+  String get restoreChecking => 'Back-up controleren…';
+
+  @override
+  String get restoreInvalid =>
+      'Dit bestand is beschadigd of is geen back-up van Recipe Flow. Er is niets veranderd.';
+
+  @override
+  String get restoreNewer =>
+      'Deze back-up is gemaakt met een nieuwere versie van Recipe Flow. Werk eerst de app bij.';
+
+  @override
+  String get restoreNoSpace =>
+      'De back-up kon niet worden gelezen. Controleer of er genoeg vrije ruimte is.';
+
+  @override
+  String get restoreBusy => 'Terugzetten…';
+
+  @override
+  String get restoreFailed => 'Terugzetten is mislukt. Er is niets veranderd.';
+
+  @override
+  String get restoreDone => 'De back-up is teruggezet.';
+
+  @override
+  String backupFrom(String date) {
+    return 'Back-up van $date';
+  }
+
+  @override
+  String recipeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recepten',
+      one: '1 recept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'\'s en video\'\'s',
+      one: '1 foto of video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String missingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count foto\'\'s of video\'\'s ontbraken toen de back-up werd gemaakt',
+      one: '1 foto of video ontbrak toen de back-up werd gemaakt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreHow => 'Hoe terugzetten';
+
+  @override
+  String get mergeOption => 'Aan mijn recepten toevoegen';
+
+  @override
+  String get mergeHint =>
+      'Houdt wat op deze telefoon staat en vult aan wat ontbreekt.';
+
+  @override
+  String get replaceOption => 'Alles vervangen';
+
+  @override
+  String get replaceHint =>
+      'Verwijdert wat op deze telefoon staat en zet de back-up ervoor in de plaats.';
+
+  @override
+  String get replaceTitle => 'Alles vervangen?';
+
+  @override
+  String get replaceMessage =>
+      'Alle recepten, foto\'s, video\'s, kookgeschiedenis en de boodschappenlijst op deze telefoon worden verwijderd. Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get replaceAll => 'Vervangen';
+
+  @override
+  String conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recepten zijn anders in de back-up',
+      one: '1 recept is anders in de back-up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keepMine => 'Dat van deze telefoon houden';
+
+  @override
+  String get useBackup => 'Dat uit de back-up gebruiken';
+
+  @override
+  String get keepBoth => 'Allebei houden';
 }

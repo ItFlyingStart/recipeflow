@@ -14,6 +14,7 @@ import 'package:recipeflow/app/providers.dart';
 import 'package:recipeflow/data/database.dart';
 import 'package:recipeflow/domain/recipe.dart';
 import 'package:recipeflow/domain/recipe_types.dart';
+import 'package:recipeflow/services/backup_service.dart';
 import 'package:recipeflow/services/bell.dart';
 import 'package:recipeflow/services/media_picker.dart';
 import 'package:recipeflow/services/media_store.dart';
@@ -41,6 +42,7 @@ Future<void> pumpApp(
   ScreenLock? screenLock,
   MediaStore? mediaStore,
   MediaPicker? mediaPicker,
+  BackupFiles? backupFiles,
   List<Override> overrides = const [],
 }) async {
   if (tester.view.devicePixelRatio != 1) {
@@ -60,6 +62,7 @@ Future<void> pumpApp(
         screenLockProvider.overrideWithValue(screenLock ?? FakeScreenLock()),
         mediaStoreProvider.overrideWithValue(mediaStore ?? FakeMediaStore()),
         mediaPickerProvider.overrideWithValue(mediaPicker ?? FakeMediaPicker()),
+        backupFilesProvider.overrideWithValue(backupFiles ?? FakeBackupFiles()),
         ...overrides,
       ],
       child: const RecipeFlowApp(),
@@ -144,6 +147,24 @@ class FakeMediaStore extends MediaStore {
   @override
   Future<void> cleanUp(Set<String> used) async =>
       files.removeWhere((name) => !used.contains(name));
+}
+
+class FakeBackupFiles implements BackupFiles {
+  /// The last saved backup, which is also the one that opens next.
+  List<int>? bytes;
+
+  @override
+  Future<bool> save(File backup, String name) async {
+    bytes = backup.readAsBytesSync();
+    return true;
+  }
+
+  @override
+  Future<bool> open(File target) async {
+    if (bytes == null) return false;
+    target.writeAsBytesSync(bytes!);
+    return true;
+  }
 }
 
 class FakeMediaPicker implements MediaPicker {
