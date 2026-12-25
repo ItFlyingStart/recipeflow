@@ -1,0 +1,34 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/home/home_screen.dart';
+import '../features/library/library_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/shopping/shopping_screen.dart';
+import 'shell.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = GoRouter(
+    routes: [
+      // The order matches the destinations in Shell.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => Shell(shell: shell),
+        branches: [
+          for (final (path, screen) in const [
+            ('/', HomeScreen()),
+            ('/recipes', LibraryScreen()),
+            ('/shopping', ShoppingScreen()),
+            ('/settings', SettingsScreen()),
+          ])
+            StatefulShellBranch(
+              routes: [
+                GoRoute(path: path, builder: (context, state) => screen),
+              ],
+            ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

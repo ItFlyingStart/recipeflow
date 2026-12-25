@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "recipe": {
+    "id": "example-tomato-pasta",
+    "originalLocale": "en",
+    "title": {
+      "en": "Tomato pasta",
+      "nl": "Tomatenpasta"
+    },
+    "description": {
+      "en": "Simple weeknight pasta.",
+      "nl": "Eenvoudige pasta voor doordeweeks."
+    },
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "category": "dinner",
+    "ingredients": [
+      {
+        "id": "i1",
+        "name": {
+          "en": "Pasta",
+          "nl": "Pasta"
+        },
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "id": "i2",
+        "name": {
+          "en": "Tomatoes",
+          "nl": "Tomaten"
+        },
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "id": "i3",
+        "name": {
+          "en": "Olive oil",
+          "nl": "Olijfolie"
+        },
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "checklist": [
+      {
+        "en": "Prepare a pot and pan",
+        "nl": "Zet een kookpan en koekenpan klaar"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": {
+          "en": "Prepare the tomatoes",
+          "nl": "Bereid de tomaten voor"
+        },
+        "instruction": {
+          "en": "Chop the tomatoes.",
+          "nl": "Snijd de tomaten."
+        },
+        "ingredientIds": [
+          "i2"
+        ]
+      },
+      {
+        "order": 2,
+        "title": {
+          "en": "Cook the pasta",
+          "nl": "Kook de pasta"
+        },
+        "instruction": {
+          "en": "Cook according to the package instructions.",
+          "nl": "Kook volgens de aanwijzingen op de verpakking."
+        },
+        "ingredientIds": [
+          "i1"
+        ]
+      },
+      {
+        "order": 3,
+        "title": {
+          "en": "Make the sauce",
+          "nl": "Maak de saus"
+        },
+        "instruction": {
+          "en": "Heat the oil, add tomatoes and simmer until softened. Toss with pasta.",
+          "nl": "Verhit de olie, voeg tomaten toe en laat zacht worden. Meng met de pasta."
+        },
+        "ingredientIds": [
+          "i1",
+          "i2",
+          "i3"
+        ]
+      }
+    ]
+  }
+}

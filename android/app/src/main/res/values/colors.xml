@@ -1,0 +1,4 @@
+<resources>
+    <!-- Matches the page colour of the app, so starting up does not flash. -->
+    <color name="launch_background">#FAF6EF</color>
+</resources>

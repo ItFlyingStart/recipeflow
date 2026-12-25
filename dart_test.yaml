@@ -1,0 +1,2 @@
+# A test that waits for something that never happens fails quickly.
+timeout: 60s
