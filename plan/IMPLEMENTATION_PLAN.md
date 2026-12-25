@@ -8,7 +8,19 @@ Written 2026-12-25. Source: the specification in `plan/RecipeFlow-Package/`.
 
 **Name:** the app is called **Recipe Flow**, with a space, everywhere a user sees it. `recipeflow` is only the technical name (repo, Dart package, file names). The specification's spelling "RecipeFlow" is outdated.
 
-## 1. What I checked
+## Status
+
+M1 to M6 are built. M7 is done as far as an emulator allows. Still open, on a real phone with a build signed with the owner's key:
+
+- [ ] Take a photo and a video with the camera
+- [ ] A timer with the screen off, with battery saver on, and after a restart of the phone
+- [ ] Listen to the bell, and walk through the app with TalkBack
+- [ ] Save a backup to Google Drive and restore it
+- [ ] Scroll through a large library (1,000 recipes are only tested without a screen)
+
+The empty screens and category pictures were made with ComfyUI instead of Blender, with one style for the whole set.
+
+## 1. What I checked before starting
 
 | Check | Result |
 |---|---|
@@ -19,8 +31,6 @@ Written 2026-12-25. Source: the specification in `plan/RecipeFlow-Package/`.
 | Blender | 5.3.1 installed |
 | ComfyUI | Installed with Krea 2 Turbo and BiRefNet, but not running during this check |
 | ArtCraft | VectorCraft's command line works; PhotoCraft and FigCraft are installed |
-
-No artwork has been made yet, and nothing has run on an emulator or phone.
 
 ## 2. Gaps in the specification, and how I fill them
 
@@ -157,8 +167,8 @@ No accounts, analytics or internet permission in the release build. Android clou
 |---|---|---|
 | Covers for the sample recipes | 6 | ComfyUI, Krea 2 Turbo |
 | Step pictures for the main sample recipe | 3 | ComfyUI, checked by eye for correct cooking |
-| Empty screens: no recipes, no results, no shopping list, no history | 4 | Blender: cookbook, spoon, pan and basket, with one shared camera and light |
-| Default cover for recipes without a photo | 1 per category | Blender, same set |
+| Empty screens: no recipes, no results, no shopping list, nothing cooking | 4 | ComfyUI, one shared 3D style |
+| Default cover for recipes without a photo | 1 per category | ComfyUI, same style |
 | App icon and splash: open cookbook with steam | 1 set | VectorCraft (SVG) |
 | Store banner and framed screenshots, only if publishing | 1 + about 5 | FigCraft |
 
