@@ -64,7 +64,7 @@ class RecipeCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  RecipePicture(category: recipe.category),
+                  RecipePicture(category: recipe.category, cover: recipe.cover),
                   if (recipe.favourite)
                     Positioned(
                       top: 8,

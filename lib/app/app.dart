@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/app_settings.dart';
+import '../features/cooking/timer_alarm.dart';
 import '../l10n/app_localizations.dart';
 import 'providers.dart';
 import 'router.dart';
@@ -39,7 +40,7 @@ class RecipeFlowApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => _TextSize(
         size: settings.textSize,
-        child: _DamagedDataNotice(child: child!),
+        child: _DamagedDataNotice(child: TimerAlarm(child: child!)),
       ),
     );
   }

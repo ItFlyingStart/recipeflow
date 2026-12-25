@@ -1173,7 +1173,7 @@
           {
             "name": "end_at",
             "getter_name": "endAt",
-            "moor_type": "dateTime",
+            "moor_type": "int",
             "nullable": true,
             "customConstraints": null,
             "default_dart": null,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/recipe_types.dart';
+import 'media_view.dart';
 
 IconData categoryIcon(Category? category) => switch (category) {
   Category.breakfast => Icons.free_breakfast_outlined,
@@ -17,23 +18,37 @@ IconData categoryIcon(Category? category) => switch (category) {
 
 /// The cover of a recipe, or a quiet placeholder.
 class RecipePicture extends StatelessWidget {
-  const RecipePicture({required this.category, super.key});
+  const RecipePicture({required this.category, required this.cover, super.key});
+
+  final Category? category;
+
+  /// Name of the photo, if there is one.
+  final String? cover;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: switch (cover) {
+      null => CategoryPicture(category: category),
+      final name => StoredPhoto(
+        name: name,
+        missing: CategoryPicture(category: category),
+      ),
+    },
+  );
+}
+
+class CategoryPicture extends StatelessWidget {
+  const CategoryPicture({required this.category, super.key});
 
   final Category? category;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: ColoredBox(
-        color: colors.surfaceContainerHighest,
-        child: Center(
-          child: Icon(
-            categoryIcon(category),
-            size: 56,
-            color: colors.secondary,
-          ),
-        ),
+    return ColoredBox(
+      color: colors.surfaceContainerHighest,
+      child: Center(
+        child: Icon(categoryIcon(category), size: 56, color: colors.secondary),
       ),
     );
   }

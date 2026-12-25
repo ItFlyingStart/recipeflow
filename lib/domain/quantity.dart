@@ -66,3 +66,10 @@ double? _divide(String a, String b) {
   final (x, y) = (int.tryParse(a), int.tryParse(b));
   return x == null || y == null || x == 0 || y == 0 ? null : x / y;
 }
+
+/// Reads a timer of at least a second and at most a day.
+Duration? parseTimerMinutes(String text) {
+  final minutes = parseQuantity(text);
+  if (minutes == null || minutes * 60 < 1 || minutes > 1440) return null;
+  return Duration(seconds: (minutes * 60).round());
+}

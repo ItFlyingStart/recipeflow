@@ -191,7 +191,7 @@
       }
     }
   },
-  "source": "Source",
+  "source": "Source: {site}",
   "moreActions": "More actions",
   "duplicate": "Duplicate",
   "copyOf": "{title} (copy)",
@@ -261,5 +261,171 @@
       }
     }
   },
-  "reorder": "Drag to reorder"
+  "reorder": "Drag to reorder",
+  "startCooking": "Start cooking",
+  "resumeCooking": "Resume cooking",
+  "continueCooking": "Continue cooking",
+  "sessionProgress": "Step {step} of {total}",
+  "@sessionProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPreparing": "Preparing",
+  "otherSessionTitle": "Stop the other recipe?",
+  "otherSessionMessage": "You are still cooking {title}. Starting this recipe stops it and its timers.",
+  "@otherSessionMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "stopAndStart": "Stop it and start",
+  "readyCount": "{done} of {total} ready",
+  "@readyCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checkIngredients": "Get the ingredients ready",
+  "startSteps": "Start with step 1",
+  "previousStep": "Previous",
+  "nextStep": "Next step",
+  "finish": "Finish",
+  "backToPreparation": "Preparation",
+  "stopCooking": "Stop cooking",
+  "stopCookingTitle": "Stop cooking?",
+  "stopCookingMessage": "Your progress and timers for this recipe will be removed.",
+  "startTimer": "Start timer · {time}",
+  "@startTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "addTimer": "Add timer",
+  "timerName": "Name of the timer",
+  "timerLength": "Minutes",
+  "timers": "Timers",
+  "pauseTimer": "Pause {name}",
+  "@pauseTimer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeTimer": "Resume {name}",
+  "@resumeTimer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTimer": "Remove {name}",
+  "@removeTimer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPaused": "Paused",
+  "timerDone": "Time is up",
+  "timerOverdue": "{time} ago",
+  "@timerOverdue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerFinished": "{name}: time is up",
+  "@timerFinished": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSound": "OK",
+  "timerChannel": "Cooking timers",
+  "timerChannelInfo": "Tells you when a cooking timer is finished.",
+  "timerNotice": "The timer for {recipe} is finished.",
+  "@timerNotice": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "exactTitle": "Let timers ring on time?",
+  "exactMessage": "Android may delay timers by several minutes when the app is closed. Allow \"Alarms & reminders\" for Recipe Flow to have them ring on time. Timers always ring on time while the app is open.",
+  "openSettings": "Open settings",
+  "notNow": "Not now",
+  "noNotifications": "Without notifications, timers only ring while the app is open.",
+  "finishTitle": "Enjoy your meal!",
+  "finishMessage": "How did it go?",
+  "finishTimers": "Finishing also stops the timers that are still running.",
+  "rating": "Rating",
+  "stars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@stars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingNotes": "Notes for next time",
+  "saveAndClose": "Save and close",
+  "history": "Cooked before",
+  "noSession": "You are not cooking anything right now.",
+  "backHome": "Back to home",
+  "photo": "Photo",
+  "video": "Video",
+  "fileMissing": "This file is missing or cannot be shown.",
+  "media": "Photos and videos",
+  "addMedia": "Add photo, video or link",
+  "takePhoto": "Take a photo",
+  "choosePhoto": "Choose a photo",
+  "recordVideo": "Record a video",
+  "chooseVideo": "Choose a video",
+  "addLink": "Add a link",
+  "largeVideoTitle": "Add this large video?",
+  "largeVideoMessage": "It takes up {size} MB and also makes backups larger.",
+  "@largeVideoMessage": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaFailed": "This file could not be added. Check that your phone has enough free space.",
+  "coverPhoto": "Cover photo",
+  "useAsCover": "Use as cover photo",
+  "remove": "Remove",
+  "linkFailed": "No app could open this link.",
+  "copy": "Copy",
+  "play": "Play",
+  "pause": "Pause",
+  "@source": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  }
 }

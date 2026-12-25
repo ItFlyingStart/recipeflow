@@ -7,6 +7,8 @@ import 'package:recipeflow/data/recipe_repository.dart';
 import 'package:recipeflow/data/settings_repository.dart';
 import 'package:recipeflow/domain/app_settings.dart';
 import 'package:recipeflow/domain/recipe.dart';
+import 'package:recipeflow/features/cooking/cooking_screen.dart';
+import 'package:recipeflow/features/cooking/timer_alarm.dart';
 import 'package:recipeflow/features/editor/editor_screen.dart';
 import 'package:recipeflow/features/editor/part_pages.dart';
 
@@ -94,6 +96,20 @@ void main() {
                   ),
                 );
                 await tester.pumpAndSettle();
+                // A button half scrolled out of view measures too small, so
+                // measure those again a bit further.
+                for (final target in [
+                  labeledTapTargetGuideline,
+                  androidTapTargetGuideline,
+                ]) {
+                  if ((await target.evaluate(tester)).passed) continue;
+                  position.jumpTo(
+                    position.pixels - 60 < 0
+                        ? position.maxScrollExtent
+                        : position.pixels - 60,
+                  );
+                  await tester.pumpAndSettle();
+                }
                 await check('$screen at ${position.pixels}');
               }
             }
@@ -136,6 +152,36 @@ void main() {
             unawaited(router.push('/recipe/$id'));
             await tester.pumpAndSettle();
             await checkAll('recipe');
+            await tapOn(tester, find.byType(FilledButton));
+            await checkAll('preparation');
+            await tapOn(tester, find.byType(FilledButton));
+            await checkAll('step');
+            final startTimer = find.textContaining('Start timer ·');
+            await tapOn(tester, startTimer);
+            await tapOn(tester, startTimer);
+            await tapOn(tester, find.byIcon(Icons.pause));
+            await checkAll('step with timers');
+            await tester.pump(const Duration(minutes: 11));
+            await tester.pumpAndSettle();
+            expect(find.byType(FilledButton), findsWidgets);
+            await check('ringing');
+            await tester.tap(
+              find.descendant(
+                of: find.byType(TimerAlarm),
+                matching: find.text('OK'),
+              ),
+            );
+            await tester.pumpAndSettle();
+            await checkAll('finished timer');
+            await tester.tap(find.byType(FilledButton).hitTestable().last);
+            await tester.pumpAndSettle();
+            await tester.tap(find.byType(FilledButton).hitTestable().last);
+            await tester.pumpAndSettle();
+            await checkAll('finish page');
+            Navigator.of(tester.element(find.byType(FinishPage))).pop();
+            await tester.pumpAndSettle();
+            router.pop();
+            await tester.pumpAndSettle();
             unawaited(router.push('/edit/$id'));
             await tester.pumpAndSettle();
             await checkAll('editor');

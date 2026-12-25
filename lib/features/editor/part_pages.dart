@@ -5,6 +5,7 @@ import '../../domain/aisles.dart';
 import '../../domain/quantity.dart';
 import '../../domain/recipe.dart';
 import '../../domain/recipe_types.dart';
+import 'media_editor.dart';
 
 /// Opens a page that edits one part of a recipe. Returns the changed part, or
 /// null when the user goes back.
@@ -255,17 +256,21 @@ class _PrepPageState extends State<PrepPage> {
   }
 }
 
+typedef StepResult = ({RecipeStep step, List<RecipeMedia> media});
+
 class StepPage extends StatefulWidget {
   const StepPage({
     this.step,
     required this.recipe,
     required this.language,
+    this.beforePick,
     super.key,
   });
 
   final RecipeStep? step;
   final Recipe recipe;
   final String language;
+  final Future<void> Function()? beforePick;
 
   @override
   State<StepPage> createState() => _StepPageState();
@@ -275,6 +280,7 @@ class _StepPageState extends State<StepPage> {
   late final _result = widget.step == null
       ? RecipeStep()
       : RecipeStep.fromJson(widget.step!.toJson());
+  late final _media = widget.recipe.mediaOf(_result).toList();
   late final _title = TextEditingController(
     text: _result.title[widget.language],
   );
@@ -300,9 +306,8 @@ class _StepPageState extends State<StepPage> {
   void _done() {
     _result.title[widget.language] = _title.text;
     _result.instruction[widget.language] = _instruction.text;
-    final minutes = parseQuantity(_timer.text);
-    _result.timerSeconds = minutes == null ? null : (minutes * 60).round();
-    Navigator.pop(context, _result);
+    _result.timerSeconds = parseTimerMinutes(_timer.text)?.inSeconds;
+    Navigator.pop(context, (step: _result, media: _media));
   }
 
   @override
@@ -341,14 +346,16 @@ class _StepPageState extends State<StepPage> {
           controller: _timer,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(labelText: l10n.timerMinutes),
-          validator: (text) {
-            if (text!.trim().isEmpty) return null;
-            final minutes = parseQuantity(text);
-            // At least a second and at most a day.
-            return minutes == null || minutes * 60 < 1 || minutes > 1440
-                ? l10n.invalidNumber
-                : null;
-          },
+          validator: (text) =>
+              text!.trim().isEmpty || parseTimerMinutes(text) != null
+              ? null
+              : l10n.invalidNumber,
+        ),
+        MediaEditor(
+          media: _media,
+          stepId: _result.id,
+          onChange: setState,
+          beforePick: widget.beforePick,
         ),
         if (recipe.ingredients.isNotEmpty) ...[
           Text(

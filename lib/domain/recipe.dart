@@ -295,6 +295,10 @@ class Recipe {
       ? null
       : (prepMinutes ?? 0) + (cookMinutes ?? 0);
 
+  /// The media of [step], or of the recipe as a whole when that is null.
+  Iterable<RecipeMedia> mediaOf(RecipeStep? step) =>
+      media.where((m) => m.stepId == step?.id);
+
   RecipeMedia? get cover => media.where((m) => m.isCover).firstOrNull;
 
   /// Ready to cook: a title, and steps that all say what to do.

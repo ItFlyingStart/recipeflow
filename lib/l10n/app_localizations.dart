@@ -722,8 +722,8 @@ abstract class AppLocalizations {
   /// No description provided for @source.
   ///
   /// In en, this message translates to:
-  /// **'Source'**
-  String get source;
+  /// **'Source: {site}'**
+  String source(String site);
 
   /// No description provided for @moreActions.
   ///
@@ -1018,6 +1018,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag to reorder'**
   String get reorder;
+
+  /// No description provided for @startCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Start cooking'**
+  String get startCooking;
+
+  /// No description provided for @resumeCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume cooking'**
+  String get resumeCooking;
+
+  /// No description provided for @continueCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue cooking'**
+  String get continueCooking;
+
+  /// No description provided for @sessionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String sessionProgress(int step, int total);
+
+  /// No description provided for @sessionPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get sessionPreparing;
+
+  /// No description provided for @otherSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the other recipe?'**
+  String get otherSessionTitle;
+
+  /// No description provided for @otherSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are still cooking {title}. Starting this recipe stops it and its timers.'**
+  String otherSessionMessage(String title);
+
+  /// No description provided for @stopAndStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop it and start'**
+  String get stopAndStart;
+
+  /// No description provided for @readyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} ready'**
+  String readyCount(int done, int total);
+
+  /// No description provided for @checkIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the ingredients ready'**
+  String get checkIngredients;
+
+  /// No description provided for @startSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with step 1'**
+  String get startSteps;
+
+  /// No description provided for @previousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousStep;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get nextStep;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @backToPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation'**
+  String get backToPreparation;
+
+  /// No description provided for @stopCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop cooking'**
+  String get stopCooking;
+
+  /// No description provided for @stopCookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop cooking?'**
+  String get stopCookingTitle;
+
+  /// No description provided for @stopCookingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress and timers for this recipe will be removed.'**
+  String get stopCookingMessage;
+
+  /// No description provided for @startTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start timer · {time}'**
+  String startTimer(String time);
+
+  /// No description provided for @addTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add timer'**
+  String get addTimer;
+
+  /// No description provided for @timerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the timer'**
+  String get timerName;
+
+  /// No description provided for @timerLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get timerLength;
+
+  /// No description provided for @timers.
+  ///
+  /// In en, this message translates to:
+  /// **'Timers'**
+  String get timers;
+
+  /// No description provided for @pauseTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause {name}'**
+  String pauseTimer(String name);
+
+  /// No description provided for @resumeTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume {name}'**
+  String resumeTimer(String name);
+
+  /// No description provided for @removeTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeTimer(String name);
+
+  /// No description provided for @timerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get timerPaused;
+
+  /// No description provided for @timerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up'**
+  String get timerDone;
+
+  /// No description provided for @timerOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} ago'**
+  String timerOverdue(String time);
+
+  /// No description provided for @timerFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: time is up'**
+  String timerFinished(String name);
+
+  /// No description provided for @stopSound.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get stopSound;
+
+  /// No description provided for @timerChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking timers'**
+  String get timerChannel;
+
+  /// No description provided for @timerChannelInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you when a cooking timer is finished.'**
+  String get timerChannelInfo;
+
+  /// No description provided for @timerNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The timer for {recipe} is finished.'**
+  String timerNotice(String recipe);
+
+  /// No description provided for @exactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let timers ring on time?'**
+  String get exactTitle;
+
+  /// No description provided for @exactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Android may delay timers by several minutes when the app is closed. Allow \"Alarms & reminders\" for Recipe Flow to have them ring on time. Timers always ring on time while the app is open.'**
+  String get exactMessage;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Without notifications, timers only ring while the app is open.'**
+  String get noNotifications;
+
+  /// No description provided for @finishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your meal!'**
+  String get finishTitle;
+
+  /// No description provided for @finishMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get finishMessage;
+
+  /// No description provided for @finishTimers.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing also stops the timers that are still running.'**
+  String get finishTimers;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @stars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String stars(int count);
+
+  /// No description provided for @cookingNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for next time'**
+  String get cookingNotes;
+
+  /// No description provided for @saveAndClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and close'**
+  String get saveAndClose;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked before'**
+  String get history;
+
+  /// No description provided for @noSession.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not cooking anything right now.'**
+  String get noSession;
+
+  /// No description provided for @backHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backHome;
+
+  /// No description provided for @photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photo;
+
+  /// No description provided for @video.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get video;
+
+  /// No description provided for @fileMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is missing or cannot be shown.'**
+  String get fileMissing;
+
+  /// No description provided for @media.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and videos'**
+  String get media;
+
+  /// No description provided for @addMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo, video or link'**
+  String get addMedia;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhoto;
+
+  /// No description provided for @recordVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a video'**
+  String get recordVideo;
+
+  /// No description provided for @chooseVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video'**
+  String get chooseVideo;
+
+  /// No description provided for @addLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get addLink;
+
+  /// No description provided for @largeVideoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this large video?'**
+  String get largeVideoTitle;
+
+  /// No description provided for @largeVideoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes up {size} MB and also makes backups larger.'**
+  String largeVideoMessage(int size);
+
+  /// No description provided for @mediaFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be added. Check that your phone has enough free space.'**
+  String get mediaFailed;
+
+  /// No description provided for @coverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover photo'**
+  String get coverPhoto;
+
+  /// No description provided for @useAsCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as cover photo'**
+  String get useAsCover;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open this link.'**
+  String get linkFailed;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
 }
 
 class _AppLocalizationsDelegate

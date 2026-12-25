@@ -391,7 +391,9 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get source => 'Bron';
+  String source(String site) {
+    return 'Bron: $site';
+  }
 
   @override
   String get moreActions => 'Meer acties';
@@ -548,4 +550,245 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get reorder => 'Sleep om te ordenen';
+
+  @override
+  String get startCooking => 'Begin met koken';
+
+  @override
+  String get resumeCooking => 'Verder koken';
+
+  @override
+  String get continueCooking => 'Verder koken';
+
+  @override
+  String sessionProgress(int step, int total) {
+    return 'Stap $step van $total';
+  }
+
+  @override
+  String get sessionPreparing => 'Voorbereiden';
+
+  @override
+  String get otherSessionTitle => 'Het andere recept stoppen?';
+
+  @override
+  String otherSessionMessage(String title) {
+    return 'Je bent nog bezig met $title. Als je dit recept begint, stoppen dat recept en de timers ervan.';
+  }
+
+  @override
+  String get stopAndStart => 'Stoppen en beginnen';
+
+  @override
+  String readyCount(int done, int total) {
+    return '$done van $total klaar';
+  }
+
+  @override
+  String get checkIngredients => 'Zet de ingrediënten klaar';
+
+  @override
+  String get startSteps => 'Begin met stap 1';
+
+  @override
+  String get previousStep => 'Vorige';
+
+  @override
+  String get nextStep => 'Volgende stap';
+
+  @override
+  String get finish => 'Klaar';
+
+  @override
+  String get backToPreparation => 'Voorbereiding';
+
+  @override
+  String get stopCooking => 'Stoppen met koken';
+
+  @override
+  String get stopCookingTitle => 'Stoppen met koken?';
+
+  @override
+  String get stopCookingMessage =>
+      'Je voortgang en timers voor dit recept worden verwijderd.';
+
+  @override
+  String startTimer(String time) {
+    return 'Start timer · $time';
+  }
+
+  @override
+  String get addTimer => 'Timer toevoegen';
+
+  @override
+  String get timerName => 'Naam van de timer';
+
+  @override
+  String get timerLength => 'Minuten';
+
+  @override
+  String get timers => 'Timers';
+
+  @override
+  String pauseTimer(String name) {
+    return '$name pauzeren';
+  }
+
+  @override
+  String resumeTimer(String name) {
+    return '$name hervatten';
+  }
+
+  @override
+  String removeTimer(String name) {
+    return '$name verwijderen';
+  }
+
+  @override
+  String get timerPaused => 'Gepauzeerd';
+
+  @override
+  String get timerDone => 'De tijd is om';
+
+  @override
+  String timerOverdue(String time) {
+    return '$time geleden';
+  }
+
+  @override
+  String timerFinished(String name) {
+    return '$name: de tijd is om';
+  }
+
+  @override
+  String get stopSound => 'OK';
+
+  @override
+  String get timerChannel => 'Kookwekkers';
+
+  @override
+  String get timerChannelInfo => 'Laat weten wanneer een kookwekker afloopt.';
+
+  @override
+  String timerNotice(String recipe) {
+    return 'De timer voor $recipe is afgelopen.';
+  }
+
+  @override
+  String get exactTitle => 'Timers op tijd laten afgaan?';
+
+  @override
+  String get exactMessage =>
+      'Android kan timers minuten later laten afgaan als de app gesloten is. Sta \"Wekkers en herinneringen\" toe voor Recipe Flow, dan gaan ze op tijd af. Zolang de app open is, gaan timers altijd op tijd af.';
+
+  @override
+  String get openSettings => 'Instellingen openen';
+
+  @override
+  String get notNow => 'Niet nu';
+
+  @override
+  String get noNotifications =>
+      'Zonder meldingen gaan timers alleen af als de app open is.';
+
+  @override
+  String get finishTitle => 'Eet smakelijk!';
+
+  @override
+  String get finishMessage => 'Hoe ging het?';
+
+  @override
+  String get finishTimers => 'Hiermee stoppen ook de timers die nog lopen.';
+
+  @override
+  String get rating => 'Beoordeling';
+
+  @override
+  String stars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sterren',
+      one: '1 ster',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookingNotes => 'Notities voor de volgende keer';
+
+  @override
+  String get saveAndClose => 'Opslaan en sluiten';
+
+  @override
+  String get history => 'Eerder gekookt';
+
+  @override
+  String get noSession => 'Je bent nu niets aan het koken.';
+
+  @override
+  String get backHome => 'Terug naar home';
+
+  @override
+  String get photo => 'Foto';
+
+  @override
+  String get video => 'Video';
+
+  @override
+  String get fileMissing => 'Dit bestand ontbreekt of kan niet worden getoond.';
+
+  @override
+  String get media => 'Foto\'s en video\'s';
+
+  @override
+  String get addMedia => 'Foto, video of link toevoegen';
+
+  @override
+  String get takePhoto => 'Een foto maken';
+
+  @override
+  String get choosePhoto => 'Een foto kiezen';
+
+  @override
+  String get recordVideo => 'Een video opnemen';
+
+  @override
+  String get chooseVideo => 'Een video kiezen';
+
+  @override
+  String get addLink => 'Een link toevoegen';
+
+  @override
+  String get largeVideoTitle => 'Deze grote video toevoegen?';
+
+  @override
+  String largeVideoMessage(int size) {
+    return 'De video neemt $size MB in en maakt ook back-ups groter.';
+  }
+
+  @override
+  String get mediaFailed =>
+      'Dit bestand kon niet worden toegevoegd. Controleer of je telefoon genoeg vrije ruimte heeft.';
+
+  @override
+  String get coverPhoto => 'Omslagfoto';
+
+  @override
+  String get useAsCover => 'Als omslagfoto gebruiken';
+
+  @override
+  String get remove => 'Verwijderen';
+
+  @override
+  String get linkFailed => 'Geen app kon deze link openen.';
+
+  @override
+  String get copy => 'Kopiëren';
+
+  @override
+  String get play => 'Afspelen';
+
+  @override
+  String get pause => 'Pauzeren';
 }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used by name only, so the release build would otherwise remove them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/timer_bell,@drawable/ic_notification" />

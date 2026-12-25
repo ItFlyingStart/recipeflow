@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/cooking/cooking_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/library/library_screen.dart';
@@ -33,6 +34,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/recipe/:id',
         builder: (context, state) =>
             RecipeScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/cook',
+        builder: (context, state) => const CookingScreen(),
       ),
       GoRoute(path: '/new', builder: (context, state) => const EditorScreen()),
       GoRoute(

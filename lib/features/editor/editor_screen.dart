@@ -15,6 +15,7 @@ import '../../domain/links.dart';
 import '../../domain/quantity.dart';
 import '../../domain/recipe.dart';
 import '../../domain/recipe_types.dart';
+import 'media_editor.dart';
 import 'part_pages.dart';
 
 /// Edits a new recipe, or an existing one when [recipeId] is given.
@@ -74,7 +75,38 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       _language = language;
       _changed = restored;
     });
-    if (restored) context.showMessage(context.l10n.restoredDraft);
+    if (!restored) return;
+    context.showMessage(context.l10n.restoredDraft);
+    await _recoverMedia();
+  }
+
+  /// Adds the photo or video that was being made when Android closed the app.
+  Future<void> _recoverMedia() async {
+    final picker = ref.read(mediaPickerProvider);
+    final store = ref.read(mediaStoreProvider);
+    try {
+      final lost = await picker.recoverLost();
+      if (lost == null) return;
+      final name = lost.isVideo
+          ? await store.addVideo(lost.file)
+          : await store.addPhoto(lost.file);
+      await picker.clearTemporary();
+      if (!mounted) return;
+      _change(
+        () => lost.isVideo
+            ? _recipe!.media.add(RecipeMedia(kind: MediaKind.video, file: name))
+            : addPhotoTo(_recipe!.media, name),
+      );
+    } on Exception {
+      // The user can simply choose it again.
+    }
+  }
+
+  /// Stored even without changes, so that there is something to return to when
+  /// Android closes the app behind the camera.
+  Future<void> _beforePick() async {
+    setState(() => _changed = true);
+    await _storeDraft();
   }
 
   @override
@@ -129,6 +161,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     }
     if (!mounted) return;
     setState(() => _changed = false);
+    unawaited(ref.read(mediaCleanUpProvider)());
     if (_isNew) {
       context.pushReplacement('/recipe/${recipe.id}');
     } else {
@@ -166,6 +199,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         );
         if (!done || !mounted) return;
         setState(() => _changed = false);
+        unawaited(ref.read(mediaCleanUpProvider)());
         context.pop();
       case _Leave.stay || null:
         await _storeDraft();
@@ -250,6 +284,15 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                 language: _language,
                 onChange: _change,
               ),
+              SectionTitle(l10n.media),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: MediaEditor(
+                  media: recipe.media,
+                  onChange: _change,
+                  beforePick: _beforePick,
+                ),
+              ),
               _PartList<Ingredient>(
                 title: l10n.ingredients,
                 addLabel: l10n.addIngredient,
@@ -297,11 +340,25 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                   ),
                 },
                 numbered: true,
-                edit: (s) => openPart<RecipeStep>(
-                  context,
-                  StepPage(step: s, recipe: recipe, language: _language),
-                ),
+                edit: (s) async {
+                  final result = await openPart<StepResult>(
+                    context,
+                    StepPage(
+                      step: s,
+                      recipe: recipe,
+                      language: _language,
+                      beforePick: _beforePick,
+                    ),
+                  );
+                  if (result == null) return null;
+                  recipe.media
+                    ..removeWhere((m) => m.stepId == result.step.id)
+                    ..addAll(result.media);
+                  return result.step;
+                },
                 onChange: _change,
+                onRemoved: (s) =>
+                    recipe.media.removeWhere((m) => m.stepId == s.id),
               ),
             ],
           ),

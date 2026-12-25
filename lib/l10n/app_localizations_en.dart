@@ -389,7 +389,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get source => 'Source';
+  String source(String site) {
+    return 'Source: $site';
+  }
 
   @override
   String get moreActions => 'More actions';
@@ -546,4 +548,246 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reorder => 'Drag to reorder';
+
+  @override
+  String get startCooking => 'Start cooking';
+
+  @override
+  String get resumeCooking => 'Resume cooking';
+
+  @override
+  String get continueCooking => 'Continue cooking';
+
+  @override
+  String sessionProgress(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get sessionPreparing => 'Preparing';
+
+  @override
+  String get otherSessionTitle => 'Stop the other recipe?';
+
+  @override
+  String otherSessionMessage(String title) {
+    return 'You are still cooking $title. Starting this recipe stops it and its timers.';
+  }
+
+  @override
+  String get stopAndStart => 'Stop it and start';
+
+  @override
+  String readyCount(int done, int total) {
+    return '$done of $total ready';
+  }
+
+  @override
+  String get checkIngredients => 'Get the ingredients ready';
+
+  @override
+  String get startSteps => 'Start with step 1';
+
+  @override
+  String get previousStep => 'Previous';
+
+  @override
+  String get nextStep => 'Next step';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get backToPreparation => 'Preparation';
+
+  @override
+  String get stopCooking => 'Stop cooking';
+
+  @override
+  String get stopCookingTitle => 'Stop cooking?';
+
+  @override
+  String get stopCookingMessage =>
+      'Your progress and timers for this recipe will be removed.';
+
+  @override
+  String startTimer(String time) {
+    return 'Start timer · $time';
+  }
+
+  @override
+  String get addTimer => 'Add timer';
+
+  @override
+  String get timerName => 'Name of the timer';
+
+  @override
+  String get timerLength => 'Minutes';
+
+  @override
+  String get timers => 'Timers';
+
+  @override
+  String pauseTimer(String name) {
+    return 'Pause $name';
+  }
+
+  @override
+  String resumeTimer(String name) {
+    return 'Resume $name';
+  }
+
+  @override
+  String removeTimer(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get timerPaused => 'Paused';
+
+  @override
+  String get timerDone => 'Time is up';
+
+  @override
+  String timerOverdue(String time) {
+    return '$time ago';
+  }
+
+  @override
+  String timerFinished(String name) {
+    return '$name: time is up';
+  }
+
+  @override
+  String get stopSound => 'OK';
+
+  @override
+  String get timerChannel => 'Cooking timers';
+
+  @override
+  String get timerChannelInfo => 'Tells you when a cooking timer is finished.';
+
+  @override
+  String timerNotice(String recipe) {
+    return 'The timer for $recipe is finished.';
+  }
+
+  @override
+  String get exactTitle => 'Let timers ring on time?';
+
+  @override
+  String get exactMessage =>
+      'Android may delay timers by several minutes when the app is closed. Allow \"Alarms & reminders\" for Recipe Flow to have them ring on time. Timers always ring on time while the app is open.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get noNotifications =>
+      'Without notifications, timers only ring while the app is open.';
+
+  @override
+  String get finishTitle => 'Enjoy your meal!';
+
+  @override
+  String get finishMessage => 'How did it go?';
+
+  @override
+  String get finishTimers =>
+      'Finishing also stops the timers that are still running.';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String stars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookingNotes => 'Notes for next time';
+
+  @override
+  String get saveAndClose => 'Save and close';
+
+  @override
+  String get history => 'Cooked before';
+
+  @override
+  String get noSession => 'You are not cooking anything right now.';
+
+  @override
+  String get backHome => 'Back to home';
+
+  @override
+  String get photo => 'Photo';
+
+  @override
+  String get video => 'Video';
+
+  @override
+  String get fileMissing => 'This file is missing or cannot be shown.';
+
+  @override
+  String get media => 'Photos and videos';
+
+  @override
+  String get addMedia => 'Add photo, video or link';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get choosePhoto => 'Choose a photo';
+
+  @override
+  String get recordVideo => 'Record a video';
+
+  @override
+  String get chooseVideo => 'Choose a video';
+
+  @override
+  String get addLink => 'Add a link';
+
+  @override
+  String get largeVideoTitle => 'Add this large video?';
+
+  @override
+  String largeVideoMessage(int size) {
+    return 'It takes up $size MB and also makes backups larger.';
+  }
+
+  @override
+  String get mediaFailed =>
+      'This file could not be added. Check that your phone has enough free space.';
+
+  @override
+  String get coverPhoto => 'Cover photo';
+
+  @override
+  String get useAsCover => 'Use as cover photo';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get linkFailed => 'No app could open this link.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
 }

@@ -4823,11 +4823,11 @@ class $TimersTable extends Timers with TableInfo<$TimersTable, TimerRow> {
   );
   static const VerificationMeta _endAtMeta = const VerificationMeta('endAt');
   @override
-  late final GeneratedColumn<DateTime> endAt = GeneratedColumn<DateTime>(
+  late final GeneratedColumn<int> endAt = GeneratedColumn<int>(
     'end_at',
     aliasedName,
     true,
-    type: DriftSqlType.dateTime,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
   static const VerificationMeta _remainingSecondsMeta = const VerificationMeta(
@@ -4969,7 +4969,7 @@ class $TimersTable extends Timers with TableInfo<$TimersTable, TimerRow> {
         data['${effectivePrefix}total_seconds'],
       )!,
       endAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
+        DriftSqlType.int,
         data['${effectivePrefix}end_at'],
       ),
       remainingSeconds: attachedDatabase.typeMapping.read(
@@ -5004,8 +5004,9 @@ class TimerRow extends DataClass implements Insertable<TimerRow> {
   final String label;
   final int totalSeconds;
 
-  /// Set while running.
-  final DateTime? endAt;
+  /// Set while running and after finishing, in milliseconds since 1970: a date
+  /// column keeps whole seconds only.
+  final int? endAt;
 
   /// Set while paused.
   final int? remainingSeconds;
@@ -5029,7 +5030,7 @@ class TimerRow extends DataClass implements Insertable<TimerRow> {
     map['label'] = Variable<String>(label);
     map['total_seconds'] = Variable<int>(totalSeconds);
     if (!nullToAbsent || endAt != null) {
-      map['end_at'] = Variable<DateTime>(endAt);
+      map['end_at'] = Variable<int>(endAt);
     }
     if (!nullToAbsent || remainingSeconds != null) {
       map['remaining_seconds'] = Variable<int>(remainingSeconds);
@@ -5070,7 +5071,7 @@ class TimerRow extends DataClass implements Insertable<TimerRow> {
       sessionId: serializer.fromJson<String>(json['sessionId']),
       label: serializer.fromJson<String>(json['label']),
       totalSeconds: serializer.fromJson<int>(json['totalSeconds']),
-      endAt: serializer.fromJson<DateTime?>(json['endAt']),
+      endAt: serializer.fromJson<int?>(json['endAt']),
       remainingSeconds: serializer.fromJson<int?>(json['remainingSeconds']),
       status: $TimersTable.$converterstatus.fromJson(
         serializer.fromJson<String>(json['status']),
@@ -5086,7 +5087,7 @@ class TimerRow extends DataClass implements Insertable<TimerRow> {
       'sessionId': serializer.toJson<String>(sessionId),
       'label': serializer.toJson<String>(label),
       'totalSeconds': serializer.toJson<int>(totalSeconds),
-      'endAt': serializer.toJson<DateTime?>(endAt),
+      'endAt': serializer.toJson<int?>(endAt),
       'remainingSeconds': serializer.toJson<int?>(remainingSeconds),
       'status': serializer.toJson<String>(
         $TimersTable.$converterstatus.toJson(status),
@@ -5100,7 +5101,7 @@ class TimerRow extends DataClass implements Insertable<TimerRow> {
     String? sessionId,
     String? label,
     int? totalSeconds,
-    Value<DateTime?> endAt = const Value.absent(),
+    Value<int?> endAt = const Value.absent(),
     Value<int?> remainingSeconds = const Value.absent(),
     TimerStatus? status,
     int? notificationId,
@@ -5180,7 +5181,7 @@ class TimersCompanion extends UpdateCompanion<TimerRow> {
   final Value<String> sessionId;
   final Value<String> label;
   final Value<int> totalSeconds;
-  final Value<DateTime?> endAt;
+  final Value<int?> endAt;
   final Value<int?> remainingSeconds;
   final Value<TimerStatus> status;
   final Value<int> notificationId;
@@ -5217,7 +5218,7 @@ class TimersCompanion extends UpdateCompanion<TimerRow> {
     Expression<String>? sessionId,
     Expression<String>? label,
     Expression<int>? totalSeconds,
-    Expression<DateTime>? endAt,
+    Expression<int>? endAt,
     Expression<int>? remainingSeconds,
     Expression<String>? status,
     Expression<int>? notificationId,
@@ -5241,7 +5242,7 @@ class TimersCompanion extends UpdateCompanion<TimerRow> {
     Value<String>? sessionId,
     Value<String>? label,
     Value<int>? totalSeconds,
-    Value<DateTime?>? endAt,
+    Value<int?>? endAt,
     Value<int?>? remainingSeconds,
     Value<TimerStatus>? status,
     Value<int>? notificationId,
@@ -5276,7 +5277,7 @@ class TimersCompanion extends UpdateCompanion<TimerRow> {
       map['total_seconds'] = Variable<int>(totalSeconds.value);
     }
     if (endAt.present) {
-      map['end_at'] = Variable<DateTime>(endAt.value);
+      map['end_at'] = Variable<int>(endAt.value);
     }
     if (remainingSeconds.present) {
       map['remaining_seconds'] = Variable<int>(remainingSeconds.value);
@@ -11204,7 +11205,7 @@ typedef $$TimersTableCreateCompanionBuilder = TimersCompanion Function({
   required String sessionId,
   required String label,
   required int totalSeconds,
-  Value<DateTime?> endAt,
+  Value<int?> endAt,
   Value<int?> remainingSeconds,
   required TimerStatus status,
   required int notificationId,
@@ -11215,7 +11216,7 @@ typedef $$TimersTableUpdateCompanionBuilder = TimersCompanion Function({
   Value<String> sessionId,
   Value<String> label,
   Value<int> totalSeconds,
-  Value<DateTime?> endAt,
+  Value<int?> endAt,
   Value<int?> remainingSeconds,
   Value<TimerStatus> status,
   Value<int> notificationId,
@@ -11268,7 +11269,7 @@ class $$TimersTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get endAt => $composableBuilder(
+  ColumnFilters<int> get endAt => $composableBuilder(
     column: $table.endAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -11337,7 +11338,7 @@ class $$TimersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get endAt => $composableBuilder(
+  ColumnOrderings<int> get endAt => $composableBuilder(
     column: $table.endAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -11401,7 +11402,7 @@ class $$TimersTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<DateTime> get endAt =>
+  GeneratedColumn<int> get endAt =>
       $composableBuilder(column: $table.endAt, builder: (column) => column);
 
   GeneratedColumn<int> get remainingSeconds => $composableBuilder(
@@ -11473,7 +11474,7 @@ class $$TimersTableTableManager
                 Value<String> sessionId = const Value.absent(),
                 Value<String> label = const Value.absent(),
                 Value<int> totalSeconds = const Value.absent(),
-                Value<DateTime?> endAt = const Value.absent(),
+                Value<int?> endAt = const Value.absent(),
                 Value<int?> remainingSeconds = const Value.absent(),
                 Value<TimerStatus> status = const Value.absent(),
                 Value<int> notificationId = const Value.absent(),
@@ -11495,7 +11496,7 @@ class $$TimersTableTableManager
                 required String sessionId,
                 required String label,
                 required int totalSeconds,
-                Value<DateTime?> endAt = const Value.absent(),
+                Value<int?> endAt = const Value.absent(),
                 Value<int?> remainingSeconds = const Value.absent(),
                 required TimerStatus status,
                 required int notificationId,

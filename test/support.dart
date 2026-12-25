@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:ui';
 
 import 'package:drift/drift.dart';
@@ -6,11 +8,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show AxisDirection, Scrollable;
+import 'package:path/path.dart' as p;
 import 'package:recipeflow/app/app.dart';
 import 'package:recipeflow/app/providers.dart';
 import 'package:recipeflow/data/database.dart';
 import 'package:recipeflow/domain/recipe.dart';
 import 'package:recipeflow/domain/recipe_types.dart';
+import 'package:recipeflow/services/bell.dart';
+import 'package:recipeflow/services/media_picker.dart';
+import 'package:recipeflow/services/media_store.dart';
+import 'package:recipeflow/services/notifications.dart';
+import 'package:recipeflow/services/screen_lock.dart';
 
 AppDatabase memoryDatabase() {
   final db = AppDatabase(
@@ -28,6 +36,11 @@ AppDatabase memoryDatabase() {
 Future<void> pumpApp(
   WidgetTester tester,
   AppDatabase db, {
+  TimerNotifications? notifications,
+  Bell? bell,
+  ScreenLock? screenLock,
+  MediaStore? mediaStore,
+  MediaPicker? mediaPicker,
   List<Override> overrides = const [],
 }) async {
   if (tester.view.devicePixelRatio != 1) {
@@ -38,11 +51,132 @@ Future<void> pumpApp(
   }
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [databaseProvider.overrideWithValue(db), ...overrides],
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        notificationsProvider.overrideWithValue(
+          notifications ?? FakeNotifications(),
+        ),
+        bellProvider.overrideWithValue(bell ?? FakeBell()),
+        screenLockProvider.overrideWithValue(screenLock ?? FakeScreenLock()),
+        mediaStoreProvider.overrideWithValue(mediaStore ?? FakeMediaStore()),
+        mediaPickerProvider.overrideWithValue(mediaPicker ?? FakeMediaPicker()),
+        ...overrides,
+      ],
       child: const RecipeFlowApp(),
     ),
   );
   await tester.pumpAndSettle();
+}
+
+class FakeNotifications implements TimerNotifications {
+  /// Planned notifications by id.
+  final planned = <int, DateTime>{};
+  bool allowed = true;
+  bool exact = true;
+  int permissionRequests = 0;
+  void Function()? open;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return allowed;
+  }
+
+  @override
+  Future<bool> isExact() async => exact;
+
+  @override
+  Future<void> requestExact() async => exact = true;
+
+  @override
+  Future<void> schedule(
+    int id,
+    DateTime at, {
+    required String title,
+    required String body,
+    required String channel,
+    required String channelInfo,
+  }) async => planned[id] = at;
+
+  @override
+  Future<void> cancel(int id) async => planned.remove(id);
+
+  @override
+  Future<void> listen(void Function() onOpen) async => open = onOpen;
+}
+
+class FakeBell implements Bell {
+  bool ringing = false;
+
+  @override
+  Future<void> ring() async => ringing = true;
+
+  @override
+  Future<void> stop() async => ringing = false;
+}
+
+class FakeScreenLock implements ScreenLock {
+  bool on = false;
+
+  @override
+  Future<void> keepOn(bool on) async => this.on = on;
+}
+
+/// Touches no files, as those never finish in the fake time of widget tests.
+class FakeMediaStore extends MediaStore {
+  FakeMediaStore() : super(Directory('no such folder'));
+
+  /// The existing names.
+  final files = <String>{};
+
+  @override
+  Future<String> addPhoto(File source) async => _store(source);
+
+  @override
+  Future<String> addVideo(File source) async => _store(source);
+
+  String _store(File source) {
+    final name = 'stored-${p.basename(source.path)}';
+    files.add(name);
+    return name;
+  }
+
+  @override
+  Future<void> cleanUp(Set<String> used) async =>
+      files.removeWhere((name) => !used.contains(name));
+}
+
+class FakeMediaPicker implements MediaPicker {
+  /// What the user picks next; null cancels.
+  File? next;
+  File? lost;
+
+  @override
+  Future<File?> photo({required bool camera}) async => next;
+
+  @override
+  Future<File?> video({required bool camera}) async => next;
+
+  @override
+  Future<({File file, bool isVideo})?> recoverLost() async => switch (lost) {
+    null => null,
+    final file => (file: file, isVideo: false),
+  };
+
+  @override
+  Future<void> clearTemporary() async {}
+}
+
+/// A video of [size] bytes, without needing a real one.
+class FakeFile extends Fake implements File {
+  FakeFile(this.path, this.size);
+
+  @override
+  final String path;
+  final int size;
+
+  @override
+  Future<int> length() async => size;
 }
 
 /// A recipe that uses every field.

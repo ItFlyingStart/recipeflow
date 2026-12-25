@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../domain/library.dart';
 import '../domain/recipe.dart';
+import '../domain/recipe_types.dart';
 import 'database.dart';
 
 /// Unsaved work in the editor.
@@ -67,18 +68,14 @@ class RecipeRepository {
 
   /// Emits null once the recipe is gone.
   Stream<Recipe?> watch(String id) => _db
-      .customSelect(
-        'SELECT 1',
-        readsFrom: {
-          _db.recipes,
-          _db.ingredients,
-          _db.prepItems,
-          _db.steps,
-          _db.stepIngredients,
-          _db.media,
-        },
-      )
-      .watch()
+      .changesOf({
+        _db.recipes,
+        _db.ingredients,
+        _db.prepItems,
+        _db.steps,
+        _db.stepIngredients,
+        _db.media,
+      })
       .asyncMap((_) => load(id));
 
   Future<Recipe?> load(String id) => _db.transaction(() async {
@@ -332,6 +329,27 @@ class RecipeRepository {
           updatedAt: clock.now(),
         ),
       );
+
+  /// Names of all photos and videos in recipes, unsaved edits and the recipe
+  /// being cooked.
+  Future<Set<String>> usedFiles() => _db.transaction(() async {
+    final media = await _db.select(_db.media).get();
+    final drafts = await _db.select(_db.recipeDrafts).get();
+    final sessions = await (_db.select(
+      _db.sessions,
+    )..where((t) => t.status.equalsValue(SessionStatus.active))).get();
+    return {
+      for (final m in media) ?m.relativePath,
+      for (final json in [
+        for (final d in drafts) d.content,
+        for (final s in sessions) s.snapshot,
+      ])
+        for (final m in Recipe.fromJson(
+          jsonDecode(json) as Map<String, Object?>,
+        ).media)
+          ?m.file,
+    };
+  });
 
   Future<void> deleteDraft(String recipeId) =>
       (_db.delete(_db.recipeDrafts)..where((t) => t.id.equals(recipeId))).go();

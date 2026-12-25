@@ -4,6 +4,7 @@ import 'database.dart';
 const _language = 'language';
 const _theme = 'theme';
 const _textSize = 'textSize';
+const _exactExplained = 'exactExplained';
 
 class SettingsRepository {
   SettingsRepository(this._db);
@@ -32,6 +33,15 @@ class SettingsRepository {
   Future<void> setTheme(ThemeChoice theme) => _put(_theme, theme.name);
 
   Future<void> setTextSize(TextSize size) => _put(_textSize, size.name);
+
+  /// Whether the user has been told about late timers. Returns false once.
+  Future<bool> checkExactExplained() async {
+    final row = await (_db.select(
+      _db.settings,
+    )..where((t) => t.key.equals(_exactExplained))).getSingleOrNull();
+    if (row == null) await _put(_exactExplained, 'true');
+    return row != null;
+  }
 
   Future<void> _put(String key, String value) => _db
       .into(_db.settings)

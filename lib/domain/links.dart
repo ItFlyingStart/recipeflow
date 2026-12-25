@@ -8,3 +8,13 @@ Uri? parseHttps(String text) {
       ? uri
       : null;
 }
+
+/// A short name for a link: the name of the website.
+String linkName(String url) {
+  final host = Uri.tryParse(url)?.host ?? '';
+  return switch (host.startsWith('www.') ? host.substring(4) : host) {
+    '' => url,
+    'youtube.com' || 'm.youtube.com' || 'youtu.be' => 'YouTube',
+    final name => name,
+  };
+}

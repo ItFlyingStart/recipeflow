@@ -178,8 +178,9 @@ class Timers extends Table {
   TextColumn get label => text()();
   IntColumn get totalSeconds => integer()();
 
-  /// Set while running.
-  DateTimeColumn get endAt => dateTime().nullable()();
+  /// Set while running and after finishing, in milliseconds since 1970: a date
+  /// column keeps whole seconds only.
+  IntColumn get endAt => integer().nullable()();
 
   /// Set while paused.
   IntColumn get remainingSeconds => integer().nullable()();
@@ -262,4 +263,15 @@ class AppDatabase extends _$AppDatabase {
   MigrationStrategy get migration => MigrationStrategy(
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
+
+  /// Emits at once, and again whenever one of [tables] changes.
+  Stream<void> changesOf(Set<TableInfo<Table, Object?>> tables) {
+    // Drift shares the stream of queries with the same text, whatever tables
+    // they read, so the text has to name them.
+    final names = [for (final t in tables) t.actualTableName]..sort();
+    return customSelect(
+      'SELECT 1 /* ${names.join(', ')} */',
+      readsFrom: tables,
+    ).watch();
+  }
 }

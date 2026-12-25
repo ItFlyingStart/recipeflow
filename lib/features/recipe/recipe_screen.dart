@@ -1,14 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/async_view.dart';
 import '../../app/empty_state.dart';
 import '../../app/labels.dart';
+import '../../app/media_view.dart';
 import '../../app/messages.dart';
+import '../../app/open_link.dart';
 import '../../app/providers.dart';
 import '../../app/recipe_picture.dart';
 import '../../app/section_title.dart';
+import '../../domain/cooking.dart';
+import '../../domain/links.dart';
 import '../../domain/quantity.dart';
 import '../../domain/recipe.dart';
 
@@ -41,6 +48,33 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
     context.pushReplacement('/recipe/${copy.id}');
   }
 
+  Future<void> _cook(Recipe recipe) async {
+    final l10n = context.l10n;
+    final session = await ref.read(cookingRepositoryProvider).active();
+    if (!mounted) return;
+    if (session?.recipe.id != recipe.id) {
+      if (session != null) {
+        final other = l10n.titleOf(
+          session.recipe.title,
+          session.recipe.originalLocale,
+        );
+        final confirmed = await context.confirm(
+          title: l10n.otherSessionTitle,
+          message: l10n.otherSessionMessage(other),
+          action: l10n.stopAndStart,
+        );
+        if (!confirmed || !mounted) return;
+      }
+      final done = await context.attempt(
+        () => ref
+            .read(cookingServiceProvider)
+            .startSession(recipe, portions: _portions ?? recipe.servings),
+      );
+      if (!done || !mounted) return;
+    }
+    unawaited(context.push('/cook'));
+  }
+
   Future<void> _delete() async {
     final l10n = context.l10n;
     final confirmed = await context.confirm(
@@ -50,9 +84,15 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
     );
     if (!confirmed || !mounted) return;
     final done = await context.attempt(
-      () => ref.read(recipeRepositoryProvider).delete(widget.id),
+      () => ref
+          .read(cookingServiceProvider)
+          .deleteRecipe(
+            widget.id,
+            () => ref.read(recipeRepositoryProvider).delete(widget.id),
+          ),
     );
     if (!done || !mounted) return;
+    unawaited(ref.read(mediaCleanUpProvider)());
     context.showMessage(l10n.deleted);
     context.pop();
   }
@@ -98,6 +138,20 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
           ],
         ],
       ),
+      bottomNavigationBar: recipe != null && recipe.isCookable
+          ? SafeArea(
+              minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: FilledButton.icon(
+                onPressed: () => _cook(recipe),
+                icon: const Icon(Icons.soup_kitchen_outlined),
+                label: Text(
+                  ref.watch(sessionProvider).value?.recipe.id == recipe.id
+                      ? l10n.resumeCooking
+                      : l10n.startCooking,
+                ),
+              ),
+            )
+          : null,
       body: AsyncView(
         value: value,
         onRetry: () => ref.invalidate(recipeProvider(widget.id)),
@@ -110,6 +164,8 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
             : _RecipeView(
                 recipe: recipe,
                 portions: _portions ?? recipe.servings,
+                history:
+                    ref.watch(historyProvider(widget.id)).value ?? const [],
                 onPortions: (p) => setState(() => _portions = p),
               ),
       ),
@@ -121,11 +177,13 @@ class _RecipeView extends StatelessWidget {
   const _RecipeView({
     required this.recipe,
     required this.portions,
+    required this.history,
     required this.onPortions,
   });
 
   final Recipe recipe;
   final double? portions;
+  final List<CookedMeal> history;
   final ValueChanged<double> onPortions;
 
   @override
@@ -172,13 +230,21 @@ class _RecipeView extends StatelessWidget {
     return [
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
-          child: AspectRatio(
-            aspectRatio: 16 / 10,
-            child: RecipePicture(category: recipe.category),
+        child: switch (recipe.cover?.file) {
+          final cover? => PhotoTile(
+            name: cover,
+            missing: CategoryPicture(category: recipe.category),
           ),
-        ),
+          null => ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: AspectRatio(
+                aspectRatio: 16 / 10,
+                child: CategoryPicture(category: recipe.category),
+              ),
+            ),
+          ),
+        },
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -216,6 +282,20 @@ class _RecipeView extends StatelessWidget {
           ],
         ),
       ),
+      if (recipe.sourceUrl case final url?)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(4, 8, 16, 0),
+            child: Consumer(
+              builder: (context, ref, _) => TextButton.icon(
+                onPressed: () => openLink(context, ref, url),
+                icon: const Icon(Icons.open_in_new),
+                label: Text(l10n.source(linkName(url))),
+              ),
+            ),
+          ),
+        ),
       if (!recipe.isCookable)
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -283,7 +363,15 @@ class _RecipeView extends StatelessWidget {
   List<Widget> _method(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final media = recipe.mediaOf(null).where((m) => !m.isCover);
     return [
+      if (media.isNotEmpty) ...[
+        SectionTitle(l10n.media),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: MediaList(media: media),
+        ),
+      ],
       if (recipe.prepItems.isNotEmpty) ...[
         SectionTitle(l10n.preparation),
         for (final item in recipe.prepItems)
@@ -328,11 +416,35 @@ class _RecipeView extends StatelessWidget {
                         formatQuantity(seconds / 60, context.language),
                       ),
                     ),
+                  if (recipe.mediaOf(step).isNotEmpty)
+                    MediaList(media: recipe.mediaOf(step)),
                 ],
               ),
             ),
           ),
         ),
+      if (history.isNotEmpty) ...[
+        SectionTitle(l10n.history),
+        for (final meal in history.take(10))
+          ListTile(
+            leading: const Icon(Icons.event_available_outlined),
+            title: Text(DateFormat.yMMMMd(l10n.localeName).format(meal.date)),
+            subtitle: meal.rating == null && meal.notes == null
+                ? null
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (meal.rating case final rating?)
+                        Semantics(
+                          label: l10n.stars(rating),
+                          excludeSemantics: true,
+                          child: Text('★' * rating + '☆' * (5 - rating)),
+                        ),
+                      if (meal.notes case final notes?) Text(notes),
+                    ],
+                  ),
+          ),
+      ],
     ];
   }
 }
