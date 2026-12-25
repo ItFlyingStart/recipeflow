@@ -138,6 +138,9 @@ class FakeMediaStore extends MediaStore {
   @override
   Future<String> addVideo(File source) async => _store(source);
 
+  @override
+  Future<void> addBytes(String name, Uint8List bytes) async => files.add(name);
+
   String _store(File source) {
     final name = 'stored-${p.basename(source.path)}';
     files.add(name);

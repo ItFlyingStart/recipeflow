@@ -39,6 +39,12 @@ class MediaStore {
     );
   }
 
+  /// Stores a file of the app itself under its own name.
+  Future<void> addBytes(String name, Uint8List bytes) async {
+    await directory.create(recursive: true);
+    await file(name).writeAsBytes(bytes, flush: true);
+  }
+
   Future<String> _add(
     String extension,
     Future<void> Function(File target) write,

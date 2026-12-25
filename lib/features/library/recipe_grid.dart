@@ -90,7 +90,8 @@ class RecipeCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
+                    // Takes the space left over, so that the facts line up.
+                    Expanded(
                       child: Text(
                         l10n.titleOf(recipe.title, recipe.originalLocale),
                         maxLines: 2,

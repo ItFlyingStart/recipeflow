@@ -4,6 +4,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 
 import '../domain/recipe.dart';
+import '../services/media_store.dart';
 import 'recipe_repository.dart';
 
 Future<List<Recipe>> loadSamples(AssetBundle bundle) async {
@@ -16,14 +17,22 @@ Future<List<Recipe>> loadSamples(AssetBundle bundle) async {
   ];
 }
 
-/// Adds the sample recipes that are not in the cookbook yet.
-Future<void> addSamples(RecipeRepository repository, AssetBundle bundle) async {
+/// Adds the sample recipes that are not in the cookbook yet, with their photos.
+Future<void> addSamples(
+  RecipeRepository repository,
+  MediaStore media,
+  AssetBundle bundle,
+) async {
   for (final recipe in await loadSamples(bundle)) {
     if (await repository.load(recipe.id) != null) continue;
     recipe
       ..revision = 1
       ..createdAt = clock.now()
       ..updatedAt = clock.now();
+    for (final photo in recipe.media) {
+      final data = await bundle.load('assets/samples/${photo.file}');
+      await media.addBytes(photo.file!, Uint8List.sublistView(data));
+    }
     await repository.write(recipe);
   }
 }

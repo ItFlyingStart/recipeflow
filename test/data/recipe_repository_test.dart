@@ -93,9 +93,9 @@ void main() {
   });
 
   test('samples are added once', () async {
-    await addSamples(repository, rootBundle);
+    await addSamples(repository, FakeMediaStore(), rootBundle);
     await repository.delete('sample-pancakes');
-    await addSamples(repository, rootBundle);
+    await addSamples(repository, FakeMediaStore(), rootBundle);
     expect(await repository.watchSummaries().first, hasLength(6));
   });
 

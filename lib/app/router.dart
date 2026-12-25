@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../features/cooking/cooking_screen.dart';
 import '../features/editor/editor_screen.dart';
@@ -37,7 +38,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/cook',
-        builder: (context, state) => const CookingScreen(),
+        // Keeps messages of earlier screens off the large buttons.
+        builder: (context, state) =>
+            const ScaffoldMessenger(child: CookingScreen()),
       ),
       GoRoute(path: '/new', builder: (context, state) => const EditorScreen()),
       GoRoute(

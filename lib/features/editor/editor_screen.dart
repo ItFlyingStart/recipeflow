@@ -233,7 +233,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         ),
         body: _missing
             ? EmptyState(
-                icon: Icons.menu_book_outlined,
+                scene: Scene.search,
                 title: l10n.noResultsTitle,
                 message: l10n.recipeGone,
               )

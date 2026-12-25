@@ -89,7 +89,7 @@ class ShoppingScreen extends ConsumerWidget {
         builder: (items) {
           if (items.isEmpty) {
             return EmptyState(
-              icon: Icons.shopping_basket_outlined,
+              scene: Scene.basket,
               title: l10n.shoppingEmptyTitle,
               message: l10n.shoppingEmptyMessage,
             );

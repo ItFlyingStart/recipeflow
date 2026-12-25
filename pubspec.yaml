@@ -82,6 +82,8 @@ flutter:
     - assets/fonts/OFL-CormorantGaramond.txt
     - assets/fonts/OFL-Inter.txt
     - assets/samples/
+    - assets/scenes/
+    - assets/categories/
     - assets/sounds/timer_bell.ogg
   fonts:
     - family: Cormorant Garamond

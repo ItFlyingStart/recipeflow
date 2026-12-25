@@ -158,7 +158,7 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
         onRetry: () => ref.invalidate(recipeProvider(widget.id)),
         builder: (recipe) => recipe == null
             ? EmptyState(
-                icon: Icons.menu_book_outlined,
+                scene: Scene.search,
                 title: l10n.noResultsTitle,
                 message: l10n.recipeGone,
               )

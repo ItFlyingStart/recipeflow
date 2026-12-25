@@ -1,960 +1,1026 @@
 {
- "version": 1,
- "recipes": [
-  {
-   "id": "sample-tomato-pasta",
-   "originalLocale": "en",
-   "title": {
-    "en": "Tomato pasta",
-    "nl": "Tomatenpasta"
-   },
-   "description": {
-    "en": "Simple weeknight pasta.",
-    "nl": "Eenvoudige pasta voor doordeweeks."
-   },
-   "category": "dinner",
-   "cuisine": "Italian",
-   "servings": 2,
-   "prepMinutes": 10,
-   "cookMinutes": 20,
-   "difficulty": "easy",
-   "ingredients": [
+  "version": 1,
+  "recipes": [
     {
-     "id": "sample-tomato-pasta-i1",
-     "name": {
-      "en": "Pasta",
-      "nl": "Pasta"
-     },
-     "quantity": 200,
-     "unit": "g",
-     "aisle": "pantry"
+      "id": "sample-tomato-pasta",
+      "originalLocale": "en",
+      "title": {
+        "en": "Tomato pasta",
+        "nl": "Tomatenpasta"
+      },
+      "description": {
+        "en": "Simple weeknight pasta.",
+        "nl": "Eenvoudige pasta voor doordeweeks."
+      },
+      "category": "dinner",
+      "cuisine": "Italian",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "ingredients": [
+        {
+          "id": "sample-tomato-pasta-i1",
+          "name": {
+            "en": "Pasta",
+            "nl": "Pasta"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-tomato-pasta-i2",
+          "name": {
+            "en": "Tomatoes",
+            "nl": "Tomaten"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-tomato-pasta-i3",
+          "name": {
+            "en": "Olive oil",
+            "nl": "Olijfolie"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-tomato-pasta-i4",
+          "name": {
+            "en": "Garlic",
+            "nl": "Knoflook"
+          },
+          "quantity": 2,
+          "unit": "clove",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-tomato-pasta-i5",
+          "name": {
+            "en": "Basil",
+            "nl": "Basilicum"
+          },
+          "aisle": "produce",
+          "freeText": {
+            "en": "a few leaves",
+            "nl": "enkele blaadjes"
+          },
+          "optional": true
+        }
+      ],
+      "prepItems": [
+        {
+          "id": "sample-tomato-pasta-p1",
+          "text": {
+            "en": "Prepare a pot and a pan",
+            "nl": "Zet een kookpan en een koekenpan klaar"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "sample-tomato-pasta-s1",
+          "title": {
+            "en": "Prepare the tomatoes",
+            "nl": "Bereid de tomaten voor"
+          },
+          "instruction": {
+            "en": "Chop the tomatoes and slice the garlic.",
+            "nl": "Snijd de tomaten in stukjes en de knoflook in plakjes."
+          },
+          "ingredientIds": [
+            "sample-tomato-pasta-i2",
+            "sample-tomato-pasta-i4"
+          ]
+        },
+        {
+          "id": "sample-tomato-pasta-s2",
+          "title": {
+            "en": "Cook the pasta",
+            "nl": "Kook de pasta"
+          },
+          "instruction": {
+            "en": "Cook the pasta in salted water, following the time on the package. Keep a cup of the cooking water.",
+            "nl": "Kook de pasta in water met zout volgens de tijd op de verpakking. Bewaar een kopje kookvocht."
+          },
+          "ingredientIds": [
+            "sample-tomato-pasta-i1"
+          ],
+          "timerSeconds": 600
+        },
+        {
+          "id": "sample-tomato-pasta-s3",
+          "title": {
+            "en": "Make the sauce",
+            "nl": "Maak de saus"
+          },
+          "instruction": {
+            "en": "Heat the oil and fry the garlic briefly. Add the tomatoes and simmer until soft. Toss with the pasta and a splash of cooking water.",
+            "nl": "Verhit de olie en bak de knoflook kort. Voeg de tomaten toe en laat ze zacht worden. Meng met de pasta en een scheutje kookvocht."
+          },
+          "ingredientIds": [
+            "sample-tomato-pasta-i1",
+            "sample-tomato-pasta-i2",
+            "sample-tomato-pasta-i3",
+            "sample-tomato-pasta-i4",
+            "sample-tomato-pasta-i5"
+          ],
+          "timerSeconds": 600
+        }
+      ],
+      "media": [
+        {
+          "id": "sample-tomato-pasta-cover",
+          "kind": "photo",
+          "file": "tomato-pasta.webp",
+          "isCover": true
+        },
+        {
+          "id": "sample-tomato-pasta-photo1",
+          "kind": "photo",
+          "stepId": "sample-tomato-pasta-s1",
+          "file": "tomato-pasta-1.webp"
+        },
+        {
+          "id": "sample-tomato-pasta-photo2",
+          "kind": "photo",
+          "stepId": "sample-tomato-pasta-s2",
+          "file": "tomato-pasta-2.webp"
+        },
+        {
+          "id": "sample-tomato-pasta-photo3",
+          "kind": "photo",
+          "stepId": "sample-tomato-pasta-s3",
+          "file": "tomato-pasta-3.webp"
+        }
+      ]
     },
     {
-     "id": "sample-tomato-pasta-i2",
-     "name": {
-      "en": "Tomatoes",
-      "nl": "Tomaten"
-     },
-     "quantity": 400,
-     "unit": "g",
-     "aisle": "produce"
+      "id": "sample-vegetable-soup",
+      "originalLocale": "en",
+      "title": {
+        "en": "Vegetable soup",
+        "nl": "Groentesoep"
+      },
+      "description": {
+        "en": "A big pan of soup that tastes even better tomorrow.",
+        "nl": "Een grote pan soep die morgen nog lekkerder is."
+      },
+      "category": "soup",
+      "cuisine": "Dutch",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "ingredients": [
+        {
+          "id": "sample-vegetable-soup-i1",
+          "name": {
+            "en": "Onion",
+            "nl": "Ui"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-vegetable-soup-i2",
+          "name": {
+            "en": "Carrots",
+            "nl": "Wortels"
+          },
+          "quantity": 3,
+          "unit": "piece",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-vegetable-soup-i3",
+          "name": {
+            "en": "Leek",
+            "nl": "Prei"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-vegetable-soup-i4",
+          "name": {
+            "en": "Celeriac",
+            "nl": "Knolselderij"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-vegetable-soup-i5",
+          "name": {
+            "en": "Vegetable stock",
+            "nl": "Groentebouillon"
+          },
+          "quantity": 1.5,
+          "unit": "l",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-vegetable-soup-i6",
+          "name": {
+            "en": "Olive oil",
+            "nl": "Olijfolie"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-vegetable-soup-i7",
+          "name": {
+            "en": "Parsley",
+            "nl": "Peterselie"
+          },
+          "quantity": 0.5,
+          "unit": "bunch",
+          "aisle": "produce",
+          "optional": true
+        }
+      ],
+      "prepItems": [
+        {
+          "id": "sample-vegetable-soup-p1",
+          "text": {
+            "en": "Put a large pan ready",
+            "nl": "Zet een grote pan klaar"
+          }
+        },
+        {
+          "id": "sample-vegetable-soup-p2",
+          "text": {
+            "en": "Wash the vegetables",
+            "nl": "Was de groenten"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "sample-vegetable-soup-s1",
+          "title": {
+            "en": "Cut the vegetables",
+            "nl": "Snijd de groenten"
+          },
+          "instruction": {
+            "en": "Chop the onion. Cut the carrots, leek and celeriac into small pieces.",
+            "nl": "Snipper de ui. Snijd de wortels, prei en knolselderij in kleine stukjes."
+          },
+          "ingredientIds": [
+            "sample-vegetable-soup-i1",
+            "sample-vegetable-soup-i2",
+            "sample-vegetable-soup-i3",
+            "sample-vegetable-soup-i4"
+          ]
+        },
+        {
+          "id": "sample-vegetable-soup-s2",
+          "title": {
+            "en": "Fry gently",
+            "nl": "Fruit zachtjes"
+          },
+          "instruction": {
+            "en": "Heat the oil in the pan and fry the vegetables gently, without browning them.",
+            "nl": "Verhit de olie in de pan en fruit de groenten zachtjes, zonder ze te bruinen."
+          },
+          "ingredientIds": [
+            "sample-vegetable-soup-i1",
+            "sample-vegetable-soup-i2",
+            "sample-vegetable-soup-i3",
+            "sample-vegetable-soup-i4",
+            "sample-vegetable-soup-i6"
+          ],
+          "timerSeconds": 300
+        },
+        {
+          "id": "sample-vegetable-soup-s3",
+          "title": {
+            "en": "Simmer",
+            "nl": "Laat koken"
+          },
+          "instruction": {
+            "en": "Add the stock, bring to the boil and simmer until the vegetables are tender.",
+            "nl": "Voeg de bouillon toe, breng aan de kook en laat zachtjes koken tot de groenten gaar zijn."
+          },
+          "ingredientIds": [
+            "sample-vegetable-soup-i5"
+          ],
+          "timerSeconds": 1200
+        },
+        {
+          "id": "sample-vegetable-soup-s4",
+          "title": {
+            "en": "Serve",
+            "nl": "Serveer"
+          },
+          "instruction": {
+            "en": "Season to taste and sprinkle with chopped parsley.",
+            "nl": "Breng op smaak en bestrooi met gehakte peterselie."
+          },
+          "ingredientIds": [
+            "sample-vegetable-soup-i7"
+          ]
+        }
+      ],
+      "media": [
+        {
+          "id": "sample-vegetable-soup-cover",
+          "kind": "photo",
+          "file": "vegetable-soup.webp",
+          "isCover": true
+        }
+      ]
     },
     {
-     "id": "sample-tomato-pasta-i3",
-     "name": {
-      "en": "Olive oil",
-      "nl": "Olijfolie"
-     },
-     "quantity": 2,
-     "unit": "tbsp",
-     "aisle": "pantry"
+      "id": "sample-pancakes",
+      "originalLocale": "en",
+      "title": {
+        "en": "Dutch pancakes",
+        "nl": "Pannenkoeken"
+      },
+      "description": {
+        "en": "Large, thin pancakes for the whole table.",
+        "nl": "Grote, dunne pannenkoeken voor de hele tafel."
+      },
+      "category": "lunch",
+      "cuisine": "Dutch",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "ingredients": [
+        {
+          "id": "sample-pancakes-i1",
+          "name": {
+            "en": "Plain flour",
+            "nl": "Bloem"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-pancakes-i2",
+          "name": {
+            "en": "Milk",
+            "nl": "Melk"
+          },
+          "quantity": 500,
+          "unit": "ml",
+          "aisle": "dairyAndEggs"
+        },
+        {
+          "id": "sample-pancakes-i3",
+          "name": {
+            "en": "Eggs",
+            "nl": "Eieren"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairyAndEggs"
+        },
+        {
+          "id": "sample-pancakes-i4",
+          "name": {
+            "en": "Salt",
+            "nl": "Zout"
+          },
+          "aisle": "spices",
+          "freeText": {
+            "en": "a pinch",
+            "nl": "een snufje"
+          }
+        },
+        {
+          "id": "sample-pancakes-i5",
+          "name": {
+            "en": "Butter",
+            "nl": "Boter"
+          },
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "dairyAndEggs"
+        },
+        {
+          "id": "sample-pancakes-i6",
+          "name": {
+            "en": "Syrup",
+            "nl": "Stroop"
+          },
+          "aisle": "pantry",
+          "freeText": {
+            "en": "to serve",
+            "nl": "voor erbij"
+          },
+          "optional": true
+        }
+      ],
+      "prepItems": [
+        {
+          "id": "sample-pancakes-p1",
+          "text": {
+            "en": "Take out a large frying pan",
+            "nl": "Pak een grote koekenpan"
+          }
+        },
+        {
+          "id": "sample-pancakes-p2",
+          "text": {
+            "en": "Keep a plate warm",
+            "nl": "Houd een bord warm"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "sample-pancakes-s1",
+          "title": {
+            "en": "Make the batter",
+            "nl": "Maak het beslag"
+          },
+          "instruction": {
+            "en": "Mix the flour and salt with half of the milk until smooth. Whisk in the eggs, then the rest of the milk.",
+            "nl": "Meng de bloem en het zout met de helft van de melk tot een glad beslag. Klop de eieren erdoor en daarna de rest van de melk."
+          },
+          "ingredientIds": [
+            "sample-pancakes-i1",
+            "sample-pancakes-i2",
+            "sample-pancakes-i3",
+            "sample-pancakes-i4"
+          ]
+        },
+        {
+          "id": "sample-pancakes-s2",
+          "title": {
+            "en": "Let it rest",
+            "nl": "Laat rusten"
+          },
+          "instruction": {
+            "en": "Leave the batter to rest.",
+            "nl": "Laat het beslag rusten."
+          },
+          "timerSeconds": 600
+        },
+        {
+          "id": "sample-pancakes-s3",
+          "title": {
+            "en": "Bake the first side",
+            "nl": "Bak de eerste kant"
+          },
+          "instruction": {
+            "en": "Melt a little butter in the pan. Pour in a thin layer of batter and bake until the top is dry.",
+            "nl": "Smelt een klontje boter in de pan. Giet er een dun laagje beslag in en bak tot de bovenkant droog is."
+          },
+          "ingredientIds": [
+            "sample-pancakes-i5"
+          ],
+          "timerSeconds": 120
+        },
+        {
+          "id": "sample-pancakes-s4",
+          "title": {
+            "en": "Turn and repeat",
+            "nl": "Keer om en herhaal"
+          },
+          "instruction": {
+            "en": "Turn the pancake and bake the other side for about a minute. Repeat with the rest of the batter and serve with syrup.",
+            "nl": "Keer de pannenkoek om en bak de andere kant ongeveer een minuut. Herhaal met de rest van het beslag en serveer met stroop."
+          },
+          "ingredientIds": [
+            "sample-pancakes-i5",
+            "sample-pancakes-i6"
+          ],
+          "timerSeconds": 60
+        }
+      ],
+      "media": [
+        {
+          "id": "sample-pancakes-cover",
+          "kind": "photo",
+          "file": "pancakes.webp",
+          "isCover": true
+        }
+      ]
     },
     {
-     "id": "sample-tomato-pasta-i4",
-     "name": {
-      "en": "Garlic",
-      "nl": "Knoflook"
-     },
-     "quantity": 2,
-     "unit": "clove",
-     "aisle": "produce"
+      "id": "sample-chicken-tray-bake",
+      "originalLocale": "en",
+      "title": {
+        "en": "Lemon chicken tray bake",
+        "nl": "Citroenkip uit de oven"
+      },
+      "description": {
+        "en": "Chicken, potatoes and lemon from one baking tray.",
+        "nl": "Kip, aardappelen en citroen van één bakplaat."
+      },
+      "category": "dinner",
+      "cuisine": "Mediterranean",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "ingredients": [
+        {
+          "id": "sample-chicken-tray-bake-i1",
+          "name": {
+            "en": "Chicken thighs, bone in",
+            "nl": "Kippendijen met bot"
+          },
+          "quantity": 8,
+          "unit": "piece",
+          "aisle": "meatAndFish"
+        },
+        {
+          "id": "sample-chicken-tray-bake-i2",
+          "name": {
+            "en": "Waxy potatoes",
+            "nl": "Vastkokende aardappelen"
+          },
+          "quantity": 800,
+          "unit": "g",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chicken-tray-bake-i3",
+          "name": {
+            "en": "Red onions",
+            "nl": "Rode uien"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chicken-tray-bake-i4",
+          "name": {
+            "en": "Lemon",
+            "nl": "Citroen"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chicken-tray-bake-i5",
+          "name": {
+            "en": "Olive oil",
+            "nl": "Olijfolie"
+          },
+          "quantity": 3,
+          "unit": "tbsp",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-chicken-tray-bake-i6",
+          "name": {
+            "en": "Dried oregano",
+            "nl": "Gedroogde oregano"
+          },
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "spices"
+        }
+      ],
+      "prepItems": [
+        {
+          "id": "sample-chicken-tray-bake-p1",
+          "text": {
+            "en": "Heat the oven to 200 °C",
+            "nl": "Verwarm de oven voor op 200 °C"
+          }
+        },
+        {
+          "id": "sample-chicken-tray-bake-p2",
+          "text": {
+            "en": "Put a large baking tray ready",
+            "nl": "Zet een grote bakplaat klaar"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "sample-chicken-tray-bake-s1",
+          "title": {
+            "en": "Cut the vegetables",
+            "nl": "Snijd de groenten"
+          },
+          "instruction": {
+            "en": "Cut the potatoes into wedges, the onions into quarters and the lemon into slices.",
+            "nl": "Snijd de aardappelen in partjes, de uien in kwarten en de citroen in plakjes."
+          },
+          "ingredientIds": [
+            "sample-chicken-tray-bake-i2",
+            "sample-chicken-tray-bake-i3",
+            "sample-chicken-tray-bake-i4"
+          ]
+        },
+        {
+          "id": "sample-chicken-tray-bake-s2",
+          "title": {
+            "en": "Fill the tray",
+            "nl": "Vul de bakplaat"
+          },
+          "instruction": {
+            "en": "Mix everything with the oil, oregano, salt and pepper on the tray. Put the chicken on top, skin side up. Wash your hands after touching raw chicken.",
+            "nl": "Meng alles op de bakplaat met de olie, oregano, zout en peper. Leg de kip erop met het vel naar boven. Was je handen na het aanraken van rauwe kip."
+          },
+          "ingredientIds": [
+            "sample-chicken-tray-bake-i1",
+            "sample-chicken-tray-bake-i2",
+            "sample-chicken-tray-bake-i3",
+            "sample-chicken-tray-bake-i4",
+            "sample-chicken-tray-bake-i5",
+            "sample-chicken-tray-bake-i6"
+          ]
+        },
+        {
+          "id": "sample-chicken-tray-bake-s3",
+          "title": {
+            "en": "Roast",
+            "nl": "Rooster"
+          },
+          "instruction": {
+            "en": "Roast until the chicken is golden and cooked through, with clear juices and at least 75 °C inside.",
+            "nl": "Rooster tot de kip goudbruin en helemaal gaar is, met helder vocht en minstens 75 °C vanbinnen."
+          },
+          "timerSeconds": 2700
+        }
+      ],
+      "media": [
+        {
+          "id": "sample-chicken-tray-bake-cover",
+          "kind": "photo",
+          "file": "chicken-tray-bake.webp",
+          "isCover": true
+        }
+      ]
     },
     {
-     "id": "sample-tomato-pasta-i5",
-     "name": {
-      "en": "Basil",
-      "nl": "Basilicum"
-     },
-     "aisle": "produce",
-     "freeText": {
-      "en": "a few leaves",
-      "nl": "enkele blaadjes"
-     },
-     "optional": true
+      "id": "sample-chickpea-curry",
+      "originalLocale": "en",
+      "title": {
+        "en": "Chickpea curry",
+        "nl": "Kikkererwtencurry"
+      },
+      "description": {
+        "en": "A creamy curry, mostly from the pantry.",
+        "nl": "Een romige curry, vooral uit de voorraadkast."
+      },
+      "category": "dinner",
+      "cuisine": "Indian",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "difficulty": "medium",
+      "ingredients": [
+        {
+          "id": "sample-chickpea-curry-i1",
+          "name": {
+            "en": "Onion",
+            "nl": "Ui"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chickpea-curry-i2",
+          "name": {
+            "en": "Garlic",
+            "nl": "Knoflook"
+          },
+          "quantity": 3,
+          "unit": "clove",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chickpea-curry-i3",
+          "name": {
+            "en": "Fresh ginger, grated",
+            "nl": "Verse gember, geraspt"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chickpea-curry-i4",
+          "name": {
+            "en": "Curry powder",
+            "nl": "Kerriepoeder"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "spices"
+        },
+        {
+          "id": "sample-chickpea-curry-i5",
+          "name": {
+            "en": "Chopped tomatoes",
+            "nl": "Tomatenblokjes"
+          },
+          "quantity": 1,
+          "unit": "can",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-chickpea-curry-i6",
+          "name": {
+            "en": "Chickpeas",
+            "nl": "Kikkererwten"
+          },
+          "quantity": 2,
+          "unit": "can",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-chickpea-curry-i7",
+          "name": {
+            "en": "Coconut milk",
+            "nl": "Kokosmelk"
+          },
+          "quantity": 400,
+          "unit": "ml",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-chickpea-curry-i8",
+          "name": {
+            "en": "Spinach",
+            "nl": "Spinazie"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-chickpea-curry-i9",
+          "name": {
+            "en": "Sunflower oil",
+            "nl": "Zonnebloemolie"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry"
+        }
+      ],
+      "prepItems": [
+        {
+          "id": "sample-chickpea-curry-p1",
+          "text": {
+            "en": "Drain and rinse the chickpeas",
+            "nl": "Laat de kikkererwten uitlekken en spoel ze af"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "sample-chickpea-curry-s1",
+          "title": {
+            "en": "Make the base",
+            "nl": "Maak de basis"
+          },
+          "instruction": {
+            "en": "Chop the onion and garlic. Fry them in the oil with the ginger until soft.",
+            "nl": "Snipper de ui en knoflook. Fruit ze met de gember in de olie tot ze zacht zijn."
+          },
+          "ingredientIds": [
+            "sample-chickpea-curry-i1",
+            "sample-chickpea-curry-i2",
+            "sample-chickpea-curry-i3",
+            "sample-chickpea-curry-i9"
+          ],
+          "timerSeconds": 300
+        },
+        {
+          "id": "sample-chickpea-curry-s2",
+          "title": {
+            "en": "Add the spices",
+            "nl": "Voeg de specerijen toe"
+          },
+          "instruction": {
+            "en": "Stir in the curry powder and fry for one minute, until fragrant.",
+            "nl": "Roer het kerriepoeder erdoor en bak een minuut mee, tot het geurt."
+          },
+          "ingredientIds": [
+            "sample-chickpea-curry-i4"
+          ],
+          "timerSeconds": 60
+        },
+        {
+          "id": "sample-chickpea-curry-s3",
+          "title": {
+            "en": "Simmer",
+            "nl": "Laat pruttelen"
+          },
+          "instruction": {
+            "en": "Add the tomatoes, chickpeas and coconut milk. Simmer until slightly thickened.",
+            "nl": "Voeg de tomaten, kikkererwten en kokosmelk toe. Laat pruttelen tot de saus iets is ingedikt."
+          },
+          "ingredientIds": [
+            "sample-chickpea-curry-i5",
+            "sample-chickpea-curry-i6",
+            "sample-chickpea-curry-i7"
+          ],
+          "timerSeconds": 900
+        },
+        {
+          "id": "sample-chickpea-curry-s4",
+          "title": {
+            "en": "Finish with spinach",
+            "nl": "Maak af met spinazie"
+          },
+          "instruction": {
+            "en": "Stir in the spinach until it wilts. Season with salt and serve with rice.",
+            "nl": "Roer de spinazie erdoor tot die is geslonken. Breng op smaak met zout en serveer met rijst."
+          },
+          "ingredientIds": [
+            "sample-chickpea-curry-i8"
+          ]
+        }
+      ],
+      "media": [
+        {
+          "id": "sample-chickpea-curry-cover",
+          "kind": "photo",
+          "file": "chickpea-curry.webp",
+          "isCover": true
+        }
+      ]
+    },
+    {
+      "id": "sample-apple-crumble",
+      "originalLocale": "en",
+      "title": {
+        "en": "Apple crumble",
+        "nl": "Appelkruimel"
+      },
+      "description": {
+        "en": "Warm apples under a crisp, buttery layer.",
+        "nl": "Warme appels onder een knapperig laagje met boter."
+      },
+      "category": "dessert",
+      "cuisine": "British",
+      "servings": 6,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "easy",
+      "ingredients": [
+        {
+          "id": "sample-apple-crumble-i1",
+          "name": {
+            "en": "Apples",
+            "nl": "Appels"
+          },
+          "quantity": 1,
+          "unit": "kg",
+          "aisle": "produce"
+        },
+        {
+          "id": "sample-apple-crumble-i2",
+          "name": {
+            "en": "Ground cinnamon",
+            "nl": "Gemalen kaneel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "spices"
+        },
+        {
+          "id": "sample-apple-crumble-i3",
+          "name": {
+            "en": "Plain flour",
+            "nl": "Bloem"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-apple-crumble-i4",
+          "name": {
+            "en": "Sugar",
+            "nl": "Suiker"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "pantry"
+        },
+        {
+          "id": "sample-apple-crumble-i5",
+          "name": {
+            "en": "Cold butter",
+            "nl": "Koude boter"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "dairyAndEggs"
+        },
+        {
+          "id": "sample-apple-crumble-i6",
+          "name": {
+            "en": "Rolled oats",
+            "nl": "Havermout"
+          },
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "pantry",
+          "optional": true
+        }
+      ],
+      "prepItems": [
+        {
+          "id": "sample-apple-crumble-p1",
+          "text": {
+            "en": "Heat the oven to 190 °C",
+            "nl": "Verwarm de oven voor op 190 °C"
+          }
+        },
+        {
+          "id": "sample-apple-crumble-p2",
+          "text": {
+            "en": "Grease an oven dish",
+            "nl": "Vet een ovenschaal in"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "sample-apple-crumble-s1",
+          "title": {
+            "en": "Prepare the apples",
+            "nl": "Bereid de appels voor"
+          },
+          "instruction": {
+            "en": "Peel the apples and cut them into chunks. Mix with the cinnamon in the oven dish.",
+            "nl": "Schil de appels en snijd ze in stukken. Meng ze met de kaneel in de ovenschaal."
+          },
+          "ingredientIds": [
+            "sample-apple-crumble-i1",
+            "sample-apple-crumble-i2"
+          ]
+        },
+        {
+          "id": "sample-apple-crumble-s2",
+          "title": {
+            "en": "Make the crumble",
+            "nl": "Maak de kruimel"
+          },
+          "instruction": {
+            "en": "Rub the flour, sugar and butter between your fingers into coarse crumbs. Mix in the oats.",
+            "nl": "Wrijf de bloem, suiker en boter tussen je vingers tot grove kruimels. Meng de havermout erdoor."
+          },
+          "ingredientIds": [
+            "sample-apple-crumble-i3",
+            "sample-apple-crumble-i4",
+            "sample-apple-crumble-i5",
+            "sample-apple-crumble-i6"
+          ]
+        },
+        {
+          "id": "sample-apple-crumble-s3",
+          "title": {
+            "en": "Bake",
+            "nl": "Bak"
+          },
+          "instruction": {
+            "en": "Spread the crumbs over the apples and bake until golden brown.",
+            "nl": "Verdeel de kruimels over de appels en bak tot ze goudbruin zijn."
+          },
+          "timerSeconds": 2100
+        },
+        {
+          "id": "sample-apple-crumble-s4",
+          "title": {
+            "en": "Let it cool",
+            "nl": "Laat afkoelen"
+          },
+          "instruction": {
+            "en": "Let the crumble cool a little before serving.",
+            "nl": "Laat de appelkruimel voor het serveren iets afkoelen."
+          },
+          "timerSeconds": 600
+        }
+      ],
+      "media": [
+        {
+          "id": "sample-apple-crumble-cover",
+          "kind": "photo",
+          "file": "apple-crumble.webp",
+          "isCover": true
+        }
+      ]
     }
-   ],
-   "prepItems": [
-    {
-     "id": "sample-tomato-pasta-p1",
-     "text": {
-      "en": "Prepare a pot and a pan",
-      "nl": "Zet een kookpan en een koekenpan klaar"
-     }
-    }
-   ],
-   "steps": [
-    {
-     "id": "sample-tomato-pasta-s1",
-     "title": {
-      "en": "Prepare the tomatoes",
-      "nl": "Bereid de tomaten voor"
-     },
-     "instruction": {
-      "en": "Chop the tomatoes and slice the garlic.",
-      "nl": "Snijd de tomaten in stukjes en de knoflook in plakjes."
-     },
-     "ingredientIds": [
-      "sample-tomato-pasta-i2",
-      "sample-tomato-pasta-i4"
-     ]
-    },
-    {
-     "id": "sample-tomato-pasta-s2",
-     "title": {
-      "en": "Cook the pasta",
-      "nl": "Kook de pasta"
-     },
-     "instruction": {
-      "en": "Cook the pasta in salted water, following the time on the package. Keep a cup of the cooking water.",
-      "nl": "Kook de pasta in water met zout volgens de tijd op de verpakking. Bewaar een kopje kookvocht."
-     },
-     "ingredientIds": [
-      "sample-tomato-pasta-i1"
-     ],
-     "timerSeconds": 600
-    },
-    {
-     "id": "sample-tomato-pasta-s3",
-     "title": {
-      "en": "Make the sauce",
-      "nl": "Maak de saus"
-     },
-     "instruction": {
-      "en": "Heat the oil and fry the garlic briefly. Add the tomatoes and simmer until soft. Toss with the pasta and a splash of cooking water.",
-      "nl": "Verhit de olie en bak de knoflook kort. Voeg de tomaten toe en laat ze zacht worden. Meng met de pasta en een scheutje kookvocht."
-     },
-     "ingredientIds": [
-      "sample-tomato-pasta-i1",
-      "sample-tomato-pasta-i2",
-      "sample-tomato-pasta-i3",
-      "sample-tomato-pasta-i4",
-      "sample-tomato-pasta-i5"
-     ],
-     "timerSeconds": 600
-    }
-   ]
-  },
-  {
-   "id": "sample-vegetable-soup",
-   "originalLocale": "en",
-   "title": {
-    "en": "Vegetable soup",
-    "nl": "Groentesoep"
-   },
-   "description": {
-    "en": "A big pan of soup that tastes even better tomorrow.",
-    "nl": "Een grote pan soep die morgen nog lekkerder is."
-   },
-   "category": "soup",
-   "cuisine": "Dutch",
-   "servings": 4,
-   "prepMinutes": 15,
-   "cookMinutes": 30,
-   "difficulty": "easy",
-   "ingredients": [
-    {
-     "id": "sample-vegetable-soup-i1",
-     "name": {
-      "en": "Onion",
-      "nl": "Ui"
-     },
-     "quantity": 1,
-     "unit": "piece",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-vegetable-soup-i2",
-     "name": {
-      "en": "Carrots",
-      "nl": "Wortels"
-     },
-     "quantity": 3,
-     "unit": "piece",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-vegetable-soup-i3",
-     "name": {
-      "en": "Leek",
-      "nl": "Prei"
-     },
-     "quantity": 1,
-     "unit": "piece",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-vegetable-soup-i4",
-     "name": {
-      "en": "Celeriac",
-      "nl": "Knolselderij"
-     },
-     "quantity": 200,
-     "unit": "g",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-vegetable-soup-i5",
-     "name": {
-      "en": "Vegetable stock",
-      "nl": "Groentebouillon"
-     },
-     "quantity": 1.5,
-     "unit": "l",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-vegetable-soup-i6",
-     "name": {
-      "en": "Olive oil",
-      "nl": "Olijfolie"
-     },
-     "quantity": 1,
-     "unit": "tbsp",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-vegetable-soup-i7",
-     "name": {
-      "en": "Parsley",
-      "nl": "Peterselie"
-     },
-     "quantity": 0.5,
-     "unit": "bunch",
-     "aisle": "produce",
-     "optional": true
-    }
-   ],
-   "prepItems": [
-    {
-     "id": "sample-vegetable-soup-p1",
-     "text": {
-      "en": "Put a large pan ready",
-      "nl": "Zet een grote pan klaar"
-     }
-    },
-    {
-     "id": "sample-vegetable-soup-p2",
-     "text": {
-      "en": "Wash the vegetables",
-      "nl": "Was de groenten"
-     }
-    }
-   ],
-   "steps": [
-    {
-     "id": "sample-vegetable-soup-s1",
-     "title": {
-      "en": "Cut the vegetables",
-      "nl": "Snijd de groenten"
-     },
-     "instruction": {
-      "en": "Chop the onion. Cut the carrots, leek and celeriac into small pieces.",
-      "nl": "Snipper de ui. Snijd de wortels, prei en knolselderij in kleine stukjes."
-     },
-     "ingredientIds": [
-      "sample-vegetable-soup-i1",
-      "sample-vegetable-soup-i2",
-      "sample-vegetable-soup-i3",
-      "sample-vegetable-soup-i4"
-     ]
-    },
-    {
-     "id": "sample-vegetable-soup-s2",
-     "title": {
-      "en": "Fry gently",
-      "nl": "Fruit zachtjes"
-     },
-     "instruction": {
-      "en": "Heat the oil in the pan and fry the vegetables gently, without browning them.",
-      "nl": "Verhit de olie in de pan en fruit de groenten zachtjes, zonder ze te bruinen."
-     },
-     "ingredientIds": [
-      "sample-vegetable-soup-i1",
-      "sample-vegetable-soup-i2",
-      "sample-vegetable-soup-i3",
-      "sample-vegetable-soup-i4",
-      "sample-vegetable-soup-i6"
-     ],
-     "timerSeconds": 300
-    },
-    {
-     "id": "sample-vegetable-soup-s3",
-     "title": {
-      "en": "Simmer",
-      "nl": "Laat koken"
-     },
-     "instruction": {
-      "en": "Add the stock, bring to the boil and simmer until the vegetables are tender.",
-      "nl": "Voeg de bouillon toe, breng aan de kook en laat zachtjes koken tot de groenten gaar zijn."
-     },
-     "ingredientIds": [
-      "sample-vegetable-soup-i5"
-     ],
-     "timerSeconds": 1200
-    },
-    {
-     "id": "sample-vegetable-soup-s4",
-     "title": {
-      "en": "Serve",
-      "nl": "Serveer"
-     },
-     "instruction": {
-      "en": "Season to taste and sprinkle with chopped parsley.",
-      "nl": "Breng op smaak en bestrooi met gehakte peterselie."
-     },
-     "ingredientIds": [
-      "sample-vegetable-soup-i7"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sample-pancakes",
-   "originalLocale": "en",
-   "title": {
-    "en": "Dutch pancakes",
-    "nl": "Pannenkoeken"
-   },
-   "description": {
-    "en": "Large, thin pancakes for the whole table.",
-    "nl": "Grote, dunne pannenkoeken voor de hele tafel."
-   },
-   "category": "lunch",
-   "cuisine": "Dutch",
-   "servings": 4,
-   "prepMinutes": 10,
-   "cookMinutes": 30,
-   "difficulty": "easy",
-   "ingredients": [
-    {
-     "id": "sample-pancakes-i1",
-     "name": {
-      "en": "Plain flour",
-      "nl": "Bloem"
-     },
-     "quantity": 250,
-     "unit": "g",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-pancakes-i2",
-     "name": {
-      "en": "Milk",
-      "nl": "Melk"
-     },
-     "quantity": 500,
-     "unit": "ml",
-     "aisle": "dairyAndEggs"
-    },
-    {
-     "id": "sample-pancakes-i3",
-     "name": {
-      "en": "Eggs",
-      "nl": "Eieren"
-     },
-     "quantity": 2,
-     "unit": "piece",
-     "aisle": "dairyAndEggs"
-    },
-    {
-     "id": "sample-pancakes-i4",
-     "name": {
-      "en": "Salt",
-      "nl": "Zout"
-     },
-     "aisle": "spices",
-     "freeText": {
-      "en": "a pinch",
-      "nl": "een snufje"
-     }
-    },
-    {
-     "id": "sample-pancakes-i5",
-     "name": {
-      "en": "Butter",
-      "nl": "Boter"
-     },
-     "quantity": 40,
-     "unit": "g",
-     "aisle": "dairyAndEggs"
-    },
-    {
-     "id": "sample-pancakes-i6",
-     "name": {
-      "en": "Syrup",
-      "nl": "Stroop"
-     },
-     "aisle": "pantry",
-     "freeText": {
-      "en": "to serve",
-      "nl": "voor erbij"
-     },
-     "optional": true
-    }
-   ],
-   "prepItems": [
-    {
-     "id": "sample-pancakes-p1",
-     "text": {
-      "en": "Take out a large frying pan",
-      "nl": "Pak een grote koekenpan"
-     }
-    },
-    {
-     "id": "sample-pancakes-p2",
-     "text": {
-      "en": "Keep a plate warm",
-      "nl": "Houd een bord warm"
-     }
-    }
-   ],
-   "steps": [
-    {
-     "id": "sample-pancakes-s1",
-     "title": {
-      "en": "Make the batter",
-      "nl": "Maak het beslag"
-     },
-     "instruction": {
-      "en": "Mix the flour and salt with half of the milk until smooth. Whisk in the eggs, then the rest of the milk.",
-      "nl": "Meng de bloem en het zout met de helft van de melk tot een glad beslag. Klop de eieren erdoor en daarna de rest van de melk."
-     },
-     "ingredientIds": [
-      "sample-pancakes-i1",
-      "sample-pancakes-i2",
-      "sample-pancakes-i3",
-      "sample-pancakes-i4"
-     ]
-    },
-    {
-     "id": "sample-pancakes-s2",
-     "title": {
-      "en": "Let it rest",
-      "nl": "Laat rusten"
-     },
-     "instruction": {
-      "en": "Leave the batter to rest.",
-      "nl": "Laat het beslag rusten."
-     },
-     "timerSeconds": 600
-    },
-    {
-     "id": "sample-pancakes-s3",
-     "title": {
-      "en": "Bake the first side",
-      "nl": "Bak de eerste kant"
-     },
-     "instruction": {
-      "en": "Melt a little butter in the pan. Pour in a thin layer of batter and bake until the top is dry.",
-      "nl": "Smelt een klontje boter in de pan. Giet er een dun laagje beslag in en bak tot de bovenkant droog is."
-     },
-     "ingredientIds": [
-      "sample-pancakes-i5"
-     ],
-     "timerSeconds": 120
-    },
-    {
-     "id": "sample-pancakes-s4",
-     "title": {
-      "en": "Turn and repeat",
-      "nl": "Keer om en herhaal"
-     },
-     "instruction": {
-      "en": "Turn the pancake and bake the other side for about a minute. Repeat with the rest of the batter and serve with syrup.",
-      "nl": "Keer de pannenkoek om en bak de andere kant ongeveer een minuut. Herhaal met de rest van het beslag en serveer met stroop."
-     },
-     "ingredientIds": [
-      "sample-pancakes-i5",
-      "sample-pancakes-i6"
-     ],
-     "timerSeconds": 60
-    }
-   ]
-  },
-  {
-   "id": "sample-chicken-tray-bake",
-   "originalLocale": "en",
-   "title": {
-    "en": "Lemon chicken tray bake",
-    "nl": "Citroenkip uit de oven"
-   },
-   "description": {
-    "en": "Chicken, potatoes and lemon from one baking tray.",
-    "nl": "Kip, aardappelen en citroen van één bakplaat."
-   },
-   "category": "dinner",
-   "cuisine": "Mediterranean",
-   "servings": 4,
-   "prepMinutes": 15,
-   "cookMinutes": 45,
-   "difficulty": "easy",
-   "ingredients": [
-    {
-     "id": "sample-chicken-tray-bake-i1",
-     "name": {
-      "en": "Chicken thighs, bone in",
-      "nl": "Kippendijen met bot"
-     },
-     "quantity": 8,
-     "unit": "piece",
-     "aisle": "meatAndFish"
-    },
-    {
-     "id": "sample-chicken-tray-bake-i2",
-     "name": {
-      "en": "Waxy potatoes",
-      "nl": "Vastkokende aardappelen"
-     },
-     "quantity": 800,
-     "unit": "g",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chicken-tray-bake-i3",
-     "name": {
-      "en": "Red onions",
-      "nl": "Rode uien"
-     },
-     "quantity": 2,
-     "unit": "piece",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chicken-tray-bake-i4",
-     "name": {
-      "en": "Lemon",
-      "nl": "Citroen"
-     },
-     "quantity": 1,
-     "unit": "piece",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chicken-tray-bake-i5",
-     "name": {
-      "en": "Olive oil",
-      "nl": "Olijfolie"
-     },
-     "quantity": 3,
-     "unit": "tbsp",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-chicken-tray-bake-i6",
-     "name": {
-      "en": "Dried oregano",
-      "nl": "Gedroogde oregano"
-     },
-     "quantity": 2,
-     "unit": "tsp",
-     "aisle": "spices"
-    }
-   ],
-   "prepItems": [
-    {
-     "id": "sample-chicken-tray-bake-p1",
-     "text": {
-      "en": "Heat the oven to 200 °C",
-      "nl": "Verwarm de oven voor op 200 °C"
-     }
-    },
-    {
-     "id": "sample-chicken-tray-bake-p2",
-     "text": {
-      "en": "Put a large baking tray ready",
-      "nl": "Zet een grote bakplaat klaar"
-     }
-    }
-   ],
-   "steps": [
-    {
-     "id": "sample-chicken-tray-bake-s1",
-     "title": {
-      "en": "Cut the vegetables",
-      "nl": "Snijd de groenten"
-     },
-     "instruction": {
-      "en": "Cut the potatoes into wedges, the onions into quarters and the lemon into slices.",
-      "nl": "Snijd de aardappelen in partjes, de uien in kwarten en de citroen in plakjes."
-     },
-     "ingredientIds": [
-      "sample-chicken-tray-bake-i2",
-      "sample-chicken-tray-bake-i3",
-      "sample-chicken-tray-bake-i4"
-     ]
-    },
-    {
-     "id": "sample-chicken-tray-bake-s2",
-     "title": {
-      "en": "Fill the tray",
-      "nl": "Vul de bakplaat"
-     },
-     "instruction": {
-      "en": "Mix everything with the oil, oregano, salt and pepper on the tray. Put the chicken on top, skin side up. Wash your hands after touching raw chicken.",
-      "nl": "Meng alles op de bakplaat met de olie, oregano, zout en peper. Leg de kip erop met het vel naar boven. Was je handen na het aanraken van rauwe kip."
-     },
-     "ingredientIds": [
-      "sample-chicken-tray-bake-i1",
-      "sample-chicken-tray-bake-i2",
-      "sample-chicken-tray-bake-i3",
-      "sample-chicken-tray-bake-i4",
-      "sample-chicken-tray-bake-i5",
-      "sample-chicken-tray-bake-i6"
-     ]
-    },
-    {
-     "id": "sample-chicken-tray-bake-s3",
-     "title": {
-      "en": "Roast",
-      "nl": "Rooster"
-     },
-     "instruction": {
-      "en": "Roast until the chicken is golden and cooked through, with clear juices and at least 75 °C inside.",
-      "nl": "Rooster tot de kip goudbruin en helemaal gaar is, met helder vocht en minstens 75 °C vanbinnen."
-     },
-     "timerSeconds": 2700
-    }
-   ]
-  },
-  {
-   "id": "sample-chickpea-curry",
-   "originalLocale": "en",
-   "title": {
-    "en": "Chickpea curry",
-    "nl": "Kikkererwtencurry"
-   },
-   "description": {
-    "en": "A creamy curry, mostly from the pantry.",
-    "nl": "Een romige curry, vooral uit de voorraadkast."
-   },
-   "category": "dinner",
-   "cuisine": "Indian",
-   "servings": 4,
-   "prepMinutes": 10,
-   "cookMinutes": 25,
-   "difficulty": "medium",
-   "ingredients": [
-    {
-     "id": "sample-chickpea-curry-i1",
-     "name": {
-      "en": "Onion",
-      "nl": "Ui"
-     },
-     "quantity": 1,
-     "unit": "piece",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chickpea-curry-i2",
-     "name": {
-      "en": "Garlic",
-      "nl": "Knoflook"
-     },
-     "quantity": 3,
-     "unit": "clove",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chickpea-curry-i3",
-     "name": {
-      "en": "Fresh ginger, grated",
-      "nl": "Verse gember, geraspt"
-     },
-     "quantity": 1,
-     "unit": "tbsp",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chickpea-curry-i4",
-     "name": {
-      "en": "Curry powder",
-      "nl": "Kerriepoeder"
-     },
-     "quantity": 2,
-     "unit": "tbsp",
-     "aisle": "spices"
-    },
-    {
-     "id": "sample-chickpea-curry-i5",
-     "name": {
-      "en": "Chopped tomatoes",
-      "nl": "Tomatenblokjes"
-     },
-     "quantity": 1,
-     "unit": "can",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-chickpea-curry-i6",
-     "name": {
-      "en": "Chickpeas",
-      "nl": "Kikkererwten"
-     },
-     "quantity": 2,
-     "unit": "can",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-chickpea-curry-i7",
-     "name": {
-      "en": "Coconut milk",
-      "nl": "Kokosmelk"
-     },
-     "quantity": 400,
-     "unit": "ml",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-chickpea-curry-i8",
-     "name": {
-      "en": "Spinach",
-      "nl": "Spinazie"
-     },
-     "quantity": 200,
-     "unit": "g",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-chickpea-curry-i9",
-     "name": {
-      "en": "Sunflower oil",
-      "nl": "Zonnebloemolie"
-     },
-     "quantity": 2,
-     "unit": "tbsp",
-     "aisle": "pantry"
-    }
-   ],
-   "prepItems": [
-    {
-     "id": "sample-chickpea-curry-p1",
-     "text": {
-      "en": "Drain and rinse the chickpeas",
-      "nl": "Laat de kikkererwten uitlekken en spoel ze af"
-     }
-    }
-   ],
-   "steps": [
-    {
-     "id": "sample-chickpea-curry-s1",
-     "title": {
-      "en": "Make the base",
-      "nl": "Maak de basis"
-     },
-     "instruction": {
-      "en": "Chop the onion and garlic. Fry them in the oil with the ginger until soft.",
-      "nl": "Snipper de ui en knoflook. Fruit ze met de gember in de olie tot ze zacht zijn."
-     },
-     "ingredientIds": [
-      "sample-chickpea-curry-i1",
-      "sample-chickpea-curry-i2",
-      "sample-chickpea-curry-i3",
-      "sample-chickpea-curry-i9"
-     ],
-     "timerSeconds": 300
-    },
-    {
-     "id": "sample-chickpea-curry-s2",
-     "title": {
-      "en": "Add the spices",
-      "nl": "Voeg de specerijen toe"
-     },
-     "instruction": {
-      "en": "Stir in the curry powder and fry for one minute, until fragrant.",
-      "nl": "Roer het kerriepoeder erdoor en bak een minuut mee, tot het geurt."
-     },
-     "ingredientIds": [
-      "sample-chickpea-curry-i4"
-     ],
-     "timerSeconds": 60
-    },
-    {
-     "id": "sample-chickpea-curry-s3",
-     "title": {
-      "en": "Simmer",
-      "nl": "Laat pruttelen"
-     },
-     "instruction": {
-      "en": "Add the tomatoes, chickpeas and coconut milk. Simmer until slightly thickened.",
-      "nl": "Voeg de tomaten, kikkererwten en kokosmelk toe. Laat pruttelen tot de saus iets is ingedikt."
-     },
-     "ingredientIds": [
-      "sample-chickpea-curry-i5",
-      "sample-chickpea-curry-i6",
-      "sample-chickpea-curry-i7"
-     ],
-     "timerSeconds": 900
-    },
-    {
-     "id": "sample-chickpea-curry-s4",
-     "title": {
-      "en": "Finish with spinach",
-      "nl": "Maak af met spinazie"
-     },
-     "instruction": {
-      "en": "Stir in the spinach until it wilts. Season with salt and serve with rice.",
-      "nl": "Roer de spinazie erdoor tot die is geslonken. Breng op smaak met zout en serveer met rijst."
-     },
-     "ingredientIds": [
-      "sample-chickpea-curry-i8"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sample-apple-crumble",
-   "originalLocale": "en",
-   "title": {
-    "en": "Apple crumble",
-    "nl": "Appelkruimel"
-   },
-   "description": {
-    "en": "Warm apples under a crisp, buttery layer.",
-    "nl": "Warme appels onder een knapperig laagje met boter."
-   },
-   "category": "dessert",
-   "cuisine": "British",
-   "servings": 6,
-   "prepMinutes": 20,
-   "cookMinutes": 35,
-   "difficulty": "easy",
-   "ingredients": [
-    {
-     "id": "sample-apple-crumble-i1",
-     "name": {
-      "en": "Apples",
-      "nl": "Appels"
-     },
-     "quantity": 1,
-     "unit": "kg",
-     "aisle": "produce"
-    },
-    {
-     "id": "sample-apple-crumble-i2",
-     "name": {
-      "en": "Ground cinnamon",
-      "nl": "Gemalen kaneel"
-     },
-     "quantity": 1,
-     "unit": "tsp",
-     "aisle": "spices"
-    },
-    {
-     "id": "sample-apple-crumble-i3",
-     "name": {
-      "en": "Plain flour",
-      "nl": "Bloem"
-     },
-     "quantity": 150,
-     "unit": "g",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-apple-crumble-i4",
-     "name": {
-      "en": "Sugar",
-      "nl": "Suiker"
-     },
-     "quantity": 100,
-     "unit": "g",
-     "aisle": "pantry"
-    },
-    {
-     "id": "sample-apple-crumble-i5",
-     "name": {
-      "en": "Cold butter",
-      "nl": "Koude boter"
-     },
-     "quantity": 100,
-     "unit": "g",
-     "aisle": "dairyAndEggs"
-    },
-    {
-     "id": "sample-apple-crumble-i6",
-     "name": {
-      "en": "Rolled oats",
-      "nl": "Havermout"
-     },
-     "quantity": 50,
-     "unit": "g",
-     "aisle": "pantry",
-     "optional": true
-    }
-   ],
-   "prepItems": [
-    {
-     "id": "sample-apple-crumble-p1",
-     "text": {
-      "en": "Heat the oven to 190 °C",
-      "nl": "Verwarm de oven voor op 190 °C"
-     }
-    },
-    {
-     "id": "sample-apple-crumble-p2",
-     "text": {
-      "en": "Grease an oven dish",
-      "nl": "Vet een ovenschaal in"
-     }
-    }
-   ],
-   "steps": [
-    {
-     "id": "sample-apple-crumble-s1",
-     "title": {
-      "en": "Prepare the apples",
-      "nl": "Bereid de appels voor"
-     },
-     "instruction": {
-      "en": "Peel the apples and cut them into chunks. Mix with the cinnamon in the oven dish.",
-      "nl": "Schil de appels en snijd ze in stukken. Meng ze met de kaneel in de ovenschaal."
-     },
-     "ingredientIds": [
-      "sample-apple-crumble-i1",
-      "sample-apple-crumble-i2"
-     ]
-    },
-    {
-     "id": "sample-apple-crumble-s2",
-     "title": {
-      "en": "Make the crumble",
-      "nl": "Maak de kruimel"
-     },
-     "instruction": {
-      "en": "Rub the flour, sugar and butter between your fingers into coarse crumbs. Mix in the oats.",
-      "nl": "Wrijf de bloem, suiker en boter tussen je vingers tot grove kruimels. Meng de havermout erdoor."
-     },
-     "ingredientIds": [
-      "sample-apple-crumble-i3",
-      "sample-apple-crumble-i4",
-      "sample-apple-crumble-i5",
-      "sample-apple-crumble-i6"
-     ]
-    },
-    {
-     "id": "sample-apple-crumble-s3",
-     "title": {
-      "en": "Bake",
-      "nl": "Bak"
-     },
-     "instruction": {
-      "en": "Spread the crumbs over the apples and bake until golden brown.",
-      "nl": "Verdeel de kruimels over de appels en bak tot ze goudbruin zijn."
-     },
-     "timerSeconds": 2100
-    },
-    {
-     "id": "sample-apple-crumble-s4",
-     "title": {
-      "en": "Let it cool",
-      "nl": "Laat afkoelen"
-     },
-     "instruction": {
-      "en": "Let the crumble cool a little before serving.",
-      "nl": "Laat de appelkruimel voor het serveren iets afkoelen."
-     },
-     "timerSeconds": 600
-    }
-   ]
-  }
- ]
+  ]
 }

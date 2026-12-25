@@ -118,7 +118,7 @@ class _CookingScreenState extends ConsumerState<CookingScreen> {
             return _leaving
                 ? const SizedBox.shrink()
                 : EmptyState(
-                    icon: Icons.soup_kitchen_outlined,
+                    scene: Scene.pot,
                     title: l10n.noSession,
                     message: '',
                     actions: [

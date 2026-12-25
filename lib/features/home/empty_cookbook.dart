@@ -24,6 +24,7 @@ class _EmptyCookbookState extends ConsumerState<EmptyCookbook> {
     await context.attempt(
       () => addSamples(
         ref.read(recipeRepositoryProvider),
+        ref.read(mediaStoreProvider),
         DefaultAssetBundle.of(context),
       ),
     );
@@ -34,7 +35,7 @@ class _EmptyCookbookState extends ConsumerState<EmptyCookbook> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return EmptyState(
-      icon: Icons.menu_book_outlined,
+      scene: Scene.cookbook,
       title: l10n.homeEmptyTitle,
       message: l10n.homeEmptyMessage,
       actions: [

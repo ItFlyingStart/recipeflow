@@ -33,7 +33,7 @@ jobs:
           dart run drift_dev make-migrations
           git add --intent-to-add .
           git diff --exit-code
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test
       - run: flutter analyze
       - run: flutter test
 

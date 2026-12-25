@@ -1,16 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
+/// The pictures in assets/scenes/.
+enum Scene { cookbook, basket, search, pot }
+
 /// Placeholder for a screen that has no content yet.
 class EmptyState extends StatelessWidget {
   const EmptyState({
-    required this.icon,
+    required this.scene,
     required this.title,
     required this.message,
     this.actions = const [],
     super.key,
   });
 
-  final IconData icon;
+  final Scene scene;
   final String title;
   final String message;
   final List<Widget> actions;
@@ -24,7 +27,11 @@ class EmptyState extends StatelessWidget {
         child: Column(
           children: [
             ExcludeSemantics(
-              child: Icon(icon, size: 72, color: theme.colorScheme.primary),
+              child: Image.asset(
+                'assets/scenes/${scene.name}.webp',
+                height: 200,
+                excludeFromSemantics: true,
+              ),
             ),
             const SizedBox(height: 16),
             Text(

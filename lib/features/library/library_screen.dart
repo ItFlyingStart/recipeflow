@@ -178,7 +178,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           SliverFillRemaining(
             hasScrollBody: false,
             child: EmptyState(
-              icon: Icons.search_off,
+              scene: Scene.search,
               title: l10n.noResultsTitle,
               message: l10n.noResultsMessage,
               actions: [

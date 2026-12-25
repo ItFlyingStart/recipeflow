@@ -48,7 +48,13 @@ class CategoryPicture extends StatelessWidget {
     return ColoredBox(
       color: colors.surfaceContainerHighest,
       child: Center(
-        child: Icon(categoryIcon(category), size: 56, color: colors.secondary),
+        child: FractionallySizedBox(
+          heightFactor: 0.8,
+          child: Image.asset(
+            'assets/categories/${(category ?? Category.dinner).name}.webp',
+            excludeFromSemantics: true,
+          ),
+        ),
       ),
     );
   }
