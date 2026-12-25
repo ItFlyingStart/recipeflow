@@ -4,6 +4,7 @@ import '../domain/recipe_types.dart';
 
 part 'database.g.dart';
 
+@DataClassName('RecipeRow')
 class Recipes extends Table {
   TextColumn get id => text()();
   TextColumn get originalLocale => text()();
@@ -11,7 +12,7 @@ class Recipes extends Table {
   TextColumn get titleNl => text().nullable()();
   TextColumn get descriptionEn => text().nullable()();
   TextColumn get descriptionNl => text().nullable()();
-  TextColumn get category => text().nullable()();
+  TextColumn get category => textEnum<Category>().nullable()();
   TextColumn get cuisine => text().nullable()();
   RealColumn get servings => real().nullable()();
   IntColumn get prepMinutes => integer().nullable()();
@@ -30,6 +31,7 @@ class Recipes extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('IngredientRow')
 @TableIndex(name: 'ingredients_recipe', columns: {#recipeId})
 class Ingredients extends Table {
   TextColumn get id => text()();
@@ -39,10 +41,11 @@ class Ingredients extends Table {
   TextColumn get nameEn => text().nullable()();
   TextColumn get nameNl => text().nullable()();
   RealColumn get quantity => real().nullable()();
-  TextColumn get unit => text().nullable()();
+  TextColumn get unit => textEnum<Unit>().nullable()();
 
   /// An amount in words, such as "a pinch". Never scaled.
-  TextColumn get freeText => text().nullable()();
+  TextColumn get freeTextEn => text().nullable()();
+  TextColumn get freeTextNl => text().nullable()();
   BoolColumn get optional => boolean().withDefault(const Constant(false))();
   TextColumn get notes => text().nullable()();
   TextColumn get aisle => textEnum<Aisle>().nullable()();
@@ -52,6 +55,7 @@ class Ingredients extends Table {
 }
 
 /// Things to do before cooking starts.
+@DataClassName('PrepItemRow')
 @TableIndex(name: 'prep_items_recipe', columns: {#recipeId})
 class PrepItems extends Table {
   TextColumn get id => text()();
@@ -65,6 +69,7 @@ class PrepItems extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('StepRow')
 @TableIndex(name: 'steps_recipe', columns: {#recipeId})
 class Steps extends Table {
   TextColumn get id => text()();
@@ -91,6 +96,7 @@ class StepIngredients extends Table {
   Set<Column> get primaryKey => {stepId, ingredientId};
 }
 
+@DataClassName('MediaRow')
 @TableIndex(name: 'media_recipe', columns: {#recipeId})
 class Media extends Table {
   TextColumn get id => text()();
@@ -129,6 +135,7 @@ class RecipeDrafts extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('SessionRow')
 @TableIndex(name: 'sessions_recipe', columns: {#recipeId})
 class Sessions extends Table {
   TextColumn get id => text()();
@@ -162,6 +169,7 @@ class SessionChecks extends Table {
   Set<Column> get primaryKey => {sessionId, checklistItemId};
 }
 
+@DataClassName('TimerRow')
 @TableIndex(name: 'timers_session', columns: {#sessionId})
 class Timers extends Table {
   TextColumn get id => text()();
@@ -182,6 +190,7 @@ class Timers extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('ShoppingListRow')
 class ShoppingLists extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()();
@@ -191,6 +200,7 @@ class ShoppingLists extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('ShoppingItemRow')
 @TableIndex(name: 'shopping_items_list', columns: {#listId})
 class ShoppingItems extends Table {
   TextColumn get id => text()();
@@ -199,7 +209,7 @@ class ShoppingItems extends Table {
   IntColumn get position => integer()();
   TextColumn get name => text()();
   RealColumn get quantity => real().nullable()();
-  TextColumn get unit => text().nullable()();
+  TextColumn get unit => textEnum<Unit>().nullable()();
 
   /// An amount in words, such as "a pinch".
   TextColumn get freeText => text().nullable()();

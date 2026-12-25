@@ -24,5 +24,242 @@
   "textLarge": "Large",
   "textExtraLarge": "Extra large",
   "settingsLicences": "Licences",
-  "settingsFailed": "The setting could not be saved."
+  "settingsFailed": "The setting could not be saved.",
+  "cancel": "Cancel",
+  "save": "Save",
+  "discard": "Discard",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "done": "Done",
+  "tryAgain": "Try again",
+  "loadFailed": "This could not be loaded.",
+  "actionFailed": "That did not work. Nothing was changed.",
+  "addRecipe": "Add recipe",
+  "addSamples": "Add sample recipes",
+  "samplesAdded": "Sample recipes added.",
+  "homeRecent": "Recent recipes",
+  "homeFavourites": "Favourites",
+  "homeUnfinished": "Unfinished edits",
+  "untitled": "Untitled recipe",
+  "searchHint": "Search recipes or ingredients",
+  "clearSearch": "Clear search",
+  "filters": "Filters",
+  "clearFilters": "Clear filters",
+  "anyOption": "Any",
+  "noResultsTitle": "Nothing found",
+  "noResultsMessage": "No recipe matches your search and filters.",
+  "sort": "Sort by",
+  "sortName": "Name",
+  "sortNewest": "Recently added",
+  "sortLastCooked": "Last cooked",
+  "filterTime": "Total time",
+  "upToMinutes": "Up to {minutes} min",
+  "@upToMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "category": "Category",
+  "cuisine": "Cuisine",
+  "difficulty": "Difficulty",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "categoryBreakfast": "Breakfast",
+  "categoryLunch": "Lunch",
+  "categoryDinner": "Dinner",
+  "categorySoup": "Soup",
+  "categorySalad": "Salad",
+  "categorySide": "Side dish",
+  "categoryDessert": "Dessert",
+  "categoryBaking": "Baking",
+  "categorySnack": "Snack",
+  "categoryDrink": "Drink",
+  "aisleProduce": "Fruit and vegetables",
+  "aisleMeatAndFish": "Meat and fish",
+  "aisleDairyAndEggs": "Dairy and eggs",
+  "aisleBakery": "Bakery",
+  "aislePantry": "Pantry",
+  "aisleSpices": "Herbs and spices",
+  "aisleFrozen": "Frozen",
+  "aisleDrinks": "Drinks",
+  "aisleOther": "Other",
+  "unitTsp": "tsp",
+  "unitTbsp": "tbsp",
+  "unitCup": "{count, plural, =1{cup} other{cups}}",
+  "@unitCup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitPiece": "{count, plural, =1{piece} other{pieces}}",
+  "@unitPiece": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitClove": "{count, plural, =1{clove} other{cloves}}",
+  "@unitClove": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitSlice": "{count, plural, =1{slice} other{slices}}",
+  "@unitSlice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitCan": "{count, plural, =1{can} other{cans}}",
+  "@unitCan": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitBunch": "{count, plural, =1{bunch} other{bunches}}",
+  "@unitBunch": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutes": "{count} min",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "draft": "Draft",
+  "favourite": "Favourite",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "recipeGone": "This recipe no longer exists.",
+  "portions": "{count, plural, =1{1 portion} other{{amount} portions}}",
+  "@portions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fewerPortions": "Fewer portions",
+  "morePortions": "More portions",
+  "prepTime": "Preparing {minutes} min",
+  "@prepTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cookTime": "Cooking {minutes} min",
+  "@cookTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "optional": "optional",
+  "ingredients": "Ingredients",
+  "preparation": "Preparation",
+  "steps": "Steps",
+  "stepNumber": "Step {number}",
+  "@stepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "source": "Source",
+  "moreActions": "More actions",
+  "duplicate": "Duplicate",
+  "copyOf": "{title} (copy)",
+  "@copyOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicated": "Recipe duplicated.",
+  "deleteRecipeTitle": "Delete this recipe?",
+  "deleteRecipeMessage": "The recipe, its photos and its cooking history will be deleted. This cannot be undone.",
+  "deleted": "Recipe deleted.",
+  "draftHint": "This recipe is still a draft. Add a title and at least one step with an instruction to cook it.",
+  "newRecipe": "New recipe",
+  "editRecipe": "Edit recipe",
+  "textLanguage": "Language of the text",
+  "restoredDraft": "Your unsaved changes are back.",
+  "basics": "Basics",
+  "title": "Title",
+  "titleRequired": "Give the recipe a title.",
+  "description": "Description",
+  "servings": "Portions",
+  "prepMinutes": "Preparing (min)",
+  "cookMinutes": "Cooking (min)",
+  "sourceUrl": "Web address of the source",
+  "invalidUrl": "Enter an address that starts with https://",
+  "invalidNumber": "Enter a number above zero.",
+  "unsavedTitle": "Save your changes?",
+  "keepEditing": "Keep editing",
+  "saveFailed": "The recipe could not be saved. Your changes are still here.",
+  "addIngredient": "Add ingredient",
+  "editIngredient": "Edit ingredient",
+  "ingredientName": "Name",
+  "amount": "Amount",
+  "amountHint": "2, 1/2 or a pinch",
+  "unit": "Unit",
+  "noUnit": "None",
+  "optionalIngredient": "Optional ingredient",
+  "notes": "Notes",
+  "aisle": "Section in the shop",
+  "automaticChoice": "Automatic: {name}",
+  "@automaticChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameRequired": "Give the ingredient a name.",
+  "addPrep": "Add preparation",
+  "editPrep": "Edit preparation",
+  "prepText": "What to do before cooking",
+  "textRequired": "Write what to do.",
+  "addStep": "Add step",
+  "editStep": "Edit step",
+  "stepTitle": "Title (optional)",
+  "instruction": "Instruction",
+  "timerMinutes": "Timer in minutes (optional)",
+  "usedIngredients": "Ingredients in this step",
+  "timer": "Timer {minutes} min",
+  "@timer": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "reorder": "Drag to reorder"
 }

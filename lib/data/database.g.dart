@@ -3,7 +3,7 @@
 part of 'database.dart';
 
 // ignore_for_file: type=lint
-class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
+class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -72,17 +72,15 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _categoryMeta = const VerificationMeta(
-    'category',
-  );
   @override
-  late final GeneratedColumn<String> category = GeneratedColumn<String>(
-    'category',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Category?, String> category =
+      GeneratedColumn<String>(
+        'category',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<Category?>($RecipesTable.$convertercategoryn);
   static const VerificationMeta _cuisineMeta = const VerificationMeta(
     'cuisine',
   );
@@ -233,7 +231,7 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
   static const String $name = 'recipes';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Recipe> instance, {
+    Insertable<RecipeRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -282,12 +280,6 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
           data['description_nl']!,
           _descriptionNlMeta,
         ),
-      );
-    }
-    if (data.containsKey('category')) {
-      context.handle(
-        _categoryMeta,
-        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
       );
     }
     if (data.containsKey('cuisine')) {
@@ -360,9 +352,9 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Recipe map(Map<String, dynamic> data, {String? tablePrefix}) {
+  RecipeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Recipe(
+    return RecipeRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -387,9 +379,11 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
         DriftSqlType.string,
         data['${effectivePrefix}description_nl'],
       ),
-      category: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}category'],
+      category: $RecipesTable.$convertercategoryn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}category'],
+        ),
       ),
       cuisine: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -447,6 +441,10 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     return $RecipesTable(attachedDatabase, alias);
   }
 
+  static JsonTypeConverter2<Category, String, String> $convertercategory =
+      const EnumNameConverter<Category>(Category.values);
+  static JsonTypeConverter2<Category?, String?, String?> $convertercategoryn =
+      JsonTypeConverter2.asNullable($convertercategory);
   static JsonTypeConverter2<Difficulty, String, String> $converterdifficulty =
       const EnumNameConverter<Difficulty>(Difficulty.values);
   static JsonTypeConverter2<Difficulty?, String?, String?>
@@ -455,14 +453,14 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
       const EnumNameConverter<RecipeStatus>(RecipeStatus.values);
 }
 
-class Recipe extends DataClass implements Insertable<Recipe> {
+class RecipeRow extends DataClass implements Insertable<RecipeRow> {
   final String id;
   final String originalLocale;
   final String? titleEn;
   final String? titleNl;
   final String? descriptionEn;
   final String? descriptionNl;
-  final String? category;
+  final Category? category;
   final String? cuisine;
   final double? servings;
   final int? prepMinutes;
@@ -476,7 +474,7 @@ class Recipe extends DataClass implements Insertable<Recipe> {
   final int revision;
   final DateTime createdAt;
   final DateTime updatedAt;
-  const Recipe({
+  const RecipeRow({
     required this.id,
     required this.originalLocale,
     this.titleEn,
@@ -514,7 +512,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       map['description_nl'] = Variable<String>(descriptionNl);
     }
     if (!nullToAbsent || category != null) {
-      map['category'] = Variable<String>(category);
+      map['category'] = Variable<String>(
+        $RecipesTable.$convertercategoryn.toSql(category),
+      );
     }
     if (!nullToAbsent || cuisine != null) {
       map['cuisine'] = Variable<String>(cuisine);
@@ -593,19 +593,21 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     );
   }
 
-  factory Recipe.fromJson(
+  factory RecipeRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Recipe(
+    return RecipeRow(
       id: serializer.fromJson<String>(json['id']),
       originalLocale: serializer.fromJson<String>(json['originalLocale']),
       titleEn: serializer.fromJson<String?>(json['titleEn']),
       titleNl: serializer.fromJson<String?>(json['titleNl']),
       descriptionEn: serializer.fromJson<String?>(json['descriptionEn']),
       descriptionNl: serializer.fromJson<String?>(json['descriptionNl']),
-      category: serializer.fromJson<String?>(json['category']),
+      category: $RecipesTable.$convertercategoryn.fromJson(
+        serializer.fromJson<String?>(json['category']),
+      ),
       cuisine: serializer.fromJson<String?>(json['cuisine']),
       servings: serializer.fromJson<double?>(json['servings']),
       prepMinutes: serializer.fromJson<int?>(json['prepMinutes']),
@@ -633,7 +635,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       'titleNl': serializer.toJson<String?>(titleNl),
       'descriptionEn': serializer.toJson<String?>(descriptionEn),
       'descriptionNl': serializer.toJson<String?>(descriptionNl),
-      'category': serializer.toJson<String?>(category),
+      'category': serializer.toJson<String?>(
+        $RecipesTable.$convertercategoryn.toJson(category),
+      ),
       'cuisine': serializer.toJson<String?>(cuisine),
       'servings': serializer.toJson<double?>(servings),
       'prepMinutes': serializer.toJson<int?>(prepMinutes),
@@ -652,14 +656,14 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     };
   }
 
-  Recipe copyWith({
+  RecipeRow copyWith({
     String? id,
     String? originalLocale,
     Value<String?> titleEn = const Value.absent(),
     Value<String?> titleNl = const Value.absent(),
     Value<String?> descriptionEn = const Value.absent(),
     Value<String?> descriptionNl = const Value.absent(),
-    Value<String?> category = const Value.absent(),
+    Value<Category?> category = const Value.absent(),
     Value<String?> cuisine = const Value.absent(),
     Value<double?> servings = const Value.absent(),
     Value<int?> prepMinutes = const Value.absent(),
@@ -671,7 +675,7 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     int? revision,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) => Recipe(
+  }) => RecipeRow(
     id: id ?? this.id,
     originalLocale: originalLocale ?? this.originalLocale,
     titleEn: titleEn.present ? titleEn.value : this.titleEn,
@@ -695,8 +699,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
-  Recipe copyWithCompanion(RecipesCompanion data) {
-    return Recipe(
+  RecipeRow copyWithCompanion(RecipesCompanion data) {
+    return RecipeRow(
       id: data.id.present ? data.id.value : this.id,
       originalLocale: data.originalLocale.present
           ? data.originalLocale.value
@@ -732,7 +736,7 @@ class Recipe extends DataClass implements Insertable<Recipe> {
 
   @override
   String toString() {
-    return (StringBuffer('Recipe(')
+    return (StringBuffer('RecipeRow(')
           ..write('id: $id, ')
           ..write('originalLocale: $originalLocale, ')
           ..write('titleEn: $titleEn, ')
@@ -779,7 +783,7 @@ class Recipe extends DataClass implements Insertable<Recipe> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Recipe &&
+      (other is RecipeRow &&
           other.id == this.id &&
           other.originalLocale == this.originalLocale &&
           other.titleEn == this.titleEn &&
@@ -800,14 +804,14 @@ class Recipe extends DataClass implements Insertable<Recipe> {
           other.updatedAt == this.updatedAt);
 }
 
-class RecipesCompanion extends UpdateCompanion<Recipe> {
+class RecipesCompanion extends UpdateCompanion<RecipeRow> {
   final Value<String> id;
   final Value<String> originalLocale;
   final Value<String?> titleEn;
   final Value<String?> titleNl;
   final Value<String?> descriptionEn;
   final Value<String?> descriptionNl;
-  final Value<String?> category;
+  final Value<Category?> category;
   final Value<String?> cuisine;
   final Value<double?> servings;
   final Value<int?> prepMinutes;
@@ -866,7 +870,7 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
        status = Value(status),
        createdAt = Value(createdAt),
        updatedAt = Value(updatedAt);
-  static Insertable<Recipe> custom({
+  static Insertable<RecipeRow> custom({
     Expression<String>? id,
     Expression<String>? originalLocale,
     Expression<String>? titleEn,
@@ -917,7 +921,7 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     Value<String?>? titleNl,
     Value<String?>? descriptionEn,
     Value<String?>? descriptionNl,
-    Value<String?>? category,
+    Value<Category?>? category,
     Value<String?>? cuisine,
     Value<double?>? servings,
     Value<int?>? prepMinutes,
@@ -976,7 +980,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
       map['description_nl'] = Variable<String>(descriptionNl.value);
     }
     if (category.present) {
-      map['category'] = Variable<String>(category.value);
+      map['category'] = Variable<String>(
+        $RecipesTable.$convertercategoryn.toSql(category.value),
+      );
     }
     if (cuisine.present) {
       map['cuisine'] = Variable<String>(cuisine.value);
@@ -1049,7 +1055,7 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
 }
 
 class $IngredientsTable extends Ingredients
-    with TableInfo<$IngredientsTable, Ingredient> {
+    with TableInfo<$IngredientsTable, IngredientRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1117,21 +1123,32 @@ class $IngredientsTable extends Ingredients
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
   @override
-  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
-    'unit',
+  late final GeneratedColumnWithTypeConverter<Unit?, String> unit =
+      GeneratedColumn<String>(
+        'unit',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<Unit?>($IngredientsTable.$converterunitn);
+  static const VerificationMeta _freeTextEnMeta = const VerificationMeta(
+    'freeTextEn',
+  );
+  @override
+  late final GeneratedColumn<String> freeTextEn = GeneratedColumn<String>(
+    'free_text_en',
     aliasedName,
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _freeTextMeta = const VerificationMeta(
-    'freeText',
+  static const VerificationMeta _freeTextNlMeta = const VerificationMeta(
+    'freeTextNl',
   );
   @override
-  late final GeneratedColumn<String> freeText = GeneratedColumn<String>(
-    'free_text',
+  late final GeneratedColumn<String> freeTextNl = GeneratedColumn<String>(
+    'free_text_nl',
     aliasedName,
     true,
     type: DriftSqlType.string,
@@ -1179,7 +1196,8 @@ class $IngredientsTable extends Ingredients
     nameNl,
     quantity,
     unit,
-    freeText,
+    freeTextEn,
+    freeTextNl,
     optional,
     notes,
     aisle,
@@ -1191,7 +1209,7 @@ class $IngredientsTable extends Ingredients
   static const String $name = 'ingredients';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Ingredient> instance, {
+    Insertable<IngredientRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -1235,16 +1253,22 @@ class $IngredientsTable extends Ingredients
         quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
       );
     }
-    if (data.containsKey('unit')) {
+    if (data.containsKey('free_text_en')) {
       context.handle(
-        _unitMeta,
-        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+        _freeTextEnMeta,
+        freeTextEn.isAcceptableOrUnknown(
+          data['free_text_en']!,
+          _freeTextEnMeta,
+        ),
       );
     }
-    if (data.containsKey('free_text')) {
+    if (data.containsKey('free_text_nl')) {
       context.handle(
-        _freeTextMeta,
-        freeText.isAcceptableOrUnknown(data['free_text']!, _freeTextMeta),
+        _freeTextNlMeta,
+        freeTextNl.isAcceptableOrUnknown(
+          data['free_text_nl']!,
+          _freeTextNlMeta,
+        ),
       );
     }
     if (data.containsKey('optional')) {
@@ -1265,9 +1289,9 @@ class $IngredientsTable extends Ingredients
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Ingredient map(Map<String, dynamic> data, {String? tablePrefix}) {
+  IngredientRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Ingredient(
+    return IngredientRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -1292,13 +1316,19 @@ class $IngredientsTable extends Ingredients
         DriftSqlType.double,
         data['${effectivePrefix}quantity'],
       ),
-      unit: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}unit'],
+      unit: $IngredientsTable.$converterunitn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}unit'],
+        ),
       ),
-      freeText: attachedDatabase.typeMapping.read(
+      freeTextEn: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}free_text'],
+        data['${effectivePrefix}free_text_en'],
+      ),
+      freeTextNl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}free_text_nl'],
       ),
       optional: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
@@ -1322,27 +1352,32 @@ class $IngredientsTable extends Ingredients
     return $IngredientsTable(attachedDatabase, alias);
   }
 
+  static JsonTypeConverter2<Unit, String, String> $converterunit =
+      const EnumNameConverter<Unit>(Unit.values);
+  static JsonTypeConverter2<Unit?, String?, String?> $converterunitn =
+      JsonTypeConverter2.asNullable($converterunit);
   static JsonTypeConverter2<Aisle, String, String> $converteraisle =
       const EnumNameConverter<Aisle>(Aisle.values);
   static JsonTypeConverter2<Aisle?, String?, String?> $converteraislen =
       JsonTypeConverter2.asNullable($converteraisle);
 }
 
-class Ingredient extends DataClass implements Insertable<Ingredient> {
+class IngredientRow extends DataClass implements Insertable<IngredientRow> {
   final String id;
   final String recipeId;
   final int position;
   final String? nameEn;
   final String? nameNl;
   final double? quantity;
-  final String? unit;
+  final Unit? unit;
 
   /// An amount in words, such as "a pinch". Never scaled.
-  final String? freeText;
+  final String? freeTextEn;
+  final String? freeTextNl;
   final bool optional;
   final String? notes;
   final Aisle? aisle;
-  const Ingredient({
+  const IngredientRow({
     required this.id,
     required this.recipeId,
     required this.position,
@@ -1350,7 +1385,8 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
     this.nameNl,
     this.quantity,
     this.unit,
-    this.freeText,
+    this.freeTextEn,
+    this.freeTextNl,
     required this.optional,
     this.notes,
     this.aisle,
@@ -1371,10 +1407,15 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
       map['quantity'] = Variable<double>(quantity);
     }
     if (!nullToAbsent || unit != null) {
-      map['unit'] = Variable<String>(unit);
+      map['unit'] = Variable<String>(
+        $IngredientsTable.$converterunitn.toSql(unit),
+      );
     }
-    if (!nullToAbsent || freeText != null) {
-      map['free_text'] = Variable<String>(freeText);
+    if (!nullToAbsent || freeTextEn != null) {
+      map['free_text_en'] = Variable<String>(freeTextEn);
+    }
+    if (!nullToAbsent || freeTextNl != null) {
+      map['free_text_nl'] = Variable<String>(freeTextNl);
     }
     map['optional'] = Variable<bool>(optional);
     if (!nullToAbsent || notes != null) {
@@ -1403,9 +1444,12 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
           ? const Value.absent()
           : Value(quantity),
       unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
-      freeText: freeText == null && nullToAbsent
+      freeTextEn: freeTextEn == null && nullToAbsent
           ? const Value.absent()
-          : Value(freeText),
+          : Value(freeTextEn),
+      freeTextNl: freeTextNl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(freeTextNl),
       optional: Value(optional),
       notes: notes == null && nullToAbsent
           ? const Value.absent()
@@ -1416,20 +1460,23 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
     );
   }
 
-  factory Ingredient.fromJson(
+  factory IngredientRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Ingredient(
+    return IngredientRow(
       id: serializer.fromJson<String>(json['id']),
       recipeId: serializer.fromJson<String>(json['recipeId']),
       position: serializer.fromJson<int>(json['position']),
       nameEn: serializer.fromJson<String?>(json['nameEn']),
       nameNl: serializer.fromJson<String?>(json['nameNl']),
       quantity: serializer.fromJson<double?>(json['quantity']),
-      unit: serializer.fromJson<String?>(json['unit']),
-      freeText: serializer.fromJson<String?>(json['freeText']),
+      unit: $IngredientsTable.$converterunitn.fromJson(
+        serializer.fromJson<String?>(json['unit']),
+      ),
+      freeTextEn: serializer.fromJson<String?>(json['freeTextEn']),
+      freeTextNl: serializer.fromJson<String?>(json['freeTextNl']),
       optional: serializer.fromJson<bool>(json['optional']),
       notes: serializer.fromJson<String?>(json['notes']),
       aisle: $IngredientsTable.$converteraislen.fromJson(
@@ -1447,8 +1494,11 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
       'nameEn': serializer.toJson<String?>(nameEn),
       'nameNl': serializer.toJson<String?>(nameNl),
       'quantity': serializer.toJson<double?>(quantity),
-      'unit': serializer.toJson<String?>(unit),
-      'freeText': serializer.toJson<String?>(freeText),
+      'unit': serializer.toJson<String?>(
+        $IngredientsTable.$converterunitn.toJson(unit),
+      ),
+      'freeTextEn': serializer.toJson<String?>(freeTextEn),
+      'freeTextNl': serializer.toJson<String?>(freeTextNl),
       'optional': serializer.toJson<bool>(optional),
       'notes': serializer.toJson<String?>(notes),
       'aisle': serializer.toJson<String?>(
@@ -1457,19 +1507,20 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
     };
   }
 
-  Ingredient copyWith({
+  IngredientRow copyWith({
     String? id,
     String? recipeId,
     int? position,
     Value<String?> nameEn = const Value.absent(),
     Value<String?> nameNl = const Value.absent(),
     Value<double?> quantity = const Value.absent(),
-    Value<String?> unit = const Value.absent(),
-    Value<String?> freeText = const Value.absent(),
+    Value<Unit?> unit = const Value.absent(),
+    Value<String?> freeTextEn = const Value.absent(),
+    Value<String?> freeTextNl = const Value.absent(),
     bool? optional,
     Value<String?> notes = const Value.absent(),
     Value<Aisle?> aisle = const Value.absent(),
-  }) => Ingredient(
+  }) => IngredientRow(
     id: id ?? this.id,
     recipeId: recipeId ?? this.recipeId,
     position: position ?? this.position,
@@ -1477,13 +1528,14 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
     nameNl: nameNl.present ? nameNl.value : this.nameNl,
     quantity: quantity.present ? quantity.value : this.quantity,
     unit: unit.present ? unit.value : this.unit,
-    freeText: freeText.present ? freeText.value : this.freeText,
+    freeTextEn: freeTextEn.present ? freeTextEn.value : this.freeTextEn,
+    freeTextNl: freeTextNl.present ? freeTextNl.value : this.freeTextNl,
     optional: optional ?? this.optional,
     notes: notes.present ? notes.value : this.notes,
     aisle: aisle.present ? aisle.value : this.aisle,
   );
-  Ingredient copyWithCompanion(IngredientsCompanion data) {
-    return Ingredient(
+  IngredientRow copyWithCompanion(IngredientsCompanion data) {
+    return IngredientRow(
       id: data.id.present ? data.id.value : this.id,
       recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
       position: data.position.present ? data.position.value : this.position,
@@ -1491,7 +1543,12 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
       nameNl: data.nameNl.present ? data.nameNl.value : this.nameNl,
       quantity: data.quantity.present ? data.quantity.value : this.quantity,
       unit: data.unit.present ? data.unit.value : this.unit,
-      freeText: data.freeText.present ? data.freeText.value : this.freeText,
+      freeTextEn: data.freeTextEn.present
+          ? data.freeTextEn.value
+          : this.freeTextEn,
+      freeTextNl: data.freeTextNl.present
+          ? data.freeTextNl.value
+          : this.freeTextNl,
       optional: data.optional.present ? data.optional.value : this.optional,
       notes: data.notes.present ? data.notes.value : this.notes,
       aisle: data.aisle.present ? data.aisle.value : this.aisle,
@@ -1500,7 +1557,7 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
 
   @override
   String toString() {
-    return (StringBuffer('Ingredient(')
+    return (StringBuffer('IngredientRow(')
           ..write('id: $id, ')
           ..write('recipeId: $recipeId, ')
           ..write('position: $position, ')
@@ -1508,7 +1565,8 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
           ..write('nameNl: $nameNl, ')
           ..write('quantity: $quantity, ')
           ..write('unit: $unit, ')
-          ..write('freeText: $freeText, ')
+          ..write('freeTextEn: $freeTextEn, ')
+          ..write('freeTextNl: $freeTextNl, ')
           ..write('optional: $optional, ')
           ..write('notes: $notes, ')
           ..write('aisle: $aisle')
@@ -1525,7 +1583,8 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
     nameNl,
     quantity,
     unit,
-    freeText,
+    freeTextEn,
+    freeTextNl,
     optional,
     notes,
     aisle,
@@ -1533,7 +1592,7 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Ingredient &&
+      (other is IngredientRow &&
           other.id == this.id &&
           other.recipeId == this.recipeId &&
           other.position == this.position &&
@@ -1541,21 +1600,23 @@ class Ingredient extends DataClass implements Insertable<Ingredient> {
           other.nameNl == this.nameNl &&
           other.quantity == this.quantity &&
           other.unit == this.unit &&
-          other.freeText == this.freeText &&
+          other.freeTextEn == this.freeTextEn &&
+          other.freeTextNl == this.freeTextNl &&
           other.optional == this.optional &&
           other.notes == this.notes &&
           other.aisle == this.aisle);
 }
 
-class IngredientsCompanion extends UpdateCompanion<Ingredient> {
+class IngredientsCompanion extends UpdateCompanion<IngredientRow> {
   final Value<String> id;
   final Value<String> recipeId;
   final Value<int> position;
   final Value<String?> nameEn;
   final Value<String?> nameNl;
   final Value<double?> quantity;
-  final Value<String?> unit;
-  final Value<String?> freeText;
+  final Value<Unit?> unit;
+  final Value<String?> freeTextEn;
+  final Value<String?> freeTextNl;
   final Value<bool> optional;
   final Value<String?> notes;
   final Value<Aisle?> aisle;
@@ -1568,7 +1629,8 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
     this.nameNl = const Value.absent(),
     this.quantity = const Value.absent(),
     this.unit = const Value.absent(),
-    this.freeText = const Value.absent(),
+    this.freeTextEn = const Value.absent(),
+    this.freeTextNl = const Value.absent(),
     this.optional = const Value.absent(),
     this.notes = const Value.absent(),
     this.aisle = const Value.absent(),
@@ -1582,7 +1644,8 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
     this.nameNl = const Value.absent(),
     this.quantity = const Value.absent(),
     this.unit = const Value.absent(),
-    this.freeText = const Value.absent(),
+    this.freeTextEn = const Value.absent(),
+    this.freeTextNl = const Value.absent(),
     this.optional = const Value.absent(),
     this.notes = const Value.absent(),
     this.aisle = const Value.absent(),
@@ -1590,7 +1653,7 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
   }) : id = Value(id),
        recipeId = Value(recipeId),
        position = Value(position);
-  static Insertable<Ingredient> custom({
+  static Insertable<IngredientRow> custom({
     Expression<String>? id,
     Expression<String>? recipeId,
     Expression<int>? position,
@@ -1598,7 +1661,8 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
     Expression<String>? nameNl,
     Expression<double>? quantity,
     Expression<String>? unit,
-    Expression<String>? freeText,
+    Expression<String>? freeTextEn,
+    Expression<String>? freeTextNl,
     Expression<bool>? optional,
     Expression<String>? notes,
     Expression<String>? aisle,
@@ -1612,7 +1676,8 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
       if (nameNl != null) 'name_nl': nameNl,
       if (quantity != null) 'quantity': quantity,
       if (unit != null) 'unit': unit,
-      if (freeText != null) 'free_text': freeText,
+      if (freeTextEn != null) 'free_text_en': freeTextEn,
+      if (freeTextNl != null) 'free_text_nl': freeTextNl,
       if (optional != null) 'optional': optional,
       if (notes != null) 'notes': notes,
       if (aisle != null) 'aisle': aisle,
@@ -1627,8 +1692,9 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
     Value<String?>? nameEn,
     Value<String?>? nameNl,
     Value<double?>? quantity,
-    Value<String?>? unit,
-    Value<String?>? freeText,
+    Value<Unit?>? unit,
+    Value<String?>? freeTextEn,
+    Value<String?>? freeTextNl,
     Value<bool>? optional,
     Value<String?>? notes,
     Value<Aisle?>? aisle,
@@ -1642,7 +1708,8 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
       nameNl: nameNl ?? this.nameNl,
       quantity: quantity ?? this.quantity,
       unit: unit ?? this.unit,
-      freeText: freeText ?? this.freeText,
+      freeTextEn: freeTextEn ?? this.freeTextEn,
+      freeTextNl: freeTextNl ?? this.freeTextNl,
       optional: optional ?? this.optional,
       notes: notes ?? this.notes,
       aisle: aisle ?? this.aisle,
@@ -1672,10 +1739,15 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
       map['quantity'] = Variable<double>(quantity.value);
     }
     if (unit.present) {
-      map['unit'] = Variable<String>(unit.value);
+      map['unit'] = Variable<String>(
+        $IngredientsTable.$converterunitn.toSql(unit.value),
+      );
     }
-    if (freeText.present) {
-      map['free_text'] = Variable<String>(freeText.value);
+    if (freeTextEn.present) {
+      map['free_text_en'] = Variable<String>(freeTextEn.value);
+    }
+    if (freeTextNl.present) {
+      map['free_text_nl'] = Variable<String>(freeTextNl.value);
     }
     if (optional.present) {
       map['optional'] = Variable<bool>(optional.value);
@@ -1704,7 +1776,8 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
           ..write('nameNl: $nameNl, ')
           ..write('quantity: $quantity, ')
           ..write('unit: $unit, ')
-          ..write('freeText: $freeText, ')
+          ..write('freeTextEn: $freeTextEn, ')
+          ..write('freeTextNl: $freeTextNl, ')
           ..write('optional: $optional, ')
           ..write('notes: $notes, ')
           ..write('aisle: $aisle, ')
@@ -1715,7 +1788,7 @@ class IngredientsCompanion extends UpdateCompanion<Ingredient> {
 }
 
 class $PrepItemsTable extends PrepItems
-    with TableInfo<$PrepItemsTable, PrepItem> {
+    with TableInfo<$PrepItemsTable, PrepItemRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1787,7 +1860,7 @@ class $PrepItemsTable extends PrepItems
   static const String $name = 'prep_items';
   @override
   VerificationContext validateIntegrity(
-    Insertable<PrepItem> instance, {
+    Insertable<PrepItemRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -1831,9 +1904,9 @@ class $PrepItemsTable extends PrepItems
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  PrepItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PrepItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return PrepItem(
+    return PrepItemRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -1863,13 +1936,13 @@ class $PrepItemsTable extends PrepItems
   }
 }
 
-class PrepItem extends DataClass implements Insertable<PrepItem> {
+class PrepItemRow extends DataClass implements Insertable<PrepItemRow> {
   final String id;
   final String recipeId;
   final int position;
   final String? textEn;
   final String? textNl;
-  const PrepItem({
+  const PrepItemRow({
     required this.id,
     required this.recipeId,
     required this.position,
@@ -1905,12 +1978,12 @@ class PrepItem extends DataClass implements Insertable<PrepItem> {
     );
   }
 
-  factory PrepItem.fromJson(
+  factory PrepItemRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return PrepItem(
+    return PrepItemRow(
       id: serializer.fromJson<String>(json['id']),
       recipeId: serializer.fromJson<String>(json['recipeId']),
       position: serializer.fromJson<int>(json['position']),
@@ -1930,21 +2003,21 @@ class PrepItem extends DataClass implements Insertable<PrepItem> {
     };
   }
 
-  PrepItem copyWith({
+  PrepItemRow copyWith({
     String? id,
     String? recipeId,
     int? position,
     Value<String?> textEn = const Value.absent(),
     Value<String?> textNl = const Value.absent(),
-  }) => PrepItem(
+  }) => PrepItemRow(
     id: id ?? this.id,
     recipeId: recipeId ?? this.recipeId,
     position: position ?? this.position,
     textEn: textEn.present ? textEn.value : this.textEn,
     textNl: textNl.present ? textNl.value : this.textNl,
   );
-  PrepItem copyWithCompanion(PrepItemsCompanion data) {
-    return PrepItem(
+  PrepItemRow copyWithCompanion(PrepItemsCompanion data) {
+    return PrepItemRow(
       id: data.id.present ? data.id.value : this.id,
       recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
       position: data.position.present ? data.position.value : this.position,
@@ -1955,7 +2028,7 @@ class PrepItem extends DataClass implements Insertable<PrepItem> {
 
   @override
   String toString() {
-    return (StringBuffer('PrepItem(')
+    return (StringBuffer('PrepItemRow(')
           ..write('id: $id, ')
           ..write('recipeId: $recipeId, ')
           ..write('position: $position, ')
@@ -1970,7 +2043,7 @@ class PrepItem extends DataClass implements Insertable<PrepItem> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is PrepItem &&
+      (other is PrepItemRow &&
           other.id == this.id &&
           other.recipeId == this.recipeId &&
           other.position == this.position &&
@@ -1978,7 +2051,7 @@ class PrepItem extends DataClass implements Insertable<PrepItem> {
           other.textNl == this.textNl);
 }
 
-class PrepItemsCompanion extends UpdateCompanion<PrepItem> {
+class PrepItemsCompanion extends UpdateCompanion<PrepItemRow> {
   final Value<String> id;
   final Value<String> recipeId;
   final Value<int> position;
@@ -2003,7 +2076,7 @@ class PrepItemsCompanion extends UpdateCompanion<PrepItem> {
   }) : id = Value(id),
        recipeId = Value(recipeId),
        position = Value(position);
-  static Insertable<PrepItem> custom({
+  static Insertable<PrepItemRow> custom({
     Expression<String>? id,
     Expression<String>? recipeId,
     Expression<int>? position,
@@ -2077,7 +2150,7 @@ class PrepItemsCompanion extends UpdateCompanion<PrepItem> {
   }
 }
 
-class $StepsTable extends Steps with TableInfo<$StepsTable, Step> {
+class $StepsTable extends Steps with TableInfo<$StepsTable, StepRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2189,7 +2262,7 @@ class $StepsTable extends Steps with TableInfo<$StepsTable, Step> {
   static const String $name = 'steps';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Step> instance, {
+    Insertable<StepRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -2260,9 +2333,9 @@ class $StepsTable extends Steps with TableInfo<$StepsTable, Step> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Step map(Map<String, dynamic> data, {String? tablePrefix}) {
+  StepRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Step(
+    return StepRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -2304,7 +2377,7 @@ class $StepsTable extends Steps with TableInfo<$StepsTable, Step> {
   }
 }
 
-class Step extends DataClass implements Insertable<Step> {
+class StepRow extends DataClass implements Insertable<StepRow> {
   final String id;
   final String recipeId;
   final int position;
@@ -2313,7 +2386,7 @@ class Step extends DataClass implements Insertable<Step> {
   final String? instructionEn;
   final String? instructionNl;
   final int? timerSeconds;
-  const Step({
+  const StepRow({
     required this.id,
     required this.recipeId,
     required this.position,
@@ -2370,12 +2443,12 @@ class Step extends DataClass implements Insertable<Step> {
     );
   }
 
-  factory Step.fromJson(
+  factory StepRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Step(
+    return StepRow(
       id: serializer.fromJson<String>(json['id']),
       recipeId: serializer.fromJson<String>(json['recipeId']),
       position: serializer.fromJson<int>(json['position']),
@@ -2401,7 +2474,7 @@ class Step extends DataClass implements Insertable<Step> {
     };
   }
 
-  Step copyWith({
+  StepRow copyWith({
     String? id,
     String? recipeId,
     int? position,
@@ -2410,7 +2483,7 @@ class Step extends DataClass implements Insertable<Step> {
     Value<String?> instructionEn = const Value.absent(),
     Value<String?> instructionNl = const Value.absent(),
     Value<int?> timerSeconds = const Value.absent(),
-  }) => Step(
+  }) => StepRow(
     id: id ?? this.id,
     recipeId: recipeId ?? this.recipeId,
     position: position ?? this.position,
@@ -2424,8 +2497,8 @@ class Step extends DataClass implements Insertable<Step> {
         : this.instructionNl,
     timerSeconds: timerSeconds.present ? timerSeconds.value : this.timerSeconds,
   );
-  Step copyWithCompanion(StepsCompanion data) {
-    return Step(
+  StepRow copyWithCompanion(StepsCompanion data) {
+    return StepRow(
       id: data.id.present ? data.id.value : this.id,
       recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
       position: data.position.present ? data.position.value : this.position,
@@ -2445,7 +2518,7 @@ class Step extends DataClass implements Insertable<Step> {
 
   @override
   String toString() {
-    return (StringBuffer('Step(')
+    return (StringBuffer('StepRow(')
           ..write('id: $id, ')
           ..write('recipeId: $recipeId, ')
           ..write('position: $position, ')
@@ -2472,7 +2545,7 @@ class Step extends DataClass implements Insertable<Step> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Step &&
+      (other is StepRow &&
           other.id == this.id &&
           other.recipeId == this.recipeId &&
           other.position == this.position &&
@@ -2483,7 +2556,7 @@ class Step extends DataClass implements Insertable<Step> {
           other.timerSeconds == this.timerSeconds);
 }
 
-class StepsCompanion extends UpdateCompanion<Step> {
+class StepsCompanion extends UpdateCompanion<StepRow> {
   final Value<String> id;
   final Value<String> recipeId;
   final Value<int> position;
@@ -2517,7 +2590,7 @@ class StepsCompanion extends UpdateCompanion<Step> {
   }) : id = Value(id),
        recipeId = Value(recipeId),
        position = Value(position);
-  static Insertable<Step> custom({
+  static Insertable<StepRow> custom({
     Expression<String>? id,
     Expression<String>? recipeId,
     Expression<int>? position,
@@ -2842,7 +2915,7 @@ class StepIngredientsCompanion extends UpdateCompanion<StepIngredient> {
   }
 }
 
-class $MediaTable extends Media with TableInfo<$MediaTable, MediaData> {
+class $MediaTable extends Media with TableInfo<$MediaTable, MediaRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2967,7 +3040,7 @@ class $MediaTable extends Media with TableInfo<$MediaTable, MediaData> {
   static const String $name = 'media';
   @override
   VerificationContext validateIntegrity(
-    Insertable<MediaData> instance, {
+    Insertable<MediaRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -3032,9 +3105,9 @@ class $MediaTable extends Media with TableInfo<$MediaTable, MediaData> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  MediaData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  MediaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return MediaData(
+    return MediaRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3085,7 +3158,7 @@ class $MediaTable extends Media with TableInfo<$MediaTable, MediaData> {
       const EnumNameConverter<MediaKind>(MediaKind.values);
 }
 
-class MediaData extends DataClass implements Insertable<MediaData> {
+class MediaRow extends DataClass implements Insertable<MediaRow> {
   final String id;
   final String recipeId;
 
@@ -3099,7 +3172,7 @@ class MediaData extends DataClass implements Insertable<MediaData> {
   final String? mimeType;
   final bool isCover;
   final int position;
-  const MediaData({
+  const MediaRow({
     required this.id,
     required this.recipeId,
     this.stepId,
@@ -3155,12 +3228,12 @@ class MediaData extends DataClass implements Insertable<MediaData> {
     );
   }
 
-  factory MediaData.fromJson(
+  factory MediaRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return MediaData(
+    return MediaRow(
       id: serializer.fromJson<String>(json['id']),
       recipeId: serializer.fromJson<String>(json['recipeId']),
       stepId: serializer.fromJson<String?>(json['stepId']),
@@ -3192,7 +3265,7 @@ class MediaData extends DataClass implements Insertable<MediaData> {
     };
   }
 
-  MediaData copyWith({
+  MediaRow copyWith({
     String? id,
     String? recipeId,
     Value<String?> stepId = const Value.absent(),
@@ -3202,7 +3275,7 @@ class MediaData extends DataClass implements Insertable<MediaData> {
     Value<String?> mimeType = const Value.absent(),
     bool? isCover,
     int? position,
-  }) => MediaData(
+  }) => MediaRow(
     id: id ?? this.id,
     recipeId: recipeId ?? this.recipeId,
     stepId: stepId.present ? stepId.value : this.stepId,
@@ -3213,8 +3286,8 @@ class MediaData extends DataClass implements Insertable<MediaData> {
     isCover: isCover ?? this.isCover,
     position: position ?? this.position,
   );
-  MediaData copyWithCompanion(MediaCompanion data) {
-    return MediaData(
+  MediaRow copyWithCompanion(MediaCompanion data) {
+    return MediaRow(
       id: data.id.present ? data.id.value : this.id,
       recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
       stepId: data.stepId.present ? data.stepId.value : this.stepId,
@@ -3231,7 +3304,7 @@ class MediaData extends DataClass implements Insertable<MediaData> {
 
   @override
   String toString() {
-    return (StringBuffer('MediaData(')
+    return (StringBuffer('MediaRow(')
           ..write('id: $id, ')
           ..write('recipeId: $recipeId, ')
           ..write('stepId: $stepId, ')
@@ -3260,7 +3333,7 @@ class MediaData extends DataClass implements Insertable<MediaData> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is MediaData &&
+      (other is MediaRow &&
           other.id == this.id &&
           other.recipeId == this.recipeId &&
           other.stepId == this.stepId &&
@@ -3272,7 +3345,7 @@ class MediaData extends DataClass implements Insertable<MediaData> {
           other.position == this.position);
 }
 
-class MediaCompanion extends UpdateCompanion<MediaData> {
+class MediaCompanion extends UpdateCompanion<MediaRow> {
   final Value<String> id;
   final Value<String> recipeId;
   final Value<String?> stepId;
@@ -3310,7 +3383,7 @@ class MediaCompanion extends UpdateCompanion<MediaData> {
        recipeId = Value(recipeId),
        kind = Value(kind),
        position = Value(position);
-  static Insertable<MediaData> custom({
+  static Insertable<MediaRow> custom({
     Expression<String>? id,
     Expression<String>? recipeId,
     Expression<String>? stepId,
@@ -3736,7 +3809,8 @@ class RecipeDraftsCompanion extends UpdateCompanion<RecipeDraft> {
   }
 }
 
-class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
+class $SessionsTable extends Sessions
+    with TableInfo<$SessionsTable, SessionRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -3878,7 +3952,7 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
   static const String $name = 'sessions';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Session> instance, {
+    Insertable<SessionRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -3965,9 +4039,9 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Session map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Session(
+    return SessionRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -4026,7 +4100,7 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
       const EnumNameConverter<SessionStatus>(SessionStatus.values);
 }
 
-class Session extends DataClass implements Insertable<Session> {
+class SessionRow extends DataClass implements Insertable<SessionRow> {
   final String id;
   final String recipeId;
   final int recipeRevision;
@@ -4042,7 +4116,7 @@ class Session extends DataClass implements Insertable<Session> {
   final DateTime? completedAt;
   final String? notes;
   final int? rating;
-  const Session({
+  const SessionRow({
     required this.id,
     required this.recipeId,
     required this.recipeRevision,
@@ -4112,12 +4186,12 @@ class Session extends DataClass implements Insertable<Session> {
     );
   }
 
-  factory Session.fromJson(
+  factory SessionRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Session(
+    return SessionRow(
       id: serializer.fromJson<String>(json['id']),
       recipeId: serializer.fromJson<String>(json['recipeId']),
       recipeRevision: serializer.fromJson<int>(json['recipeRevision']),
@@ -4153,7 +4227,7 @@ class Session extends DataClass implements Insertable<Session> {
     };
   }
 
-  Session copyWith({
+  SessionRow copyWith({
     String? id,
     String? recipeId,
     int? recipeRevision,
@@ -4165,7 +4239,7 @@ class Session extends DataClass implements Insertable<Session> {
     Value<DateTime?> completedAt = const Value.absent(),
     Value<String?> notes = const Value.absent(),
     Value<int?> rating = const Value.absent(),
-  }) => Session(
+  }) => SessionRow(
     id: id ?? this.id,
     recipeId: recipeId ?? this.recipeId,
     recipeRevision: recipeRevision ?? this.recipeRevision,
@@ -4178,8 +4252,8 @@ class Session extends DataClass implements Insertable<Session> {
     notes: notes.present ? notes.value : this.notes,
     rating: rating.present ? rating.value : this.rating,
   );
-  Session copyWithCompanion(SessionsCompanion data) {
-    return Session(
+  SessionRow copyWithCompanion(SessionsCompanion data) {
+    return SessionRow(
       id: data.id.present ? data.id.value : this.id,
       recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
       recipeRevision: data.recipeRevision.present
@@ -4202,7 +4276,7 @@ class Session extends DataClass implements Insertable<Session> {
 
   @override
   String toString() {
-    return (StringBuffer('Session(')
+    return (StringBuffer('SessionRow(')
           ..write('id: $id, ')
           ..write('recipeId: $recipeId, ')
           ..write('recipeRevision: $recipeRevision, ')
@@ -4235,7 +4309,7 @@ class Session extends DataClass implements Insertable<Session> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Session &&
+      (other is SessionRow &&
           other.id == this.id &&
           other.recipeId == this.recipeId &&
           other.recipeRevision == this.recipeRevision &&
@@ -4249,7 +4323,7 @@ class Session extends DataClass implements Insertable<Session> {
           other.rating == this.rating);
 }
 
-class SessionsCompanion extends UpdateCompanion<Session> {
+class SessionsCompanion extends UpdateCompanion<SessionRow> {
   final Value<String> id;
   final Value<String> recipeId;
   final Value<int> recipeRevision;
@@ -4295,7 +4369,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
        snapshot = Value(snapshot),
        status = Value(status),
        startedAt = Value(startedAt);
-  static Insertable<Session> custom({
+  static Insertable<SessionRow> custom({
     Expression<String>? id,
     Expression<String>? recipeId,
     Expression<int>? recipeRevision,
@@ -4699,7 +4773,7 @@ class SessionChecksCompanion extends UpdateCompanion<SessionCheck> {
   }
 }
 
-class $TimersTable extends Timers with TableInfo<$TimersTable, Timer> {
+class $TimersTable extends Timers with TableInfo<$TimersTable, TimerRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -4806,7 +4880,7 @@ class $TimersTable extends Timers with TableInfo<$TimersTable, Timer> {
   static const String $name = 'timers';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Timer> instance, {
+    Insertable<TimerRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -4875,9 +4949,9 @@ class $TimersTable extends Timers with TableInfo<$TimersTable, Timer> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Timer map(Map<String, dynamic> data, {String? tablePrefix}) {
+  TimerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Timer(
+    return TimerRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -4924,7 +4998,7 @@ class $TimersTable extends Timers with TableInfo<$TimersTable, Timer> {
       const EnumNameConverter<TimerStatus>(TimerStatus.values);
 }
 
-class Timer extends DataClass implements Insertable<Timer> {
+class TimerRow extends DataClass implements Insertable<TimerRow> {
   final String id;
   final String sessionId;
   final String label;
@@ -4937,7 +5011,7 @@ class Timer extends DataClass implements Insertable<Timer> {
   final int? remainingSeconds;
   final TimerStatus status;
   final int notificationId;
-  const Timer({
+  const TimerRow({
     required this.id,
     required this.sessionId,
     required this.label,
@@ -4986,12 +5060,12 @@ class Timer extends DataClass implements Insertable<Timer> {
     );
   }
 
-  factory Timer.fromJson(
+  factory TimerRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Timer(
+    return TimerRow(
       id: serializer.fromJson<String>(json['id']),
       sessionId: serializer.fromJson<String>(json['sessionId']),
       label: serializer.fromJson<String>(json['label']),
@@ -5021,7 +5095,7 @@ class Timer extends DataClass implements Insertable<Timer> {
     };
   }
 
-  Timer copyWith({
+  TimerRow copyWith({
     String? id,
     String? sessionId,
     String? label,
@@ -5030,7 +5104,7 @@ class Timer extends DataClass implements Insertable<Timer> {
     Value<int?> remainingSeconds = const Value.absent(),
     TimerStatus? status,
     int? notificationId,
-  }) => Timer(
+  }) => TimerRow(
     id: id ?? this.id,
     sessionId: sessionId ?? this.sessionId,
     label: label ?? this.label,
@@ -5042,8 +5116,8 @@ class Timer extends DataClass implements Insertable<Timer> {
     status: status ?? this.status,
     notificationId: notificationId ?? this.notificationId,
   );
-  Timer copyWithCompanion(TimersCompanion data) {
-    return Timer(
+  TimerRow copyWithCompanion(TimersCompanion data) {
+    return TimerRow(
       id: data.id.present ? data.id.value : this.id,
       sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
       label: data.label.present ? data.label.value : this.label,
@@ -5063,7 +5137,7 @@ class Timer extends DataClass implements Insertable<Timer> {
 
   @override
   String toString() {
-    return (StringBuffer('Timer(')
+    return (StringBuffer('TimerRow(')
           ..write('id: $id, ')
           ..write('sessionId: $sessionId, ')
           ..write('label: $label, ')
@@ -5090,7 +5164,7 @@ class Timer extends DataClass implements Insertable<Timer> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Timer &&
+      (other is TimerRow &&
           other.id == this.id &&
           other.sessionId == this.sessionId &&
           other.label == this.label &&
@@ -5101,7 +5175,7 @@ class Timer extends DataClass implements Insertable<Timer> {
           other.notificationId == this.notificationId);
 }
 
-class TimersCompanion extends UpdateCompanion<Timer> {
+class TimersCompanion extends UpdateCompanion<TimerRow> {
   final Value<String> id;
   final Value<String> sessionId;
   final Value<String> label;
@@ -5138,7 +5212,7 @@ class TimersCompanion extends UpdateCompanion<Timer> {
        totalSeconds = Value(totalSeconds),
        status = Value(status),
        notificationId = Value(notificationId);
-  static Insertable<Timer> custom({
+  static Insertable<TimerRow> custom({
     Expression<String>? id,
     Expression<String>? sessionId,
     Expression<String>? label,
@@ -5239,7 +5313,7 @@ class TimersCompanion extends UpdateCompanion<Timer> {
 }
 
 class $ShoppingListsTable extends ShoppingLists
-    with TableInfo<$ShoppingListsTable, ShoppingList> {
+    with TableInfo<$ShoppingListsTable, ShoppingListRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -5282,7 +5356,7 @@ class $ShoppingListsTable extends ShoppingLists
   static const String $name = 'shopping_lists';
   @override
   VerificationContext validateIntegrity(
-    Insertable<ShoppingList> instance, {
+    Insertable<ShoppingListRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -5314,9 +5388,9 @@ class $ShoppingListsTable extends ShoppingLists
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ShoppingList map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ShoppingListRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ShoppingList(
+    return ShoppingListRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -5338,11 +5412,11 @@ class $ShoppingListsTable extends ShoppingLists
   }
 }
 
-class ShoppingList extends DataClass implements Insertable<ShoppingList> {
+class ShoppingListRow extends DataClass implements Insertable<ShoppingListRow> {
   final String id;
   final String name;
   final DateTime createdAt;
-  const ShoppingList({
+  const ShoppingListRow({
     required this.id,
     required this.name,
     required this.createdAt,
@@ -5364,12 +5438,12 @@ class ShoppingList extends DataClass implements Insertable<ShoppingList> {
     );
   }
 
-  factory ShoppingList.fromJson(
+  factory ShoppingListRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ShoppingList(
+    return ShoppingListRow(
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -5385,14 +5459,14 @@ class ShoppingList extends DataClass implements Insertable<ShoppingList> {
     };
   }
 
-  ShoppingList copyWith({String? id, String? name, DateTime? createdAt}) =>
-      ShoppingList(
+  ShoppingListRow copyWith({String? id, String? name, DateTime? createdAt}) =>
+      ShoppingListRow(
         id: id ?? this.id,
         name: name ?? this.name,
         createdAt: createdAt ?? this.createdAt,
       );
-  ShoppingList copyWithCompanion(ShoppingListsCompanion data) {
-    return ShoppingList(
+  ShoppingListRow copyWithCompanion(ShoppingListsCompanion data) {
+    return ShoppingListRow(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -5401,7 +5475,7 @@ class ShoppingList extends DataClass implements Insertable<ShoppingList> {
 
   @override
   String toString() {
-    return (StringBuffer('ShoppingList(')
+    return (StringBuffer('ShoppingListRow(')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('createdAt: $createdAt')
@@ -5414,13 +5488,13 @@ class ShoppingList extends DataClass implements Insertable<ShoppingList> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is ShoppingList &&
+      (other is ShoppingListRow &&
           other.id == this.id &&
           other.name == this.name &&
           other.createdAt == this.createdAt);
 }
 
-class ShoppingListsCompanion extends UpdateCompanion<ShoppingList> {
+class ShoppingListsCompanion extends UpdateCompanion<ShoppingListRow> {
   final Value<String> id;
   final Value<String> name;
   final Value<DateTime> createdAt;
@@ -5439,7 +5513,7 @@ class ShoppingListsCompanion extends UpdateCompanion<ShoppingList> {
   }) : id = Value(id),
        name = Value(name),
        createdAt = Value(createdAt);
-  static Insertable<ShoppingList> custom({
+  static Insertable<ShoppingListRow> custom({
     Expression<String>? id,
     Expression<String>? name,
     Expression<DateTime>? createdAt,
@@ -5498,7 +5572,7 @@ class ShoppingListsCompanion extends UpdateCompanion<ShoppingList> {
 }
 
 class $ShoppingItemsTable extends ShoppingItems
-    with TableInfo<$ShoppingItemsTable, ShoppingItem> {
+    with TableInfo<$ShoppingItemsTable, ShoppingItemRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -5555,15 +5629,15 @@ class $ShoppingItemsTable extends ShoppingItems
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
   @override
-  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
-    'unit',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Unit?, String> unit =
+      GeneratedColumn<String>(
+        'unit',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<Unit?>($ShoppingItemsTable.$converterunitn);
   static const VerificationMeta _freeTextMeta = const VerificationMeta(
     'freeText',
   );
@@ -5647,7 +5721,7 @@ class $ShoppingItemsTable extends ShoppingItems
   static const String $name = 'shopping_items';
   @override
   VerificationContext validateIntegrity(
-    Insertable<ShoppingItem> instance, {
+    Insertable<ShoppingItemRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -5687,12 +5761,6 @@ class $ShoppingItemsTable extends ShoppingItems
         quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
       );
     }
-    if (data.containsKey('unit')) {
-      context.handle(
-        _unitMeta,
-        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
-      );
-    }
     if (data.containsKey('free_text')) {
       context.handle(
         _freeTextMeta,
@@ -5723,9 +5791,9 @@ class $ShoppingItemsTable extends ShoppingItems
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ShoppingItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ShoppingItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ShoppingItem(
+    return ShoppingItemRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -5746,9 +5814,11 @@ class $ShoppingItemsTable extends ShoppingItems
         DriftSqlType.double,
         data['${effectivePrefix}quantity'],
       ),
-      unit: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}unit'],
+      unit: $ShoppingItemsTable.$converterunitn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}unit'],
+        ),
       ),
       freeText: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -5780,17 +5850,21 @@ class $ShoppingItemsTable extends ShoppingItems
     return $ShoppingItemsTable(attachedDatabase, alias);
   }
 
+  static JsonTypeConverter2<Unit, String, String> $converterunit =
+      const EnumNameConverter<Unit>(Unit.values);
+  static JsonTypeConverter2<Unit?, String?, String?> $converterunitn =
+      JsonTypeConverter2.asNullable($converterunit);
   static JsonTypeConverter2<Aisle, String, String> $converteraisle =
       const EnumNameConverter<Aisle>(Aisle.values);
 }
 
-class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
+class ShoppingItemRow extends DataClass implements Insertable<ShoppingItemRow> {
   final String id;
   final String listId;
   final int position;
   final String name;
   final double? quantity;
-  final String? unit;
+  final Unit? unit;
 
   /// An amount in words, such as "a pinch".
   final String? freeText;
@@ -5800,7 +5874,7 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
   /// Changed by hand, so adding recipes leaves it alone.
   final bool edited;
   final String? recipeId;
-  const ShoppingItem({
+  const ShoppingItemRow({
     required this.id,
     required this.listId,
     required this.position,
@@ -5824,7 +5898,9 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
       map['quantity'] = Variable<double>(quantity);
     }
     if (!nullToAbsent || unit != null) {
-      map['unit'] = Variable<String>(unit);
+      map['unit'] = Variable<String>(
+        $ShoppingItemsTable.$converterunitn.toSql(unit),
+      );
     }
     if (!nullToAbsent || freeText != null) {
       map['free_text'] = Variable<String>(freeText);
@@ -5864,18 +5940,20 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
     );
   }
 
-  factory ShoppingItem.fromJson(
+  factory ShoppingItemRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ShoppingItem(
+    return ShoppingItemRow(
       id: serializer.fromJson<String>(json['id']),
       listId: serializer.fromJson<String>(json['listId']),
       position: serializer.fromJson<int>(json['position']),
       name: serializer.fromJson<String>(json['name']),
       quantity: serializer.fromJson<double?>(json['quantity']),
-      unit: serializer.fromJson<String?>(json['unit']),
+      unit: $ShoppingItemsTable.$converterunitn.fromJson(
+        serializer.fromJson<String?>(json['unit']),
+      ),
       freeText: serializer.fromJson<String?>(json['freeText']),
       aisle: $ShoppingItemsTable.$converteraisle.fromJson(
         serializer.fromJson<String>(json['aisle']),
@@ -5894,7 +5972,9 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
       'position': serializer.toJson<int>(position),
       'name': serializer.toJson<String>(name),
       'quantity': serializer.toJson<double?>(quantity),
-      'unit': serializer.toJson<String?>(unit),
+      'unit': serializer.toJson<String?>(
+        $ShoppingItemsTable.$converterunitn.toJson(unit),
+      ),
       'freeText': serializer.toJson<String?>(freeText),
       'aisle': serializer.toJson<String>(
         $ShoppingItemsTable.$converteraisle.toJson(aisle),
@@ -5905,19 +5985,19 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
     };
   }
 
-  ShoppingItem copyWith({
+  ShoppingItemRow copyWith({
     String? id,
     String? listId,
     int? position,
     String? name,
     Value<double?> quantity = const Value.absent(),
-    Value<String?> unit = const Value.absent(),
+    Value<Unit?> unit = const Value.absent(),
     Value<String?> freeText = const Value.absent(),
     Aisle? aisle,
     bool? checked,
     bool? edited,
     Value<String?> recipeId = const Value.absent(),
-  }) => ShoppingItem(
+  }) => ShoppingItemRow(
     id: id ?? this.id,
     listId: listId ?? this.listId,
     position: position ?? this.position,
@@ -5930,8 +6010,8 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
     edited: edited ?? this.edited,
     recipeId: recipeId.present ? recipeId.value : this.recipeId,
   );
-  ShoppingItem copyWithCompanion(ShoppingItemsCompanion data) {
-    return ShoppingItem(
+  ShoppingItemRow copyWithCompanion(ShoppingItemsCompanion data) {
+    return ShoppingItemRow(
       id: data.id.present ? data.id.value : this.id,
       listId: data.listId.present ? data.listId.value : this.listId,
       position: data.position.present ? data.position.value : this.position,
@@ -5948,7 +6028,7 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
 
   @override
   String toString() {
-    return (StringBuffer('ShoppingItem(')
+    return (StringBuffer('ShoppingItemRow(')
           ..write('id: $id, ')
           ..write('listId: $listId, ')
           ..write('position: $position, ')
@@ -5981,7 +6061,7 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is ShoppingItem &&
+      (other is ShoppingItemRow &&
           other.id == this.id &&
           other.listId == this.listId &&
           other.position == this.position &&
@@ -5995,13 +6075,13 @@ class ShoppingItem extends DataClass implements Insertable<ShoppingItem> {
           other.recipeId == this.recipeId);
 }
 
-class ShoppingItemsCompanion extends UpdateCompanion<ShoppingItem> {
+class ShoppingItemsCompanion extends UpdateCompanion<ShoppingItemRow> {
   final Value<String> id;
   final Value<String> listId;
   final Value<int> position;
   final Value<String> name;
   final Value<double?> quantity;
-  final Value<String?> unit;
+  final Value<Unit?> unit;
   final Value<String?> freeText;
   final Value<Aisle> aisle;
   final Value<bool> checked;
@@ -6040,7 +6120,7 @@ class ShoppingItemsCompanion extends UpdateCompanion<ShoppingItem> {
        position = Value(position),
        name = Value(name),
        aisle = Value(aisle);
-  static Insertable<ShoppingItem> custom({
+  static Insertable<ShoppingItemRow> custom({
     Expression<String>? id,
     Expression<String>? listId,
     Expression<int>? position,
@@ -6076,7 +6156,7 @@ class ShoppingItemsCompanion extends UpdateCompanion<ShoppingItem> {
     Value<int>? position,
     Value<String>? name,
     Value<double?>? quantity,
-    Value<String?>? unit,
+    Value<Unit?>? unit,
     Value<String?>? freeText,
     Value<Aisle>? aisle,
     Value<bool>? checked,
@@ -6119,7 +6199,9 @@ class ShoppingItemsCompanion extends UpdateCompanion<ShoppingItem> {
       map['quantity'] = Variable<double>(quantity.value);
     }
     if (unit.present) {
-      map['unit'] = Variable<String>(unit.value);
+      map['unit'] = Variable<String>(
+        $ShoppingItemsTable.$converterunitn.toSql(unit.value),
+      );
     }
     if (freeText.present) {
       map['free_text'] = Variable<String>(freeText.value);
@@ -6544,7 +6626,7 @@ typedef $$RecipesTableCreateCompanionBuilder = RecipesCompanion Function({
   Value<String?> titleNl,
   Value<String?> descriptionEn,
   Value<String?> descriptionNl,
-  Value<String?> category,
+  Value<Category?> category,
   Value<String?> cuisine,
   Value<double?> servings,
   Value<int?> prepMinutes,
@@ -6565,7 +6647,7 @@ typedef $$RecipesTableUpdateCompanionBuilder = RecipesCompanion Function({
   Value<String?> titleNl,
   Value<String?> descriptionEn,
   Value<String?> descriptionNl,
-  Value<String?> category,
+  Value<Category?> category,
   Value<String?> cuisine,
   Value<double?> servings,
   Value<int?> prepMinutes,
@@ -6581,10 +6663,10 @@ typedef $$RecipesTableUpdateCompanionBuilder = RecipesCompanion Function({
 });
 
 final class $$RecipesTableReferences
-    extends BaseReferences<_$AppDatabase, $RecipesTable, Recipe> {
+    extends BaseReferences<_$AppDatabase, $RecipesTable, RecipeRow> {
   $$RecipesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$IngredientsTable, List<Ingredient>>
+  static MultiTypedResultKey<$IngredientsTable, List<IngredientRow>>
   _ingredientsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.ingredients,
     aliasName: 'recipes__id__ingredients__recipe_id',
@@ -6602,7 +6684,7 @@ final class $$RecipesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$PrepItemsTable, List<PrepItem>>
+  static MultiTypedResultKey<$PrepItemsTable, List<PrepItemRow>>
   _prepItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.prepItems,
     aliasName: 'recipes__id__prep_items__recipe_id',
@@ -6620,7 +6702,7 @@ final class $$RecipesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$StepsTable, List<Step>> _stepsRefsTable(
+  static MultiTypedResultKey<$StepsTable, List<StepRow>> _stepsRefsTable(
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.steps,
@@ -6639,7 +6721,7 @@ final class $$RecipesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$MediaTable, List<MediaData>> _mediaRefsTable(
+  static MultiTypedResultKey<$MediaTable, List<MediaRow>> _mediaRefsTable(
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.media,
@@ -6676,9 +6758,8 @@ final class $$RecipesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$SessionsTable, List<Session>> _sessionsRefsTable(
-    _$AppDatabase db,
-  ) => MultiTypedResultKey.fromTable(
+  static MultiTypedResultKey<$SessionsTable, List<SessionRow>>
+  _sessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.sessions,
     aliasName: 'recipes__id__sessions__recipe_id',
   );
@@ -6695,7 +6776,7 @@ final class $$RecipesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$ShoppingItemsTable, List<ShoppingItem>>
+  static MultiTypedResultKey<$ShoppingItemsTable, List<ShoppingItemRow>>
   _shoppingItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.shoppingItems,
     aliasName: 'recipes__id__shopping_items__recipe_id',
@@ -6753,10 +6834,11 @@ class $$RecipesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get category => $composableBuilder(
-    column: $table.category,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnWithTypeConverterFilters<Category?, Category, String> get category =>
+      $composableBuilder(
+        column: $table.category,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
 
   ColumnFilters<String> get cuisine => $composableBuilder(
     column: $table.cuisine,
@@ -7124,7 +7206,7 @@ class $$RecipesTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get category =>
+  GeneratedColumnWithTypeConverter<Category?, String> get category =>
       $composableBuilder(column: $table.category, builder: (column) => column);
 
   GeneratedColumn<String> get cuisine =>
@@ -7348,14 +7430,14 @@ class $$RecipesTableTableManager
         RootTableManager<
           _$AppDatabase,
           $RecipesTable,
-          Recipe,
+          RecipeRow,
           $$RecipesTableFilterComposer,
           $$RecipesTableOrderingComposer,
           $$RecipesTableAnnotationComposer,
           $$RecipesTableCreateCompanionBuilder,
           $$RecipesTableUpdateCompanionBuilder,
-          (Recipe, $$RecipesTableReferences),
-          Recipe,
+          (RecipeRow, $$RecipesTableReferences),
+          RecipeRow,
           PrefetchHooks Function({
             bool ingredientsRefs,
             bool prepItemsRefs,
@@ -7385,7 +7467,7 @@ class $$RecipesTableTableManager
                 Value<String?> titleNl = const Value.absent(),
                 Value<String?> descriptionEn = const Value.absent(),
                 Value<String?> descriptionNl = const Value.absent(),
-                Value<String?> category = const Value.absent(),
+                Value<Category?> category = const Value.absent(),
                 Value<String?> cuisine = const Value.absent(),
                 Value<double?> servings = const Value.absent(),
                 Value<int?> prepMinutes = const Value.absent(),
@@ -7427,7 +7509,7 @@ class $$RecipesTableTableManager
                 Value<String?> titleNl = const Value.absent(),
                 Value<String?> descriptionEn = const Value.absent(),
                 Value<String?> descriptionNl = const Value.absent(),
-                Value<String?> category = const Value.absent(),
+                Value<Category?> category = const Value.absent(),
                 Value<String?> cuisine = const Value.absent(),
                 Value<double?> servings = const Value.absent(),
                 Value<int?> prepMinutes = const Value.absent(),
@@ -7464,7 +7546,7 @@ class $$RecipesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$RecipesTable, Recipe>(table),
+                  e.readTable<$RecipesTable, RecipeRow>(table),
                   $$RecipesTableReferences(db, table, e),
                 ),
               )
@@ -7495,9 +7577,9 @@ class $$RecipesTableTableManager
                     return [
                       if (ingredientsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
-                          Ingredient,
+                          IngredientRow,
                           $IngredientsTable
                         >(
                           currentTable: table,
@@ -7515,9 +7597,9 @@ class $$RecipesTableTableManager
                         ),
                       if (prepItemsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
-                          PrepItem,
+                          PrepItemRow,
                           $PrepItemsTable
                         >(
                           currentTable: table,
@@ -7535,9 +7617,9 @@ class $$RecipesTableTableManager
                         ),
                       if (stepsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
-                          Step,
+                          StepRow,
                           $StepsTable
                         >(
                           currentTable: table,
@@ -7551,9 +7633,9 @@ class $$RecipesTableTableManager
                         ),
                       if (mediaRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
-                          MediaData,
+                          MediaRow,
                           $MediaTable
                         >(
                           currentTable: table,
@@ -7567,7 +7649,7 @@ class $$RecipesTableTableManager
                         ),
                       if (recipeDraftsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
                           RecipeDraft,
                           $RecipeDraftsTable
@@ -7587,9 +7669,9 @@ class $$RecipesTableTableManager
                         ),
                       if (sessionsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
-                          Session,
+                          SessionRow,
                           $SessionsTable
                         >(
                           currentTable: table,
@@ -7607,9 +7689,9 @@ class $$RecipesTableTableManager
                         ),
                       if (shoppingItemsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Recipe,
+                          RecipeRow,
                           $RecipesTable,
-                          ShoppingItem,
+                          ShoppingItemRow,
                           $ShoppingItemsTable
                         >(
                           currentTable: table,
@@ -7637,14 +7719,14 @@ typedef $$RecipesTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $RecipesTable,
-      Recipe,
+      RecipeRow,
       $$RecipesTableFilterComposer,
       $$RecipesTableOrderingComposer,
       $$RecipesTableAnnotationComposer,
       $$RecipesTableCreateCompanionBuilder,
       $$RecipesTableUpdateCompanionBuilder,
-      (Recipe, $$RecipesTableReferences),
-      Recipe,
+      (RecipeRow, $$RecipesTableReferences),
+      RecipeRow,
       PrefetchHooks Function({
         bool ingredientsRefs,
         bool prepItemsRefs,
@@ -7663,8 +7745,9 @@ typedef $$IngredientsTableCreateCompanionBuilder =
       Value<String?> nameEn,
       Value<String?> nameNl,
       Value<double?> quantity,
-      Value<String?> unit,
-      Value<String?> freeText,
+      Value<Unit?> unit,
+      Value<String?> freeTextEn,
+      Value<String?> freeTextNl,
       Value<bool> optional,
       Value<String?> notes,
       Value<Aisle?> aisle,
@@ -7678,8 +7761,9 @@ typedef $$IngredientsTableUpdateCompanionBuilder =
       Value<String?> nameEn,
       Value<String?> nameNl,
       Value<double?> quantity,
-      Value<String?> unit,
-      Value<String?> freeText,
+      Value<Unit?> unit,
+      Value<String?> freeTextEn,
+      Value<String?> freeTextNl,
       Value<bool> optional,
       Value<String?> notes,
       Value<Aisle?> aisle,
@@ -7687,7 +7771,7 @@ typedef $$IngredientsTableUpdateCompanionBuilder =
     });
 
 final class $$IngredientsTableReferences
-    extends BaseReferences<_$AppDatabase, $IngredientsTable, Ingredient> {
+    extends BaseReferences<_$AppDatabase, $IngredientsTable, IngredientRow> {
   $$IngredientsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
@@ -7762,13 +7846,19 @@ class $$IngredientsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get unit => $composableBuilder(
-    column: $table.unit,
+  ColumnWithTypeConverterFilters<Unit?, Unit, String> get unit =>
+      $composableBuilder(
+        column: $table.unit,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get freeTextEn => $composableBuilder(
+    column: $table.freeTextEn,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get freeText => $composableBuilder(
-    column: $table.freeText,
+  ColumnFilters<String> get freeTextNl => $composableBuilder(
+    column: $table.freeTextNl,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7876,8 +7966,13 @@ class $$IngredientsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get freeText => $composableBuilder(
-    column: $table.freeText,
+  ColumnOrderings<String> get freeTextEn => $composableBuilder(
+    column: $table.freeTextEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get freeTextNl => $composableBuilder(
+    column: $table.freeTextNl,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -7944,11 +8039,18 @@ class $$IngredientsTableAnnotationComposer
   GeneratedColumn<double> get quantity =>
       $composableBuilder(column: $table.quantity, builder: (column) => column);
 
-  GeneratedColumn<String> get unit =>
+  GeneratedColumnWithTypeConverter<Unit?, String> get unit =>
       $composableBuilder(column: $table.unit, builder: (column) => column);
 
-  GeneratedColumn<String> get freeText =>
-      $composableBuilder(column: $table.freeText, builder: (column) => column);
+  GeneratedColumn<String> get freeTextEn => $composableBuilder(
+    column: $table.freeTextEn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get freeTextNl => $composableBuilder(
+    column: $table.freeTextNl,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<bool> get optional =>
       $composableBuilder(column: $table.optional, builder: (column) => column);
@@ -8013,14 +8115,14 @@ class $$IngredientsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $IngredientsTable,
-          Ingredient,
+          IngredientRow,
           $$IngredientsTableFilterComposer,
           $$IngredientsTableOrderingComposer,
           $$IngredientsTableAnnotationComposer,
           $$IngredientsTableCreateCompanionBuilder,
           $$IngredientsTableUpdateCompanionBuilder,
-          (Ingredient, $$IngredientsTableReferences),
-          Ingredient,
+          (IngredientRow, $$IngredientsTableReferences),
+          IngredientRow,
           PrefetchHooks Function({bool recipeId, bool stepIngredientsRefs})
         > {
   $$IngredientsTableTableManager(_$AppDatabase db, $IngredientsTable table)
@@ -8042,8 +8144,9 @@ class $$IngredientsTableTableManager
                 Value<String?> nameEn = const Value.absent(),
                 Value<String?> nameNl = const Value.absent(),
                 Value<double?> quantity = const Value.absent(),
-                Value<String?> unit = const Value.absent(),
-                Value<String?> freeText = const Value.absent(),
+                Value<Unit?> unit = const Value.absent(),
+                Value<String?> freeTextEn = const Value.absent(),
+                Value<String?> freeTextNl = const Value.absent(),
                 Value<bool> optional = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 Value<Aisle?> aisle = const Value.absent(),
@@ -8056,7 +8159,8 @@ class $$IngredientsTableTableManager
                 nameNl: nameNl,
                 quantity: quantity,
                 unit: unit,
-                freeText: freeText,
+                freeTextEn: freeTextEn,
+                freeTextNl: freeTextNl,
                 optional: optional,
                 notes: notes,
                 aisle: aisle,
@@ -8070,8 +8174,9 @@ class $$IngredientsTableTableManager
                 Value<String?> nameEn = const Value.absent(),
                 Value<String?> nameNl = const Value.absent(),
                 Value<double?> quantity = const Value.absent(),
-                Value<String?> unit = const Value.absent(),
-                Value<String?> freeText = const Value.absent(),
+                Value<Unit?> unit = const Value.absent(),
+                Value<String?> freeTextEn = const Value.absent(),
+                Value<String?> freeTextNl = const Value.absent(),
                 Value<bool> optional = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 Value<Aisle?> aisle = const Value.absent(),
@@ -8084,7 +8189,8 @@ class $$IngredientsTableTableManager
                 nameNl: nameNl,
                 quantity: quantity,
                 unit: unit,
-                freeText: freeText,
+                freeTextEn: freeTextEn,
+                freeTextNl: freeTextNl,
                 optional: optional,
                 notes: notes,
                 aisle: aisle,
@@ -8093,7 +8199,7 @@ class $$IngredientsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$IngredientsTable, Ingredient>(table),
+                  e.readTable<$IngredientsTable, IngredientRow>(table),
                   $$IngredientsTableReferences(db, table, e),
                 ),
               )
@@ -8139,7 +8245,7 @@ class $$IngredientsTableTableManager
                     return [
                       if (stepIngredientsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Ingredient,
+                          IngredientRow,
                           $IngredientsTable,
                           StepIngredient,
                           $StepIngredientsTable
@@ -8169,14 +8275,14 @@ typedef $$IngredientsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $IngredientsTable,
-      Ingredient,
+      IngredientRow,
       $$IngredientsTableFilterComposer,
       $$IngredientsTableOrderingComposer,
       $$IngredientsTableAnnotationComposer,
       $$IngredientsTableCreateCompanionBuilder,
       $$IngredientsTableUpdateCompanionBuilder,
-      (Ingredient, $$IngredientsTableReferences),
-      Ingredient,
+      (IngredientRow, $$IngredientsTableReferences),
+      IngredientRow,
       PrefetchHooks Function({bool recipeId, bool stepIngredientsRefs})
     >;
 typedef $$PrepItemsTableCreateCompanionBuilder = PrepItemsCompanion Function({
@@ -8197,7 +8303,7 @@ typedef $$PrepItemsTableUpdateCompanionBuilder = PrepItemsCompanion Function({
 });
 
 final class $$PrepItemsTableReferences
-    extends BaseReferences<_$AppDatabase, $PrepItemsTable, PrepItem> {
+    extends BaseReferences<_$AppDatabase, $PrepItemsTable, PrepItemRow> {
   $$PrepItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
@@ -8374,14 +8480,14 @@ class $$PrepItemsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $PrepItemsTable,
-          PrepItem,
+          PrepItemRow,
           $$PrepItemsTableFilterComposer,
           $$PrepItemsTableOrderingComposer,
           $$PrepItemsTableAnnotationComposer,
           $$PrepItemsTableCreateCompanionBuilder,
           $$PrepItemsTableUpdateCompanionBuilder,
-          (PrepItem, $$PrepItemsTableReferences),
-          PrepItem,
+          (PrepItemRow, $$PrepItemsTableReferences),
+          PrepItemRow,
           PrefetchHooks Function({bool recipeId})
         > {
   $$PrepItemsTableTableManager(_$AppDatabase db, $PrepItemsTable table)
@@ -8430,7 +8536,7 @@ class $$PrepItemsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$PrepItemsTable, PrepItem>(table),
+                  e.readTable<$PrepItemsTable, PrepItemRow>(table),
                   $$PrepItemsTableReferences(db, table, e),
                 ),
               )
@@ -8482,14 +8588,14 @@ typedef $$PrepItemsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $PrepItemsTable,
-      PrepItem,
+      PrepItemRow,
       $$PrepItemsTableFilterComposer,
       $$PrepItemsTableOrderingComposer,
       $$PrepItemsTableAnnotationComposer,
       $$PrepItemsTableCreateCompanionBuilder,
       $$PrepItemsTableUpdateCompanionBuilder,
-      (PrepItem, $$PrepItemsTableReferences),
-      PrepItem,
+      (PrepItemRow, $$PrepItemsTableReferences),
+      PrepItemRow,
       PrefetchHooks Function({bool recipeId})
     >;
 typedef $$StepsTableCreateCompanionBuilder = StepsCompanion Function({
@@ -8516,7 +8622,7 @@ typedef $$StepsTableUpdateCompanionBuilder = StepsCompanion Function({
 });
 
 final class $$StepsTableReferences
-    extends BaseReferences<_$AppDatabase, $StepsTable, Step> {
+    extends BaseReferences<_$AppDatabase, $StepsTable, StepRow> {
   $$StepsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
@@ -8556,7 +8662,7 @@ final class $$StepsTableReferences
     );
   }
 
-  static MultiTypedResultKey<$MediaTable, List<MediaData>> _mediaRefsTable(
+  static MultiTypedResultKey<$MediaTable, List<MediaRow>> _mediaRefsTable(
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.media,
@@ -8876,14 +8982,14 @@ class $$StepsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $StepsTable,
-          Step,
+          StepRow,
           $$StepsTableFilterComposer,
           $$StepsTableOrderingComposer,
           $$StepsTableAnnotationComposer,
           $$StepsTableCreateCompanionBuilder,
           $$StepsTableUpdateCompanionBuilder,
-          (Step, $$StepsTableReferences),
-          Step,
+          (StepRow, $$StepsTableReferences),
+          StepRow,
           PrefetchHooks Function({
             bool recipeId,
             bool stepIngredientsRefs,
@@ -8948,7 +9054,7 @@ class $$StepsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$StepsTable, Step>(table),
+                  e.readTable<$StepsTable, StepRow>(table),
                   $$StepsTableReferences(db, table, e),
                 ),
               )
@@ -8999,7 +9105,7 @@ class $$StepsTableTableManager
                     return [
                       if (stepIngredientsRefs)
                         await $_getPrefetchedDataByColumns<
-                          Step,
+                          StepRow,
                           $StepsTable,
                           StepIngredient,
                           $StepIngredientsTable
@@ -9019,9 +9125,9 @@ class $$StepsTableTableManager
                         ),
                       if (mediaRefs)
                         await $_getPrefetchedDataByColumns<
-                          Step,
+                          StepRow,
                           $StepsTable,
-                          MediaData,
+                          MediaRow,
                           $MediaTable
                         >(
                           currentTable: table,
@@ -9045,14 +9151,14 @@ typedef $$StepsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $StepsTable,
-      Step,
+      StepRow,
       $$StepsTableFilterComposer,
       $$StepsTableOrderingComposer,
       $$StepsTableAnnotationComposer,
       $$StepsTableCreateCompanionBuilder,
       $$StepsTableUpdateCompanionBuilder,
-      (Step, $$StepsTableReferences),
-      Step,
+      (StepRow, $$StepsTableReferences),
+      StepRow,
       PrefetchHooks Function({
         bool recipeId,
         bool stepIngredientsRefs,
@@ -9435,7 +9541,7 @@ typedef $$MediaTableUpdateCompanionBuilder = MediaCompanion Function({
 });
 
 final class $$MediaTableReferences
-    extends BaseReferences<_$AppDatabase, $MediaTable, MediaData> {
+    extends BaseReferences<_$AppDatabase, $MediaTable, MediaRow> {
   $$MediaTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
@@ -9739,14 +9845,14 @@ class $$MediaTableTableManager
         RootTableManager<
           _$AppDatabase,
           $MediaTable,
-          MediaData,
+          MediaRow,
           $$MediaTableFilterComposer,
           $$MediaTableOrderingComposer,
           $$MediaTableAnnotationComposer,
           $$MediaTableCreateCompanionBuilder,
           $$MediaTableUpdateCompanionBuilder,
-          (MediaData, $$MediaTableReferences),
-          MediaData,
+          (MediaRow, $$MediaTableReferences),
+          MediaRow,
           PrefetchHooks Function({bool recipeId, bool stepId})
         > {
   $$MediaTableTableManager(_$AppDatabase db, $MediaTable table)
@@ -9811,7 +9917,7 @@ class $$MediaTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$MediaTable, MediaData>(table),
+                  e.readTable<$MediaTable, MediaRow>(table),
                   $$MediaTableReferences(db, table, e),
                 ),
               )
@@ -9876,14 +9982,14 @@ typedef $$MediaTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $MediaTable,
-      MediaData,
+      MediaRow,
       $$MediaTableFilterComposer,
       $$MediaTableOrderingComposer,
       $$MediaTableAnnotationComposer,
       $$MediaTableCreateCompanionBuilder,
       $$MediaTableUpdateCompanionBuilder,
-      (MediaData, $$MediaTableReferences),
-      MediaData,
+      (MediaRow, $$MediaTableReferences),
+      MediaRow,
       PrefetchHooks Function({bool recipeId, bool stepId})
     >;
 typedef $$RecipeDraftsTableCreateCompanionBuilder =
@@ -10212,7 +10318,7 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
 });
 
 final class $$SessionsTableReferences
-    extends BaseReferences<_$AppDatabase, $SessionsTable, Session> {
+    extends BaseReferences<_$AppDatabase, $SessionsTable, SessionRow> {
   $$SessionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
@@ -10250,7 +10356,7 @@ final class $$SessionsTableReferences
     );
   }
 
-  static MultiTypedResultKey<$TimersTable, List<Timer>> _timersRefsTable(
+  static MultiTypedResultKey<$TimersTable, List<TimerRow>> _timersRefsTable(
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.timers,
@@ -10611,14 +10717,14 @@ class $$SessionsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $SessionsTable,
-          Session,
+          SessionRow,
           $$SessionsTableFilterComposer,
           $$SessionsTableOrderingComposer,
           $$SessionsTableAnnotationComposer,
           $$SessionsTableCreateCompanionBuilder,
           $$SessionsTableUpdateCompanionBuilder,
-          (Session, $$SessionsTableReferences),
-          Session,
+          (SessionRow, $$SessionsTableReferences),
+          SessionRow,
           PrefetchHooks Function({
             bool recipeId,
             bool sessionChecksRefs,
@@ -10695,7 +10801,7 @@ class $$SessionsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$SessionsTable, Session>(table),
+                  e.readTable<$SessionsTable, SessionRow>(table),
                   $$SessionsTableReferences(db, table, e),
                 ),
               )
@@ -10746,7 +10852,7 @@ class $$SessionsTableTableManager
                     return [
                       if (sessionChecksRefs)
                         await $_getPrefetchedDataByColumns<
-                          Session,
+                          SessionRow,
                           $SessionsTable,
                           SessionCheck,
                           $SessionChecksTable
@@ -10766,9 +10872,9 @@ class $$SessionsTableTableManager
                         ),
                       if (timersRefs)
                         await $_getPrefetchedDataByColumns<
-                          Session,
+                          SessionRow,
                           $SessionsTable,
-                          Timer,
+                          TimerRow,
                           $TimersTable
                         >(
                           currentTable: table,
@@ -10796,14 +10902,14 @@ typedef $$SessionsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $SessionsTable,
-      Session,
+      SessionRow,
       $$SessionsTableFilterComposer,
       $$SessionsTableOrderingComposer,
       $$SessionsTableAnnotationComposer,
       $$SessionsTableCreateCompanionBuilder,
       $$SessionsTableUpdateCompanionBuilder,
-      (Session, $$SessionsTableReferences),
-      Session,
+      (SessionRow, $$SessionsTableReferences),
+      SessionRow,
       PrefetchHooks Function({
         bool recipeId,
         bool sessionChecksRefs,
@@ -11117,7 +11223,7 @@ typedef $$TimersTableUpdateCompanionBuilder = TimersCompanion Function({
 });
 
 final class $$TimersTableReferences
-    extends BaseReferences<_$AppDatabase, $TimersTable, Timer> {
+    extends BaseReferences<_$AppDatabase, $TimersTable, TimerRow> {
   $$TimersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $SessionsTable _sessionIdTable(_$AppDatabase db) =>
@@ -11340,14 +11446,14 @@ class $$TimersTableTableManager
         RootTableManager<
           _$AppDatabase,
           $TimersTable,
-          Timer,
+          TimerRow,
           $$TimersTableFilterComposer,
           $$TimersTableOrderingComposer,
           $$TimersTableAnnotationComposer,
           $$TimersTableCreateCompanionBuilder,
           $$TimersTableUpdateCompanionBuilder,
-          (Timer, $$TimersTableReferences),
-          Timer,
+          (TimerRow, $$TimersTableReferences),
+          TimerRow,
           PrefetchHooks Function({bool sessionId})
         > {
   $$TimersTableTableManager(_$AppDatabase db, $TimersTable table)
@@ -11408,7 +11514,7 @@ class $$TimersTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$TimersTable, Timer>(table),
+                  e.readTable<$TimersTable, TimerRow>(table),
                   $$TimersTableReferences(db, table, e),
                 ),
               )
@@ -11460,14 +11566,14 @@ typedef $$TimersTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $TimersTable,
-      Timer,
+      TimerRow,
       $$TimersTableFilterComposer,
       $$TimersTableOrderingComposer,
       $$TimersTableAnnotationComposer,
       $$TimersTableCreateCompanionBuilder,
       $$TimersTableUpdateCompanionBuilder,
-      (Timer, $$TimersTableReferences),
-      Timer,
+      (TimerRow, $$TimersTableReferences),
+      TimerRow,
       PrefetchHooks Function({bool sessionId})
     >;
 typedef $$ShoppingListsTableCreateCompanionBuilder =
@@ -11486,14 +11592,15 @@ typedef $$ShoppingListsTableUpdateCompanionBuilder =
     });
 
 final class $$ShoppingListsTableReferences
-    extends BaseReferences<_$AppDatabase, $ShoppingListsTable, ShoppingList> {
+    extends
+        BaseReferences<_$AppDatabase, $ShoppingListsTable, ShoppingListRow> {
   $$ShoppingListsTableReferences(
     super.$_db,
     super.$_table,
     super.$_typedResult,
   );
 
-  static MultiTypedResultKey<$ShoppingItemsTable, List<ShoppingItem>>
+  static MultiTypedResultKey<$ShoppingItemsTable, List<ShoppingItemRow>>
   _shoppingItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.shoppingItems,
     aliasName: 'shopping_lists__id__shopping_items__list_id',
@@ -11636,14 +11743,14 @@ class $$ShoppingListsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $ShoppingListsTable,
-          ShoppingList,
+          ShoppingListRow,
           $$ShoppingListsTableFilterComposer,
           $$ShoppingListsTableOrderingComposer,
           $$ShoppingListsTableAnnotationComposer,
           $$ShoppingListsTableCreateCompanionBuilder,
           $$ShoppingListsTableUpdateCompanionBuilder,
-          (ShoppingList, $$ShoppingListsTableReferences),
-          ShoppingList,
+          (ShoppingListRow, $$ShoppingListsTableReferences),
+          ShoppingListRow,
           PrefetchHooks Function({bool shoppingItemsRefs})
         > {
   $$ShoppingListsTableTableManager(_$AppDatabase db, $ShoppingListsTable table)
@@ -11684,7 +11791,7 @@ class $$ShoppingListsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$ShoppingListsTable, ShoppingList>(table),
+                  e.readTable<$ShoppingListsTable, ShoppingListRow>(table),
                   $$ShoppingListsTableReferences(db, table, e),
                 ),
               )
@@ -11700,9 +11807,9 @@ class $$ShoppingListsTableTableManager
                 return [
                   if (shoppingItemsRefs)
                     await $_getPrefetchedDataByColumns<
-                      ShoppingList,
+                      ShoppingListRow,
                       $ShoppingListsTable,
-                      ShoppingItem,
+                      ShoppingItemRow,
                       $ShoppingItemsTable
                     >(
                       currentTable: table,
@@ -11730,14 +11837,14 @@ typedef $$ShoppingListsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $ShoppingListsTable,
-      ShoppingList,
+      ShoppingListRow,
       $$ShoppingListsTableFilterComposer,
       $$ShoppingListsTableOrderingComposer,
       $$ShoppingListsTableAnnotationComposer,
       $$ShoppingListsTableCreateCompanionBuilder,
       $$ShoppingListsTableUpdateCompanionBuilder,
-      (ShoppingList, $$ShoppingListsTableReferences),
-      ShoppingList,
+      (ShoppingListRow, $$ShoppingListsTableReferences),
+      ShoppingListRow,
       PrefetchHooks Function({bool shoppingItemsRefs})
     >;
 typedef $$ShoppingItemsTableCreateCompanionBuilder =
@@ -11747,7 +11854,7 @@ typedef $$ShoppingItemsTableCreateCompanionBuilder =
       required int position,
       required String name,
       Value<double?> quantity,
-      Value<String?> unit,
+      Value<Unit?> unit,
       Value<String?> freeText,
       required Aisle aisle,
       Value<bool> checked,
@@ -11762,7 +11869,7 @@ typedef $$ShoppingItemsTableUpdateCompanionBuilder =
       Value<int> position,
       Value<String> name,
       Value<double?> quantity,
-      Value<String?> unit,
+      Value<Unit?> unit,
       Value<String?> freeText,
       Value<Aisle> aisle,
       Value<bool> checked,
@@ -11772,7 +11879,8 @@ typedef $$ShoppingItemsTableUpdateCompanionBuilder =
     });
 
 final class $$ShoppingItemsTableReferences
-    extends BaseReferences<_$AppDatabase, $ShoppingItemsTable, ShoppingItem> {
+    extends
+        BaseReferences<_$AppDatabase, $ShoppingItemsTable, ShoppingItemRow> {
   $$ShoppingItemsTableReferences(
     super.$_db,
     super.$_table,
@@ -11843,10 +11951,11 @@ class $$ShoppingItemsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get unit => $composableBuilder(
-    column: $table.unit,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnWithTypeConverterFilters<Unit?, Unit, String> get unit =>
+      $composableBuilder(
+        column: $table.unit,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
 
   ColumnFilters<String> get freeText => $composableBuilder(
     column: $table.freeText,
@@ -12038,7 +12147,7 @@ class $$ShoppingItemsTableAnnotationComposer
   GeneratedColumn<double> get quantity =>
       $composableBuilder(column: $table.quantity, builder: (column) => column);
 
-  GeneratedColumn<String> get unit =>
+  GeneratedColumnWithTypeConverter<Unit?, String> get unit =>
       $composableBuilder(column: $table.unit, builder: (column) => column);
 
   GeneratedColumn<String> get freeText =>
@@ -12105,14 +12214,14 @@ class $$ShoppingItemsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $ShoppingItemsTable,
-          ShoppingItem,
+          ShoppingItemRow,
           $$ShoppingItemsTableFilterComposer,
           $$ShoppingItemsTableOrderingComposer,
           $$ShoppingItemsTableAnnotationComposer,
           $$ShoppingItemsTableCreateCompanionBuilder,
           $$ShoppingItemsTableUpdateCompanionBuilder,
-          (ShoppingItem, $$ShoppingItemsTableReferences),
-          ShoppingItem,
+          (ShoppingItemRow, $$ShoppingItemsTableReferences),
+          ShoppingItemRow,
           PrefetchHooks Function({bool listId, bool recipeId})
         > {
   $$ShoppingItemsTableTableManager(_$AppDatabase db, $ShoppingItemsTable table)
@@ -12133,7 +12242,7 @@ class $$ShoppingItemsTableTableManager
                 Value<int> position = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<double?> quantity = const Value.absent(),
-                Value<String?> unit = const Value.absent(),
+                Value<Unit?> unit = const Value.absent(),
                 Value<String?> freeText = const Value.absent(),
                 Value<Aisle> aisle = const Value.absent(),
                 Value<bool> checked = const Value.absent(),
@@ -12161,7 +12270,7 @@ class $$ShoppingItemsTableTableManager
                 required int position,
                 required String name,
                 Value<double?> quantity = const Value.absent(),
-                Value<String?> unit = const Value.absent(),
+                Value<Unit?> unit = const Value.absent(),
                 Value<String?> freeText = const Value.absent(),
                 required Aisle aisle,
                 Value<bool> checked = const Value.absent(),
@@ -12185,7 +12294,7 @@ class $$ShoppingItemsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$ShoppingItemsTable, ShoppingItem>(table),
+                  e.readTable<$ShoppingItemsTable, ShoppingItemRow>(table),
                   $$ShoppingItemsTableReferences(db, table, e),
                 ),
               )
@@ -12248,14 +12357,14 @@ typedef $$ShoppingItemsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $ShoppingItemsTable,
-      ShoppingItem,
+      ShoppingItemRow,
       $$ShoppingItemsTableFilterComposer,
       $$ShoppingItemsTableOrderingComposer,
       $$ShoppingItemsTableAnnotationComposer,
       $$ShoppingItemsTableCreateCompanionBuilder,
       $$ShoppingItemsTableUpdateCompanionBuilder,
-      (ShoppingItem, $$ShoppingItemsTableReferences),
-      ShoppingItem,
+      (ShoppingItemRow, $$ShoppingItemsTableReferences),
+      ShoppingItemRow,
       PrefetchHooks Function({bool listId, bool recipeId})
     >;
 typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({

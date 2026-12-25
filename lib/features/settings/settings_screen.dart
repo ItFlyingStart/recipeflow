@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../app/section_title.dart';
 import '../../data/settings_repository.dart';
 import '../../domain/app_settings.dart';
 import '../../l10n/app_localizations.dart';
@@ -98,13 +99,7 @@ class _Choices<T> extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-          child: Semantics(
-            header: true,
-            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-          ),
-        ),
+        SectionTitle(title),
         for (final (option, label) in options)
           RadioListTile<T>(value: option, title: Text(label)),
       ],

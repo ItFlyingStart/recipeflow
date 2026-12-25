@@ -23,3 +23,34 @@ enum Aisle {
   drinks,
   other,
 }
+
+enum Category {
+  breakfast,
+  lunch,
+  dinner,
+  soup,
+  salad,
+  side,
+  dessert,
+  baking,
+  snack,
+  drink,
+}
+
+enum Unit {
+  g,
+  kg,
+  ml,
+  l,
+  tsp,
+  tbsp,
+  cup,
+  piece,
+  clove,
+  slice,
+  can,
+  bunch;
+
+  /// Weighed or measured, so written as a decimal and not as a fraction.
+  bool get isMetric => index <= l.index;
+}
