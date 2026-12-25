@@ -45,12 +45,21 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 25
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-      - run: flutter build apk --release --target-platform android-arm64
+      - run: flutter pub get --enforce-lockfile
+      - name: Build the release APK
+        run: |
+          set -o pipefail
+          if ! flutter build apk --release --target-platform android-arm64 2>&1 | tee build.log; then
+            # Shows the reason on the summary page.
+            reason=$(grep -A 20 'What went wrong' build.log || tail -20 build.log)
+            echo "::error title=Build failed::${reason//$'\n'/%0A}"
+            exit 1
+          fi
       - name: The app asks for no internet access
         run: |
           manifest=$(find build/app/intermediates/merged_manifest/release -name AndroidManifest.xml | head -1)
