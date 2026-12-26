@@ -135,6 +135,12 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     if ((done ?? false) && mounted) context.showMessage(context.l10n.askAiNext);
   }
 
+  Future<void> _askAboutVideo(String id) => context.attempt(
+    () => ref.read(shareTextProvider)(
+      videoPrompt(youtubeUrl(id), language: context.language),
+    ),
+  );
+
   Future<void> _paste() async {
     final l10n = context.l10n;
     final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim();
@@ -211,10 +217,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       return;
     }
     recipe
+      // What the user filled in goes before what an AI wrote.
       ..sourceUrl = video != null
           ? youtubeUrl(video)
-          : (link.isEmpty ? null : link)
-      ..creator = _creator.text.trim().isEmpty ? null : _creator.text.trim()
+          : (link.isEmpty ? recipe.sourceUrl : link)
+      ..creator = _creator.text.trim().isEmpty
+          ? recipe.creator
+          : _creator.text.trim()
       ..importMethod = written != null
           ? ImportMethod.chatAi
           : answer != null
@@ -390,18 +399,30 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                                   ? null
                                   : l10n.invalidUrl,
                             ),
-                            if (youtubeId(_link.text) != null)
+                            if (youtubeId(_link.text) case final id?)
                               Card(
                                 color: theme.colorScheme.secondaryContainer,
                                 child: Padding(
                                   padding: const EdgeInsets.all(16),
-                                  child: Text(
-                                    l10n.youtubeHint,
-                                    style: TextStyle(
-                                      color: theme
-                                          .colorScheme
-                                          .onSecondaryContainer,
-                                    ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    spacing: 12,
+                                    children: [
+                                      Text(
+                                        l10n.youtubeHint,
+                                        style: TextStyle(
+                                          color: theme
+                                              .colorScheme
+                                              .onSecondaryContainer,
+                                        ),
+                                      ),
+                                      FilledButton.icon(
+                                        onPressed: () => _askAboutVideo(id),
+                                        icon: const Icon(Icons.forum_outlined),
+                                        label: Text(l10n.askAboutVideo),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),

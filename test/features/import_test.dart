@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:recipeflow/app/providers.dart';
 import 'package:recipeflow/data/recipe_repository.dart';
 import 'package:recipeflow/domain/recipe_types.dart';
 import 'package:recipeflow/features/import/import_screen.dart';
@@ -82,7 +83,7 @@ void main() {
       ),
     );
     expect(find.byType(ImportScreen), findsOneWidget);
-    expect(find.textContaining('Only the link is saved'), findsOneWidget);
+    expect(find.text('Ask an AI about this video'), findsOneWidget);
     await _continue(tester);
     expect(find.text('No steps found'), findsOneWidget);
     await tester.enterText(_field('Title'), 'From the video');
@@ -92,6 +93,36 @@ void main() {
     expect(recipe.sourceUrl, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     expect(recipe.importMethod, ImportMethod.link);
     expect(recipe.status, RecipeStatus.draft);
+  });
+
+  testWidgets('asks an AI in another app about a video', (tester) async {
+    final db = memoryDatabase();
+    final device = FakeImportDevice(shared: 'https://youtu.be/dQw4w9WgXcQ');
+    String? question;
+    await pumpApp(
+      tester,
+      db,
+      importDevice: device,
+      overrides: [
+        shareTextProvider.overrideWithValue((text) async => question = text),
+      ],
+    );
+    await tapOn(tester, find.text('Ask an AI about this video'));
+    expect(question, contains('watch?v=dQw4w9WgXcQ'));
+
+    // The answer comes back in a new screen, without the link filled in.
+    device.share!(
+      '{"recipes":[{"sourceUrl":"https://www.youtube.com/watch?v=dQw4w9WgXcQ",'
+      '"creator":"Kitchen","title":"Eggs","ingredients":["2 eggs"],'
+      '"steps":["Fry the eggs."]}]}',
+    );
+    await tester.pumpAndSettle();
+    await _continue(tester);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    final recipe = await db.select(db.recipes).getSingle();
+    expect(recipe.sourceUrl, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    expect(recipe.creator, 'Kitchen');
   });
 
   testWidgets('text shared while the app is open', (tester) async {

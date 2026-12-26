@@ -9,11 +9,24 @@ import 'recipe_text.dart';
 /// which [parseChatAnswer] reads. [request] is what the user wants, or a recipe
 /// they already have.
 String chatPrompt(String request, {required String language}) =>
+    _prompt(request.trim(), language: language);
+
+/// Asks for the recipe in the YouTube video at [url]. The answer repeats the
+/// address, so that it is kept when the app was closed in the meantime.
+String videoPrompt(String url, {required String language}) => _prompt(
+  '''
+The recipe that is made in this video: $url
+Use only what is said or shown in the video or written in its description. Leave amounts, times and temperatures that it does not give out, or null. If you cannot see the video or its transcript, tell me so and do not write a recipe.''',
+  language: language,
+  extra: '"sourceUrl":${jsonEncode(url)},"creator":"name of the channel",',
+);
+
+String _prompt(String request, {required String language, String extra = ''}) =>
     '''
 Write a recipe that I can import in my cooking app.
 
 What I want:
-${request.trim()}
+$request
 
 Rules:
 - Write the recipe in ${language == 'nl' ? 'Dutch' : 'English'}.
@@ -25,7 +38,7 @@ Rules:
 - Answer with one code block that contains only valid JSON in exactly this form, and nothing after it:
 
 ```json
-{"recipes":[{"title":"","description":"","servings":4,"prepMinutes":10,"cookMinutes":20,"cuisine":"","category":"dinner","difficulty":"easy","ingredients":[""],"preparation":[""],"steps":[""]}]}
+{"recipes":[{$extra"title":"","description":"","servings":4,"prepMinutes":10,"cookMinutes":20,"cuisine":"","category":"dinner","difficulty":"easy","ingredients":[""],"preparation":[""],"steps":[""]}]}
 ```''';
 
 /// Whether [text] is, or contains, an answer to [chatPrompt]. It may be

@@ -545,7 +545,7 @@
   "chooseSubtitles": "Choose subtitles",
   "recipeText": "Recipe or transcript",
   "creator": "Made by (optional)",
-  "youtubeHint": "Only the link is saved; the app does not open or watch the video. To use what is said in it: open the video in YouTube, choose \"Show transcript\" in the description, copy the text and paste it here.",
+  "youtubeHint": "The app does not open the video itself. An AI app that can watch YouTube, such as Gemini, can write down the recipe: share the question below, copy the whole answer and choose Paste here. You can also paste the transcript of the video.",
   "importContinue": "Continue and check",
   "readingPhoto": "Reading the photo…",
   "aiWorking": "The AI on this phone is sorting the recipe. This can take a minute.",
@@ -613,5 +613,6 @@
   "askAiNext": "Copied. Paste it in your AI app, then paste the answer here.",
   "nothingCopied": "There is no copied text to paste.",
   "chatAnswerIncomplete": "This answer is not complete. Copy the whole answer, or ask the AI to give it again.",
-  "reviewChatAi": "An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save."
+  "reviewChatAi": "An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save.",
+  "askAboutVideo": "Ask an AI about this video"
 }

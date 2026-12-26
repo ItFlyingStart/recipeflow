@@ -1027,7 +1027,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youtubeHint =>
-      'Only the link is saved; the app does not open or watch the video. To use what is said in it: open the video in YouTube, choose \"Show transcript\" in the description, copy the text and paste it here.';
+      'The app does not open the video itself. An AI app that can watch YouTube, such as Gemini, can write down the recipe: share the question below, copy the whole answer and choose Paste here. You can also paste the transcript of the video.';
 
   @override
   String get importContinue => 'Continue and check';
@@ -1190,4 +1190,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewChatAi =>
       'An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save.';
+
+  @override
+  String get askAboutVideo => 'Ask an AI about this video';
 }

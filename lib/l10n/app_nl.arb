@@ -277,7 +277,7 @@
   "chooseSubtitles": "Ondertiteling kiezen",
   "recipeText": "Recept of transcript",
   "creator": "Gemaakt door (optioneel)",
-  "youtubeHint": "Alleen de link wordt bewaard; de app opent of bekijkt de video niet. Wil je gebruiken wat er wordt gezegd? Open de video in YouTube, kies \"Transcript tonen\" in de beschrijving, kopieer de tekst en plak die hier.",
+  "youtubeHint": "De app opent de video zelf niet. Een AI-app die YouTube kan bekijken, zoals Gemini, kan het recept opschrijven: deel de vraag hieronder, kopieer het hele antwoord en kies hier Plakken. Je kunt ook het transcript van de video plakken.",
   "importContinue": "Verder en controleren",
   "readingPhoto": "De foto wordt gelezen…",
   "aiWorking": "De AI op deze telefoon zet het recept op een rij. Dit kan een minuut duren.",
@@ -324,5 +324,6 @@
   "askAiNext": "Gekopieerd. Plak de vraag in je AI-app en plak daarna het antwoord hier.",
   "nothingCopied": "Er is geen gekopieerde tekst om te plakken.",
   "chatAnswerIncomplete": "Dit antwoord is niet compleet. Kopieer het hele antwoord, of vraag de AI om het opnieuw te geven.",
-  "reviewChatAi": "Een AI heeft dit recept geschreven en kan fouten maken. Controleer hoeveelheden, tijden, temperaturen en allergenen. Er komt niets bij je recepten totdat je Opslaan kiest."
+  "reviewChatAi": "Een AI heeft dit recept geschreven en kan fouten maken. Controleer hoeveelheden, tijden, temperaturen en allergenen. Er komt niets bij je recepten totdat je Opslaan kiest.",
+  "askAboutVideo": "Een AI vragen over deze video"
 }

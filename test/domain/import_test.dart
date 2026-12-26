@@ -447,6 +447,25 @@ koken.
       expect(isChatAnswer('Soup {best}\nIngredients:\n1 onion'), isFalse);
     });
 
+    test('about a video keeps its address and maker', () {
+      const url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      final prompt = videoPrompt(url, language: 'en');
+      expect(prompt, contains('in this video: $url\n'));
+      expect(prompt, contains('do not write a recipe'));
+      final example = prompt.split('```json').last;
+      final recipe = parseChatAnswer(
+        example.replaceAll('[""]', '["1 egg"]'),
+        language: 'en',
+      ).single;
+      expect(recipe.sourceUrl, url);
+      expect(recipe.creator, 'name of the channel');
+      final other = parseChatAnswer(
+        '{"recipes":[{"sourceUrl":"javascript:alert(1)","steps":["Stir."]}]}',
+        language: 'en',
+      ).single;
+      expect(other.sourceUrl, isNull);
+    });
+
     test('the question has the wish, the language and a valid example', () {
       final prompt = chatPrompt(' Pasta voor 2 ', language: 'nl');
       expect(prompt, contains('What I want:\nPasta voor 2\n'));

@@ -1029,7 +1029,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youtubeHint =>
-      'Alleen de link wordt bewaard; de app opent of bekijkt de video niet. Wil je gebruiken wat er wordt gezegd? Open de video in YouTube, kies \"Transcript tonen\" in de beschrijving, kopieer de tekst en plak die hier.';
+      'De app opent de video zelf niet. Een AI-app die YouTube kan bekijken, zoals Gemini, kan het recept opschrijven: deel de vraag hieronder, kopieer het hele antwoord en kies hier Plakken. Je kunt ook het transcript van de video plakken.';
 
   @override
   String get importContinue => 'Verder en controleren';
@@ -1192,4 +1192,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get reviewChatAi =>
       'Een AI heeft dit recept geschreven en kan fouten maken. Controleer hoeveelheden, tijden, temperaturen en allergenen. Er komt niets bij je recepten totdat je Opslaan kiest.';
+
+  @override
+  String get askAboutVideo => 'Een AI vragen over deze video';
 }

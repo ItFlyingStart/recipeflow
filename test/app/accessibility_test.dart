@@ -241,12 +241,12 @@ void main() {
             );
             await tester.pumpAndSettle();
             await checkAll('import');
-            final ask = find.byIcon(Icons.forum_outlined);
+            final ask = find.byIcon(Icons.forum_outlined).first;
             await tapOn(tester, ask);
             await checkAll('ask an AI');
             Navigator.of(tester.element(find.byType(AskAiSheet))).pop();
             await tester.pumpAndSettle();
-            await tapOn(tester, find.byType(FilledButton));
+            await tapOn(tester, find.byType(FilledButton).last);
             await checkAll('review');
             unawaited(router.push('/edit/$id'));
             await tester.pumpAndSettle();

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../links.dart';
 import '../quantity.dart';
 import '../recipe.dart';
 import '../recipe_types.dart';
@@ -131,6 +132,8 @@ Recipe _recipe(Object? json, String language, AnswerSource? check) {
     servings: number('servings', check?.numbers),
     prepMinutes: number('prepMinutes', check?.minutes)?.round(),
     cookMinutes: number('cookMinutes', check?.minutes)?.round(),
+    sourceUrl: parseHttps(text('sourceUrl', 2000) ?? '')?.toString(),
+    creator: text('creator', 200),
     cuisine: text('cuisine', 100),
     category: Category.values.asNameMap()[text('category', 20)],
     difficulty: Difficulty.values.asNameMap()[text('difficulty', 20)],

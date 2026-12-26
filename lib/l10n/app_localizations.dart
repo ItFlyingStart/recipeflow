@@ -1760,7 +1760,7 @@ abstract class AppLocalizations {
   /// No description provided for @youtubeHint.
   ///
   /// In en, this message translates to:
-  /// **'Only the link is saved; the app does not open or watch the video. To use what is said in it: open the video in YouTube, choose \"Show transcript\" in the description, copy the text and paste it here.'**
+  /// **'The app does not open the video itself. An AI app that can watch YouTube, such as Gemini, can write down the recipe: share the question below, copy the whole answer and choose Paste here. You can also paste the transcript of the video.'**
   String get youtubeHint;
 
   /// No description provided for @importContinue.
@@ -2044,6 +2044,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save.'**
   String get reviewChatAi;
+
+  /// No description provided for @askAboutVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an AI about this video'**
+  String get askAboutVideo;
 }
 
 class _AppLocalizationsDelegate
