@@ -1972,6 +1972,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These steps mention a number that is not in the text: {steps}'**
   String stepsDoubtful(String steps);
+
+  /// No description provided for @paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get paste;
+
+  /// No description provided for @askAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an AI for a recipe'**
+  String get askAi;
+
+  /// No description provided for @askAiIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use any AI app you like, such as ChatGPT or Gemini:\n1. Describe what you want below, or put a recipe there.\n2. Copy the question and paste it in the AI app.\n3. Copy the whole answer, come back here and choose Paste.'**
+  String get askAiIntro;
+
+  /// No description provided for @askAiRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to cook?'**
+  String get askAiRequest;
+
+  /// No description provided for @askAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a quick vegetarian pasta for 2, without mushrooms'**
+  String get askAiHint;
+
+  /// No description provided for @askAiPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe Flow sends nothing. The AI app sees what you paste there.'**
+  String get askAiPrivacy;
+
+  /// No description provided for @askAiEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the recipe first.'**
+  String get askAiEmpty;
+
+  /// No description provided for @askAiCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy question'**
+  String get askAiCopy;
+
+  /// No description provided for @askAiNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it in your AI app, then paste the answer here.'**
+  String get askAiNext;
+
+  /// No description provided for @nothingCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no copied text to paste.'**
+  String get nothingCopied;
+
+  /// No description provided for @chatAnswerIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer is not complete. Copy the whole answer, or ask the AI to give it again.'**
+  String get chatAnswerIncomplete;
+
+  /// No description provided for @reviewChatAi.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save.'**
+  String get reviewChatAi;
 }
 
 class _AppLocalizationsDelegate

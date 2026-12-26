@@ -312,5 +312,17 @@
   "showSource": "Oorspronkelijke tekst tonen",
   "recipeNumber": "Recept {number}",
   "amountsUnknown": "Hoeveelheid onbekend: {names}",
-  "stepsDoubtful": "Deze stappen noemen een getal dat niet in de tekst staat: {steps}"
+  "stepsDoubtful": "Deze stappen noemen een getal dat niet in de tekst staat: {steps}",
+  "paste": "Plakken",
+  "askAi": "Een AI om een recept vragen",
+  "askAiIntro": "Gebruik een AI-app naar keuze, zoals ChatGPT of Gemini:\n1. Beschrijf hieronder wat je wilt, of zet er een recept neer.\n2. Kopieer de vraag en plak die in de AI-app.\n3. Kopieer het hele antwoord, kom hier terug en kies Plakken.",
+  "askAiRequest": "Wat wil je koken?",
+  "askAiHint": "Bijvoorbeeld: een snelle vegetarische pasta voor 2, zonder champignons",
+  "askAiPrivacy": "Recipe Flow verstuurt niets. De AI-app ziet wat je daar plakt.",
+  "askAiEmpty": "Beschrijf eerst het recept.",
+  "askAiCopy": "Vraag kopiëren",
+  "askAiNext": "Gekopieerd. Plak de vraag in je AI-app en plak daarna het antwoord hier.",
+  "nothingCopied": "Er is geen gekopieerde tekst om te plakken.",
+  "chatAnswerIncomplete": "Dit antwoord is niet compleet. Kopieer het hele antwoord, of vraag de AI om het opnieuw te geven.",
+  "reviewChatAi": "Een AI heeft dit recept geschreven en kan fouten maken. Controleer hoeveelheden, tijden, temperaturen en allergenen. Er komt niets bij je recepten totdat je Opslaan kiest."
 }

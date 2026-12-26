@@ -1150,4 +1150,46 @@ class AppLocalizationsNl extends AppLocalizations {
   String stepsDoubtful(String steps) {
     return 'Deze stappen noemen een getal dat niet in de tekst staat: $steps';
   }
+
+  @override
+  String get paste => 'Plakken';
+
+  @override
+  String get askAi => 'Een AI om een recept vragen';
+
+  @override
+  String get askAiIntro =>
+      'Gebruik een AI-app naar keuze, zoals ChatGPT of Gemini:\n1. Beschrijf hieronder wat je wilt, of zet er een recept neer.\n2. Kopieer de vraag en plak die in de AI-app.\n3. Kopieer het hele antwoord, kom hier terug en kies Plakken.';
+
+  @override
+  String get askAiRequest => 'Wat wil je koken?';
+
+  @override
+  String get askAiHint =>
+      'Bijvoorbeeld: een snelle vegetarische pasta voor 2, zonder champignons';
+
+  @override
+  String get askAiPrivacy =>
+      'Recipe Flow verstuurt niets. De AI-app ziet wat je daar plakt.';
+
+  @override
+  String get askAiEmpty => 'Beschrijf eerst het recept.';
+
+  @override
+  String get askAiCopy => 'Vraag kopiëren';
+
+  @override
+  String get askAiNext =>
+      'Gekopieerd. Plak de vraag in je AI-app en plak daarna het antwoord hier.';
+
+  @override
+  String get nothingCopied => 'Er is geen gekopieerde tekst om te plakken.';
+
+  @override
+  String get chatAnswerIncomplete =>
+      'Dit antwoord is niet compleet. Kopieer het hele antwoord, of vraag de AI om het opnieuw te geven.';
+
+  @override
+  String get reviewChatAi =>
+      'Een AI heeft dit recept geschreven en kan fouten maken. Controleer hoeveelheden, tijden, temperaturen en allergenen. Er komt niets bij je recepten totdat je Opslaan kiest.';
 }

@@ -184,6 +184,57 @@ void main() {
     expect(await db.select(db.recipeDrafts).get(), isEmpty);
   });
 
+  testWidgets('a question for an AI in another app, and its answer', (
+    tester,
+  ) async {
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          clipboard = (call.arguments as Map)['text'] as String;
+        }
+        return call.method == 'Clipboard.getData' && clipboard != null
+            ? {'text': clipboard}
+            : null;
+      },
+    );
+    final db = memoryDatabase();
+    await pumpApp(tester, db);
+    await _open(tester);
+    await tapOn(tester, find.text('Paste'));
+    expect(find.text('There is no copied text to paste.'), findsOneWidget);
+
+    await tapOn(tester, find.text('Ask an AI for a recipe'));
+    await tapOn(tester, find.text('Copy question'));
+    expect(find.text('Describe the recipe first.'), findsOneWidget);
+    await tester.enterText(_field('What do you want to cook?'), 'Fried eggs');
+    await tester.pumpAndSettle();
+    await tapOn(tester, find.text('Copy question'));
+    expect(clipboard, contains('Fried eggs'));
+    expect(find.textContaining('Copied. Paste it'), findsOneWidget);
+
+    clipboard = '```json\n{"recipes":[{"title":"Fried eggs","servings":1,';
+    await tapOn(tester, find.text('Paste'));
+    await _continue(tester);
+    expect(find.textContaining('This answer is not complete'), findsOneWidget);
+
+    clipboard =
+        '```json\n{"recipes":[{"title":"Fried eggs","servings":1,'
+        '"ingredients":["2 eggs"],"steps":["Fry the eggs for 3 minutes."]}]}\n'
+        '```';
+    await tapOn(tester, find.text('Paste'));
+    await _continue(tester);
+    expect(find.textContaining('An AI wrote this recipe'), findsOneWidget);
+    expect(find.text('Show the original text'), findsNothing);
+    expect(await db.select(db.recipes).get(), isEmpty);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    final recipe = await db.select(db.recipes).getSingle();
+    expect(recipe.titleEn, 'Fried eggs');
+    expect(recipe.importMethod, ImportMethod.chatAi);
+  });
+
   group('AI on the phone', () {
     FakeImportDevice ready(Future<String> Function(String) answer) =>
         FakeImportDevice(status: AiStatus.available)..answer = answer;

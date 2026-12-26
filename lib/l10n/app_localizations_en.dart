@@ -1148,4 +1148,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String stepsDoubtful(String steps) {
     return 'These steps mention a number that is not in the text: $steps';
   }
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get askAi => 'Ask an AI for a recipe';
+
+  @override
+  String get askAiIntro =>
+      'Use any AI app you like, such as ChatGPT or Gemini:\n1. Describe what you want below, or put a recipe there.\n2. Copy the question and paste it in the AI app.\n3. Copy the whole answer, come back here and choose Paste.';
+
+  @override
+  String get askAiRequest => 'What do you want to cook?';
+
+  @override
+  String get askAiHint =>
+      'For example: a quick vegetarian pasta for 2, without mushrooms';
+
+  @override
+  String get askAiPrivacy =>
+      'Recipe Flow sends nothing. The AI app sees what you paste there.';
+
+  @override
+  String get askAiEmpty => 'Describe the recipe first.';
+
+  @override
+  String get askAiCopy => 'Copy question';
+
+  @override
+  String get askAiNext =>
+      'Copied. Paste it in your AI app, then paste the answer here.';
+
+  @override
+  String get nothingCopied => 'There is no copied text to paste.';
+
+  @override
+  String get chatAnswerIncomplete =>
+      'This answer is not complete. Copy the whole answer, or ask the AI to give it again.';
+
+  @override
+  String get reviewChatAi =>
+      'An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save.';
 }

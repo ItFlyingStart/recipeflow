@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import '../../app/labels.dart';
 import '../../app/messages.dart';
 import '../../app/providers.dart';
 import '../../domain/import/ai_answer.dart';
+import '../../domain/import/chat_answer.dart';
 import '../../domain/import/recipe_text.dart';
 import '../../domain/import/transcript.dart';
 import '../../domain/links.dart';
@@ -16,6 +18,7 @@ import '../../domain/recipe.dart';
 import '../../domain/recipe_types.dart';
 import '../../services/import_device.dart';
 import 'ai_section.dart';
+import 'ask_ai_sheet.dart';
 
 /// Turns a text, a photo or subtitles into a first version of a recipe, which
 /// then opens in the editor for the user to check. Nothing leaves the phone.
@@ -48,7 +51,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   void initState() {
     super.initState();
     final shared = widget.shared?.trim() ?? '';
-    final links = RegExp(r'https://\S+').allMatches(shared).toList();
+    final links = isChatAnswer(shared)
+        ? const <Match>[]
+        : RegExp(r'https://\S+').allMatches(shared).toList();
     if (links.length == 1) _link.text = links.single[0]!;
     // A shared link often comes with only the title of the page.
     if (links.isEmpty || shared.length - links.first[0]!.length > 200) {
@@ -118,6 +123,32 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     }
   }
 
+  Future<void> _askAi() async {
+    final text = _text.text;
+    final done = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => AskAiSheet(request: isChatAnswer(text) ? '' : text),
+    );
+    if ((done ?? false) && mounted) context.showMessage(context.l10n.askAiNext);
+  }
+
+  Future<void> _paste() async {
+    final l10n = context.l10n;
+    final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim();
+    if (!mounted) return;
+    if (text == null || text.isEmpty) {
+      context.showMessage(l10n.nothingCopied);
+      return;
+    }
+    ScaffoldMessenger.of(context).clearSnackBars();
+    // An answer replaces the text that it was made from.
+    final before = isChatAnswer(text) ? '' : _text.text.trim();
+    _text.text = before.isEmpty ? text : '$before\n$text';
+  }
+
   Future<void> _continue() async {
     final l10n = context.l10n;
     final language = context.language;
@@ -130,12 +161,21 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     }
     final run = ++_run;
     final video = youtubeId(link);
-    final parts = parseTranscript(text);
+    List<Recipe>? written;
+    if (isChatAnswer(text)) {
+      try {
+        written = parseChatAnswer(text, language: language);
+      } on FormatException {
+        context.showMessage(l10n.chatAnswerIncomplete);
+        return;
+      }
+    }
+    final parts = written == null ? parseTranscript(text) : null;
     final source = parts?.map((p) => p.text).join(' ') ?? text;
 
     AiAnswer? answer;
     final ready = ref.read(aiStatusProvider).value == AiStatus.available;
-    if (_useAi && ready && source.isNotEmpty) {
+    if (_useAi && ready && written == null && source.isNotEmpty) {
       if (source.length > maxAiLength) {
         context.showMessage(l10n.tooLongForAi);
       } else {
@@ -154,6 +194,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     }
 
     final recipes =
+        written ??
         answer?.recipes ??
         switch (parts) {
           final parts? => [
@@ -174,7 +215,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           ? youtubeUrl(video)
           : (link.isEmpty ? null : link)
       ..creator = _creator.text.trim().isEmpty ? null : _creator.text.trim()
-      ..importMethod = answer != null
+      ..importMethod = written != null
+          ? ImportMethod.chatAi
+          : answer != null
           ? ImportMethod.localAi
           : parts != null
           ? ImportMethod.transcript
@@ -195,7 +238,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         .set(
           ImportSource(
             recipeId: recipe.id,
-            text: parts == null ? text : source,
+            // The answer of an AI says no more than the recipe itself.
+            text: written != null ? '' : source,
             doubtful: answer?.doubtful ?? const {},
           ),
         );
@@ -290,6 +334,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                               runSpacing: 8,
                               children: [
                                 for (final (icon, label, action) in [
+                                  (Icons.content_paste, l10n.paste, _paste),
                                   (
                                     Icons.photo_camera_outlined,
                                     l10n.takePhoto,
@@ -305,6 +350,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                                     l10n.chooseSubtitles,
                                     _file,
                                   ),
+                                  (Icons.forum_outlined, l10n.askAi, _askAi),
                                 ])
                                   OutlinedButton.icon(
                                     onPressed: action,

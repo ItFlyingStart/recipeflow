@@ -601,5 +601,17 @@
         "type": "String"
       }
     }
-  }
+  },
+  "paste": "Paste",
+  "askAi": "Ask an AI for a recipe",
+  "askAiIntro": "Use any AI app you like, such as ChatGPT or Gemini:\n1. Describe what you want below, or put a recipe there.\n2. Copy the question and paste it in the AI app.\n3. Copy the whole answer, come back here and choose Paste.",
+  "askAiRequest": "What do you want to cook?",
+  "askAiHint": "For example: a quick vegetarian pasta for 2, without mushrooms",
+  "askAiPrivacy": "Recipe Flow sends nothing. The AI app sees what you paste there.",
+  "askAiEmpty": "Describe the recipe first.",
+  "askAiCopy": "Copy question",
+  "askAiNext": "Copied. Paste it in your AI app, then paste the answer here.",
+  "nothingCopied": "There is no copied text to paste.",
+  "chatAnswerIncomplete": "This answer is not complete. Copy the whole answer, or ask the AI to give it again.",
+  "reviewChatAi": "An AI wrote this recipe and can make mistakes. Check amounts, times, temperatures and allergens. Nothing is saved to your recipes until you choose Save."
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/labels.dart';
 import '../../app/providers.dart';
 import '../../domain/recipe.dart';
+import '../../domain/recipe_types.dart';
 
 /// Above the editor for an imported recipe: what is still unknown, and the
 /// original text to compare with.
@@ -55,7 +56,11 @@ class ImportReview extends ConsumerWidget {
                 l10n.reviewTitle,
                 style: theme.textTheme.titleMedium?.copyWith(color: color),
               ),
-              Text(l10n.reviewMessage),
+              Text(
+                recipe.importMethod == ImportMethod.chatAi
+                    ? l10n.reviewChatAi
+                    : l10n.reviewMessage,
+              ),
               for (final line in unknown)
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

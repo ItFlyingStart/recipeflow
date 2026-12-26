@@ -7,6 +7,7 @@ A free, offline cookbook and cooking companion for Android, in English and Dutch
 - Recipes with photos, videos and links, for any number of portions
 - Step-by-step cooking with several timers, which also ring when the app is closed
 - Importing a recipe from text, photos or subtitles, read on the phone itself
+- A ready-made question for any AI app, whose answer you can paste back as a recipe
 - A shopping list that adds up the ingredients of several recipes
 - Backups in one file, which you keep wherever you like
 

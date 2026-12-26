@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../quantity.dart';
 import '../recipe.dart';
+import '../recipe_types.dart';
 import 'duration_text.dart';
 import 'ingredient_text.dart';
 import 'recipe_text.dart';
@@ -46,31 +47,49 @@ AiAnswer parseAiAnswer(
   final start = answer.indexOf('{');
   final end = answer.lastIndexOf('}');
   if (start < 0 || end < start) throw const FormatException('No JSON');
-  final json = jsonDecode(answer.substring(start, end + 1));
+  final doubtful = <String>{};
+  return AiAnswer(
+    recipesFromJson(
+      jsonDecode(answer.substring(start, end + 1)),
+      detectLanguage(source, language),
+      check: AnswerSource(source, doubtful),
+    ),
+    doubtful,
+  );
+}
+
+/// What the source says, to check an answer against.
+class AnswerSource {
+  AnswerSource(String text, this.doubtful)
+    : numbers = numbersIn(text),
+      minutes = {for (final s in durationsIn(text)) s / 60};
+
+  final Set<double> numbers;
+  final Set<double> minutes;
+  final Set<String> doubtful;
+
+  bool supports(String text) => numbersIn(text).every(numbers.contains);
+}
+
+/// Reads recipes from the answer of a model, checked against [check] if there
+/// is a source. Throws a [FormatException] when the answer is not usable.
+List<Recipe> recipesFromJson(
+  Object? json,
+  String language, {
+  AnswerSource? check,
+}) {
   if (json case {'recipes': final List<Object?> list}
       when list.isNotEmpty && list.length <= 20) {
-    final known = numbersIn(source);
-    final times = {for (final s in durationsIn(source)) s / 60};
-    final doubtful = <String>{};
-    final spoken = detectLanguage(source, language);
-    final recipes = [
-      for (final entry in list) _recipe(entry, spoken, known, times, doubtful),
-    ];
+    final recipes = [for (final entry in list) _recipe(entry, language, check)];
     if (recipes.every((r) => r.ingredients.isEmpty && r.steps.isEmpty)) {
       throw const FormatException('Nothing found');
     }
-    return AiAnswer(recipes, doubtful);
+    return recipes;
   }
   throw const FormatException('Unknown answer');
 }
 
-Recipe _recipe(
-  Object? json,
-  String language,
-  Set<double> known,
-  Set<double> times,
-  Set<String> doubtful,
-) {
+Recipe _recipe(Object? json, String language, AnswerSource? check) {
   if (json is! Map<String, Object?>) throw const FormatException('No recipe');
   List<String> texts(String key) {
     final list = json[key] ?? const <Object?>[];
@@ -84,21 +103,44 @@ Recipe _recipe(
     ];
   }
 
-  double? number(String key, Set<double> allowed) => switch (json[key]) {
-    final num n when n > 0 && allowed.contains(n.toDouble()) => n.toDouble(),
+  double? number(String key, Set<double>? allowed) {
+    final number = switch (json[key]) {
+      final num n => n.toDouble(),
+      final String text => double.tryParse(text.trim()),
+      _ => null,
+    };
+    return number != null &&
+            number > 0 &&
+            number < 100000 &&
+            (allowed?.contains(number) ?? true)
+        ? number
+        : null;
+  }
+
+  String? text(String key, int length) => switch (json[key]) {
+    final String text when text.trim().isNotEmpty => text.trim().substring(
+      0,
+      text.trim().length.clamp(0, length),
+    ),
     _ => null,
   };
-  bool supported(String text) => numbersIn(text).every(known.contains);
+  bool supported(String text) => check?.supports(text) ?? true;
 
   final recipe = Recipe(
     originalLocale: language,
-    servings: number('servings', known),
-    prepMinutes: number('prepMinutes', times)?.round(),
-    cookMinutes: number('cookMinutes', times)?.round(),
+    servings: number('servings', check?.numbers),
+    prepMinutes: number('prepMinutes', check?.minutes)?.round(),
+    cookMinutes: number('cookMinutes', check?.minutes)?.round(),
+    cuisine: text('cuisine', 100),
+    category: Category.values.asNameMap()[text('category', 20)],
+    difficulty: Difficulty.values.asNameMap()[text('difficulty', 20)],
+    prepItems: [
+      for (final item in texts('preparation'))
+        PrepItem(text: LocalText()..[language] = item),
+    ],
   );
-  if (json['title'] case final String title) {
-    recipe.title[language] = title.substring(0, title.length.clamp(0, 200));
-  }
+  recipe.title[language] = text('title', 200) ?? '';
+  recipe.description[language] = text('description', 2000) ?? '';
   for (final text in texts('ingredients')) {
     final ingredient = parseIngredient(text, language);
     if (ingredient == null) continue;
@@ -114,7 +156,7 @@ Recipe _recipe(
     final step = stepFromText(text, language);
     if (!supported(text)) {
       step.timerSeconds = null;
-      doubtful.add(step.id);
+      check!.doubtful.add(step.id);
     }
     recipe.steps.add(step);
   }

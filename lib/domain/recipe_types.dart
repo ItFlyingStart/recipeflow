@@ -2,7 +2,18 @@
 // migration.
 
 /// How an imported recipe came into the app.
-enum ImportMethod { text, photo, transcript, link, localAi }
+enum ImportMethod {
+  text,
+  photo,
+  transcript,
+  link,
+
+  /// Sorted by the AI on the phone.
+  localAi,
+
+  /// Written by an AI in another app, and copied from there.
+  chatAi,
+}
 
 enum RecipeStatus { draft, ready }
 
