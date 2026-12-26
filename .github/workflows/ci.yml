@@ -35,7 +35,10 @@ jobs:
           git diff --exit-code
       - run: dart format --output=none --set-exit-if-changed lib test integration_test
       - run: flutter analyze
-      - run: flutter test
+      - run: flutter test --file-reporter json:test-results.json
+      - name: Show which tests failed
+        if: failure() && hashFiles('test-results.json') != ''
+        run: python3 tool/report_failed_tests.py test-results.json
 
   build:
     runs-on: ubuntu-latest
