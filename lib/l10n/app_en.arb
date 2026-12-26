@@ -538,5 +538,68 @@
   },
   "keepMine": "Keep the one on this phone",
   "useBackup": "Use the one from the backup",
-  "keepBoth": "Keep both"
+  "keepBoth": "Keep both",
+  "importOption": "Import from text, photo or subtitles",
+  "importRecipe": "Import a recipe",
+  "importIntro": "Paste a recipe or a transcript, or take a photo of a recipe. This phone reads it; nothing is sent anywhere. You check everything before it is saved.",
+  "chooseSubtitles": "Choose subtitles",
+  "recipeText": "Recipe or transcript",
+  "creator": "Made by (optional)",
+  "youtubeHint": "Only the link is saved; the app does not open or watch the video. To use what is said in it: open the video in YouTube, choose \"Show transcript\" in the description, copy the text and paste it here.",
+  "importContinue": "Continue and check",
+  "readingPhoto": "Reading the photo…",
+  "aiWorking": "The AI on this phone is sorting the recipe. This can take a minute.",
+  "oneMoment": "One moment…",
+  "photoNotRead": "The photo could not be read. Type or paste the text instead.",
+  "noTextInPhoto": "No text was found in the photo. Try again with more light, from straight above.",
+  "notATextFile": "This file cannot be read as text.",
+  "nothingToImport": "Add a text or a link first.",
+  "tooLongForAi": "This text is too long for the AI on this phone, so the app read it without AI.",
+  "aiFailed": "The AI could not read this, so the app read it without AI.",
+  "chooseRecipe": "Which recipe?",
+  "stopImport": "Stop importing?",
+  "stopImportMessage": "The text on this page is not kept.",
+  "aiTitle": "AI on this phone",
+  "aiUse": "Use the AI on this phone",
+  "aiUseHint": "Works without internet. Can make mistakes.",
+  "aiUnavailable": "Not available on this phone. The app recognises headings, amounts and numbered steps instead.",
+  "aiDownloadable": "Available after a download by Android.",
+  "aiDownloading": "Android is downloading the model…",
+  "aiAvailable": "Ready to use. Works without internet.",
+  "aiDownloadTitle": "Download the AI model?",
+  "aiDownloadMessage": "Android downloads the model from Google. It can be large, so use Wi-Fi. After that it works without internet, and your recipes stay on this phone.",
+  "download": "Download",
+  "importPrivacy": "You can import text, photos and subtitles (SRT or VTT). They are read on this phone, and the app keeps no copy of the original. The app has no access to the internet.",
+  "reviewTitle": "Check the imported recipe",
+  "reviewMessage": "Compare amounts, times and temperatures with the original. Nothing is saved to your recipes until you choose Save.",
+  "titleUnknown": "No title found",
+  "servingsUnknown": "Number of portions unknown",
+  "timesUnknown": "Preparation and cooking time unknown",
+  "ingredientsUnknown": "No ingredients found",
+  "stepsUnknown": "No steps found",
+  "showSource": "Show the original text",
+  "recipeNumber": "Recipe {number}",
+  "@recipeNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "amountsUnknown": "Amount unknown: {names}",
+  "@amountsUnknown": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stepsDoubtful": "These steps mention a number that is not in the text: {steps}",
+  "@stepsDoubtful": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  }
 }

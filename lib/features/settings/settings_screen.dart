@@ -7,6 +7,7 @@ import '../../data/settings_repository.dart';
 import '../../domain/app_settings.dart';
 import '../../l10n/app_localizations.dart';
 import '../backup/backup_section.dart';
+import '../import/ai_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -65,6 +66,12 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (size) => save((r) => r.setTextSize(size)),
           ),
           const BackupSection(),
+          SectionTitle(l10n.importRecipe),
+          const AiSection(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+            child: Text(l10n.importPrivacy),
+          ),
           const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.info_outline),

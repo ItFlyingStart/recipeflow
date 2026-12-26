@@ -145,6 +145,37 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _creatorMeta = const VerificationMeta(
+    'creator',
+  );
+  @override
+  late final GeneratedColumn<String> creator = GeneratedColumn<String>(
+    'creator',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ImportMethod?, String>
+  importMethod = GeneratedColumn<String>(
+    'import_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<ImportMethod?>($RecipesTable.$converterimportMethodn);
+  static const VerificationMeta _reviewedAtMeta = const VerificationMeta(
+    'reviewedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> reviewedAt = GeneratedColumn<DateTime>(
+    'reviewed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _favouriteMeta = const VerificationMeta(
     'favourite',
   );
@@ -218,6 +249,9 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
     cookMinutes,
     difficulty,
     sourceUrl,
+    creator,
+    importMethod,
+    reviewedAt,
     favourite,
     status,
     revision,
@@ -318,6 +352,18 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
         sourceUrl.isAcceptableOrUnknown(data['source_url']!, _sourceUrlMeta),
       );
     }
+    if (data.containsKey('creator')) {
+      context.handle(
+        _creatorMeta,
+        creator.isAcceptableOrUnknown(data['creator']!, _creatorMeta),
+      );
+    }
+    if (data.containsKey('reviewed_at')) {
+      context.handle(
+        _reviewedAtMeta,
+        reviewedAt.isAcceptableOrUnknown(data['reviewed_at']!, _reviewedAtMeta),
+      );
+    }
     if (data.containsKey('favourite')) {
       context.handle(
         _favouriteMeta,
@@ -411,6 +457,20 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
         DriftSqlType.string,
         data['${effectivePrefix}source_url'],
       ),
+      creator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}creator'],
+      ),
+      importMethod: $RecipesTable.$converterimportMethodn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}import_method'],
+        ),
+      ),
+      reviewedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}reviewed_at'],
+      ),
       favourite: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}favourite'],
@@ -449,6 +509,14 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
       const EnumNameConverter<Difficulty>(Difficulty.values);
   static JsonTypeConverter2<Difficulty?, String?, String?>
   $converterdifficultyn = JsonTypeConverter2.asNullable($converterdifficulty);
+  static JsonTypeConverter2<ImportMethod, String, String>
+  $converterimportMethod = const EnumNameConverter<ImportMethod>(
+    ImportMethod.values,
+  );
+  static JsonTypeConverter2<ImportMethod?, String?, String?>
+  $converterimportMethodn = JsonTypeConverter2.asNullable(
+    $converterimportMethod,
+  );
   static JsonTypeConverter2<RecipeStatus, String, String> $converterstatus =
       const EnumNameConverter<RecipeStatus>(RecipeStatus.values);
 }
@@ -467,6 +535,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
   final int? cookMinutes;
   final Difficulty? difficulty;
   final String? sourceUrl;
+  final String? creator;
+  final ImportMethod? importMethod;
+  final DateTime? reviewedAt;
   final bool favourite;
   final RecipeStatus status;
 
@@ -488,6 +559,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     this.cookMinutes,
     this.difficulty,
     this.sourceUrl,
+    this.creator,
+    this.importMethod,
+    this.reviewedAt,
     required this.favourite,
     required this.status,
     required this.revision,
@@ -535,6 +609,17 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     }
     if (!nullToAbsent || sourceUrl != null) {
       map['source_url'] = Variable<String>(sourceUrl);
+    }
+    if (!nullToAbsent || creator != null) {
+      map['creator'] = Variable<String>(creator);
+    }
+    if (!nullToAbsent || importMethod != null) {
+      map['import_method'] = Variable<String>(
+        $RecipesTable.$converterimportMethodn.toSql(importMethod),
+      );
+    }
+    if (!nullToAbsent || reviewedAt != null) {
+      map['reviewed_at'] = Variable<DateTime>(reviewedAt);
     }
     map['favourite'] = Variable<bool>(favourite);
     {
@@ -585,6 +670,15 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
       sourceUrl: sourceUrl == null && nullToAbsent
           ? const Value.absent()
           : Value(sourceUrl),
+      creator: creator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(creator),
+      importMethod: importMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(importMethod),
+      reviewedAt: reviewedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reviewedAt),
       favourite: Value(favourite),
       status: Value(status),
       revision: Value(revision),
@@ -616,6 +710,11 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
         serializer.fromJson<String?>(json['difficulty']),
       ),
       sourceUrl: serializer.fromJson<String?>(json['sourceUrl']),
+      creator: serializer.fromJson<String?>(json['creator']),
+      importMethod: $RecipesTable.$converterimportMethodn.fromJson(
+        serializer.fromJson<String?>(json['importMethod']),
+      ),
+      reviewedAt: serializer.fromJson<DateTime?>(json['reviewedAt']),
       favourite: serializer.fromJson<bool>(json['favourite']),
       status: $RecipesTable.$converterstatus.fromJson(
         serializer.fromJson<String>(json['status']),
@@ -646,6 +745,11 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
         $RecipesTable.$converterdifficultyn.toJson(difficulty),
       ),
       'sourceUrl': serializer.toJson<String?>(sourceUrl),
+      'creator': serializer.toJson<String?>(creator),
+      'importMethod': serializer.toJson<String?>(
+        $RecipesTable.$converterimportMethodn.toJson(importMethod),
+      ),
+      'reviewedAt': serializer.toJson<DateTime?>(reviewedAt),
       'favourite': serializer.toJson<bool>(favourite),
       'status': serializer.toJson<String>(
         $RecipesTable.$converterstatus.toJson(status),
@@ -670,6 +774,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     Value<int?> cookMinutes = const Value.absent(),
     Value<Difficulty?> difficulty = const Value.absent(),
     Value<String?> sourceUrl = const Value.absent(),
+    Value<String?> creator = const Value.absent(),
+    Value<ImportMethod?> importMethod = const Value.absent(),
+    Value<DateTime?> reviewedAt = const Value.absent(),
     bool? favourite,
     RecipeStatus? status,
     int? revision,
@@ -693,6 +800,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     cookMinutes: cookMinutes.present ? cookMinutes.value : this.cookMinutes,
     difficulty: difficulty.present ? difficulty.value : this.difficulty,
     sourceUrl: sourceUrl.present ? sourceUrl.value : this.sourceUrl,
+    creator: creator.present ? creator.value : this.creator,
+    importMethod: importMethod.present ? importMethod.value : this.importMethod,
+    reviewedAt: reviewedAt.present ? reviewedAt.value : this.reviewedAt,
     favourite: favourite ?? this.favourite,
     status: status ?? this.status,
     revision: revision ?? this.revision,
@@ -726,6 +836,13 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
           ? data.difficulty.value
           : this.difficulty,
       sourceUrl: data.sourceUrl.present ? data.sourceUrl.value : this.sourceUrl,
+      creator: data.creator.present ? data.creator.value : this.creator,
+      importMethod: data.importMethod.present
+          ? data.importMethod.value
+          : this.importMethod,
+      reviewedAt: data.reviewedAt.present
+          ? data.reviewedAt.value
+          : this.reviewedAt,
       favourite: data.favourite.present ? data.favourite.value : this.favourite,
       status: data.status.present ? data.status.value : this.status,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -750,6 +867,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
           ..write('cookMinutes: $cookMinutes, ')
           ..write('difficulty: $difficulty, ')
           ..write('sourceUrl: $sourceUrl, ')
+          ..write('creator: $creator, ')
+          ..write('importMethod: $importMethod, ')
+          ..write('reviewedAt: $reviewedAt, ')
           ..write('favourite: $favourite, ')
           ..write('status: $status, ')
           ..write('revision: $revision, ')
@@ -760,7 +880,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     originalLocale,
     titleEn,
@@ -774,12 +894,15 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     cookMinutes,
     difficulty,
     sourceUrl,
+    creator,
+    importMethod,
+    reviewedAt,
     favourite,
     status,
     revision,
     createdAt,
     updatedAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -797,6 +920,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
           other.cookMinutes == this.cookMinutes &&
           other.difficulty == this.difficulty &&
           other.sourceUrl == this.sourceUrl &&
+          other.creator == this.creator &&
+          other.importMethod == this.importMethod &&
+          other.reviewedAt == this.reviewedAt &&
           other.favourite == this.favourite &&
           other.status == this.status &&
           other.revision == this.revision &&
@@ -818,6 +944,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
   final Value<int?> cookMinutes;
   final Value<Difficulty?> difficulty;
   final Value<String?> sourceUrl;
+  final Value<String?> creator;
+  final Value<ImportMethod?> importMethod;
+  final Value<DateTime?> reviewedAt;
   final Value<bool> favourite;
   final Value<RecipeStatus> status;
   final Value<int> revision;
@@ -838,6 +967,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     this.cookMinutes = const Value.absent(),
     this.difficulty = const Value.absent(),
     this.sourceUrl = const Value.absent(),
+    this.creator = const Value.absent(),
+    this.importMethod = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
     this.favourite = const Value.absent(),
     this.status = const Value.absent(),
     this.revision = const Value.absent(),
@@ -859,6 +991,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     this.cookMinutes = const Value.absent(),
     this.difficulty = const Value.absent(),
     this.sourceUrl = const Value.absent(),
+    this.creator = const Value.absent(),
+    this.importMethod = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
     this.favourite = const Value.absent(),
     required RecipeStatus status,
     this.revision = const Value.absent(),
@@ -884,6 +1019,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     Expression<int>? cookMinutes,
     Expression<String>? difficulty,
     Expression<String>? sourceUrl,
+    Expression<String>? creator,
+    Expression<String>? importMethod,
+    Expression<DateTime>? reviewedAt,
     Expression<bool>? favourite,
     Expression<String>? status,
     Expression<int>? revision,
@@ -905,6 +1043,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
       if (cookMinutes != null) 'cook_minutes': cookMinutes,
       if (difficulty != null) 'difficulty': difficulty,
       if (sourceUrl != null) 'source_url': sourceUrl,
+      if (creator != null) 'creator': creator,
+      if (importMethod != null) 'import_method': importMethod,
+      if (reviewedAt != null) 'reviewed_at': reviewedAt,
       if (favourite != null) 'favourite': favourite,
       if (status != null) 'status': status,
       if (revision != null) 'revision': revision,
@@ -928,6 +1069,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     Value<int?>? cookMinutes,
     Value<Difficulty?>? difficulty,
     Value<String?>? sourceUrl,
+    Value<String?>? creator,
+    Value<ImportMethod?>? importMethod,
+    Value<DateTime?>? reviewedAt,
     Value<bool>? favourite,
     Value<RecipeStatus>? status,
     Value<int>? revision,
@@ -949,6 +1093,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
       cookMinutes: cookMinutes ?? this.cookMinutes,
       difficulty: difficulty ?? this.difficulty,
       sourceUrl: sourceUrl ?? this.sourceUrl,
+      creator: creator ?? this.creator,
+      importMethod: importMethod ?? this.importMethod,
+      reviewedAt: reviewedAt ?? this.reviewedAt,
       favourite: favourite ?? this.favourite,
       status: status ?? this.status,
       revision: revision ?? this.revision,
@@ -1004,6 +1151,17 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     if (sourceUrl.present) {
       map['source_url'] = Variable<String>(sourceUrl.value);
     }
+    if (creator.present) {
+      map['creator'] = Variable<String>(creator.value);
+    }
+    if (importMethod.present) {
+      map['import_method'] = Variable<String>(
+        $RecipesTable.$converterimportMethodn.toSql(importMethod.value),
+      );
+    }
+    if (reviewedAt.present) {
+      map['reviewed_at'] = Variable<DateTime>(reviewedAt.value);
+    }
     if (favourite.present) {
       map['favourite'] = Variable<bool>(favourite.value);
     }
@@ -1043,6 +1201,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
           ..write('cookMinutes: $cookMinutes, ')
           ..write('difficulty: $difficulty, ')
           ..write('sourceUrl: $sourceUrl, ')
+          ..write('creator: $creator, ')
+          ..write('importMethod: $importMethod, ')
+          ..write('reviewedAt: $reviewedAt, ')
           ..write('favourite: $favourite, ')
           ..write('status: $status, ')
           ..write('revision: $revision, ')
@@ -6634,6 +6795,9 @@ typedef $$RecipesTableCreateCompanionBuilder = RecipesCompanion Function({
   Value<int?> cookMinutes,
   Value<Difficulty?> difficulty,
   Value<String?> sourceUrl,
+  Value<String?> creator,
+  Value<ImportMethod?> importMethod,
+  Value<DateTime?> reviewedAt,
   Value<bool> favourite,
   required RecipeStatus status,
   Value<int> revision,
@@ -6655,6 +6819,9 @@ typedef $$RecipesTableUpdateCompanionBuilder = RecipesCompanion Function({
   Value<int?> cookMinutes,
   Value<Difficulty?> difficulty,
   Value<String?> sourceUrl,
+  Value<String?> creator,
+  Value<ImportMethod?> importMethod,
+  Value<DateTime?> reviewedAt,
   Value<bool> favourite,
   Value<RecipeStatus> status,
   Value<int> revision,
@@ -6869,6 +7036,22 @@ class $$RecipesTableFilterComposer
 
   ColumnFilters<String> get sourceUrl => $composableBuilder(
     column: $table.sourceUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get creator => $composableBuilder(
+    column: $table.creator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ImportMethod?, ImportMethod, String>
+  get importMethod => $composableBuilder(
+    column: $table.importMethod,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<DateTime> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7148,6 +7331,21 @@ class $$RecipesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get creator => $composableBuilder(
+    column: $table.creator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get importMethod => $composableBuilder(
+    column: $table.importMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get favourite => $composableBuilder(
     column: $table.favourite,
     builder: (column) => ColumnOrderings(column),
@@ -7234,6 +7432,20 @@ class $$RecipesTableAnnotationComposer
 
   GeneratedColumn<String> get sourceUrl =>
       $composableBuilder(column: $table.sourceUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get creator =>
+      $composableBuilder(column: $table.creator, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ImportMethod?, String> get importMethod =>
+      $composableBuilder(
+        column: $table.importMethod,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<DateTime> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<bool> get favourite =>
       $composableBuilder(column: $table.favourite, builder: (column) => column);
@@ -7475,6 +7687,9 @@ class $$RecipesTableTableManager
                 Value<int?> cookMinutes = const Value.absent(),
                 Value<Difficulty?> difficulty = const Value.absent(),
                 Value<String?> sourceUrl = const Value.absent(),
+                Value<String?> creator = const Value.absent(),
+                Value<ImportMethod?> importMethod = const Value.absent(),
+                Value<DateTime?> reviewedAt = const Value.absent(),
                 Value<bool> favourite = const Value.absent(),
                 Value<RecipeStatus> status = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -7495,6 +7710,9 @@ class $$RecipesTableTableManager
                 cookMinutes: cookMinutes,
                 difficulty: difficulty,
                 sourceUrl: sourceUrl,
+                creator: creator,
+                importMethod: importMethod,
+                reviewedAt: reviewedAt,
                 favourite: favourite,
                 status: status,
                 revision: revision,
@@ -7517,6 +7735,9 @@ class $$RecipesTableTableManager
                 Value<int?> cookMinutes = const Value.absent(),
                 Value<Difficulty?> difficulty = const Value.absent(),
                 Value<String?> sourceUrl = const Value.absent(),
+                Value<String?> creator = const Value.absent(),
+                Value<ImportMethod?> importMethod = const Value.absent(),
+                Value<DateTime?> reviewedAt = const Value.absent(),
                 Value<bool> favourite = const Value.absent(),
                 required RecipeStatus status,
                 Value<int> revision = const Value.absent(),
@@ -7537,6 +7758,9 @@ class $$RecipesTableTableManager
                 cookMinutes: cookMinutes,
                 difficulty: difficulty,
                 sourceUrl: sourceUrl,
+                creator: creator,
+                importMethod: importMethod,
+                reviewedAt: reviewedAt,
                 favourite: favourite,
                 status: status,
                 revision: revision,

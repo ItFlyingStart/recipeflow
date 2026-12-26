@@ -205,6 +205,9 @@ class Recipe {
     this.cookMinutes,
     this.difficulty,
     this.sourceUrl,
+    this.creator,
+    this.importMethod,
+    this.reviewedAt,
     this.favourite = false,
     this.revision = 0,
     DateTime? createdAt,
@@ -249,6 +252,9 @@ class Recipe {
       cookMinutes: _whole(json['cookMinutes']),
       difficulty: _enum(Difficulty.values, json['difficulty']),
       sourceUrl: json['sourceUrl'] as String?,
+      creator: json['creator'] as String?,
+      importMethod: _enum(ImportMethod.values, json['importMethod']),
+      reviewedAt: date('reviewedAt'),
       favourite: json['favourite'] as bool? ?? false,
       revision: _whole(json['revision']) ?? 0,
       createdAt: date('createdAt'),
@@ -282,6 +288,15 @@ class Recipe {
   int? cookMinutes;
   Difficulty? difficulty;
   String? sourceUrl;
+
+  /// Who made the recipe, when it comes from someone else.
+  String? creator;
+
+  /// Null for a recipe that was typed in.
+  ImportMethod? importMethod;
+
+  /// When the user approved an imported recipe by saving it.
+  DateTime? reviewedAt;
   bool favourite;
   int revision;
   DateTime createdAt;
@@ -300,6 +315,9 @@ class Recipe {
       media.where((m) => m.stepId == step?.id);
 
   RecipeMedia? get cover => media.where((m) => m.isCover).firstOrNull;
+
+  /// Imported, and not yet approved by the user.
+  bool get needsReview => importMethod != null && reviewedAt == null;
 
   /// Ready to cook: a title, and steps that all say what to do.
   bool get isCookable =>
@@ -351,6 +369,9 @@ class Recipe {
     'cookMinutes': ?cookMinutes,
     'difficulty': ?difficulty?.name,
     'sourceUrl': ?sourceUrl,
+    'creator': ?creator,
+    'importMethod': ?importMethod?.name,
+    'reviewedAt': ?reviewedAt?.toUtc().toIso8601String(),
     if (favourite) 'favourite': true,
     'revision': revision,
     'createdAt': createdAt.toUtc().toIso8601String(),

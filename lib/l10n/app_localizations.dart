@@ -1720,6 +1720,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep both'**
   String get keepBoth;
+
+  /// No description provided for @importOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from text, photo or subtitles'**
+  String get importOption;
+
+  /// No description provided for @importRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a recipe'**
+  String get importRecipe;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a recipe or a transcript, or take a photo of a recipe. This phone reads it; nothing is sent anywhere. You check everything before it is saved.'**
+  String get importIntro;
+
+  /// No description provided for @chooseSubtitles.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose subtitles'**
+  String get chooseSubtitles;
+
+  /// No description provided for @recipeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe or transcript'**
+  String get recipeText;
+
+  /// No description provided for @creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by (optional)'**
+  String get creator;
+
+  /// No description provided for @youtubeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the link is saved; the app does not open or watch the video. To use what is said in it: open the video in YouTube, choose \"Show transcript\" in the description, copy the text and paste it here.'**
+  String get youtubeHint;
+
+  /// No description provided for @importContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue and check'**
+  String get importContinue;
+
+  /// No description provided for @readingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the photo…'**
+  String get readingPhoto;
+
+  /// No description provided for @aiWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI on this phone is sorting the recipe. This can take a minute.'**
+  String get aiWorking;
+
+  /// No description provided for @oneMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment…'**
+  String get oneMoment;
+
+  /// No description provided for @photoNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be read. Type or paste the text instead.'**
+  String get photoNotRead;
+
+  /// No description provided for @noTextInPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No text was found in the photo. Try again with more light, from straight above.'**
+  String get noTextInPhoto;
+
+  /// No description provided for @notATextFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file cannot be read as text.'**
+  String get notATextFile;
+
+  /// No description provided for @nothingToImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a text or a link first.'**
+  String get nothingToImport;
+
+  /// No description provided for @tooLongForAi.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is too long for the AI on this phone, so the app read it without AI.'**
+  String get tooLongForAi;
+
+  /// No description provided for @aiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI could not read this, so the app read it without AI.'**
+  String get aiFailed;
+
+  /// No description provided for @chooseRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Which recipe?'**
+  String get chooseRecipe;
+
+  /// No description provided for @stopImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop importing?'**
+  String get stopImport;
+
+  /// No description provided for @stopImportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The text on this page is not kept.'**
+  String get stopImportMessage;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI on this phone'**
+  String get aiTitle;
+
+  /// No description provided for @aiUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the AI on this phone'**
+  String get aiUse;
+
+  /// No description provided for @aiUseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet. Can make mistakes.'**
+  String get aiUseHint;
+
+  /// No description provided for @aiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this phone. The app recognises headings, amounts and numbered steps instead.'**
+  String get aiUnavailable;
+
+  /// No description provided for @aiDownloadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available after a download by Android.'**
+  String get aiDownloadable;
+
+  /// No description provided for @aiDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Android is downloading the model…'**
+  String get aiDownloading;
+
+  /// No description provided for @aiAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use. Works without internet.'**
+  String get aiAvailable;
+
+  /// No description provided for @aiDownloadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the AI model?'**
+  String get aiDownloadTitle;
+
+  /// No description provided for @aiDownloadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Android downloads the model from Google. It can be large, so use Wi-Fi. After that it works without internet, and your recipes stay on this phone.'**
+  String get aiDownloadMessage;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @importPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can import text, photos and subtitles (SRT or VTT). They are read on this phone, and the app keeps no copy of the original. The app has no access to the internet.'**
+  String get importPrivacy;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the imported recipe'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare amounts, times and temperatures with the original. Nothing is saved to your recipes until you choose Save.'**
+  String get reviewMessage;
+
+  /// No description provided for @titleUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No title found'**
+  String get titleUnknown;
+
+  /// No description provided for @servingsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of portions unknown'**
+  String get servingsUnknown;
+
+  /// No description provided for @timesUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation and cooking time unknown'**
+  String get timesUnknown;
+
+  /// No description provided for @ingredientsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients found'**
+  String get ingredientsUnknown;
+
+  /// No description provided for @stepsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps found'**
+  String get stepsUnknown;
+
+  /// No description provided for @showSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the original text'**
+  String get showSource;
+
+  /// No description provided for @recipeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe {number}'**
+  String recipeNumber(int number);
+
+  /// No description provided for @amountsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount unknown: {names}'**
+  String amountsUnknown(String names);
+
+  /// No description provided for @stepsDoubtful.
+  ///
+  /// In en, this message translates to:
+  /// **'These steps mention a number that is not in the text: {steps}'**
+  String stepsDoubtful(String steps);
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/cooking/cooking_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/import/import_screen.dart';
 import '../features/library/library_screen.dart';
 import '../features/recipe/recipe_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -41,6 +42,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         // Keeps messages of earlier screens off the large buttons.
         builder: (context, state) =>
             const ScaffoldMessenger(child: CookingScreen()),
+      ),
+      GoRoute(
+        path: '/import',
+        builder: (context, state) =>
+            ImportScreen(shared: state.extra as String?),
       ),
       GoRoute(path: '/new', builder: (context, state) => const EditorScreen()),
       GoRoute(

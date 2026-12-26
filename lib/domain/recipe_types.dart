@@ -1,6 +1,9 @@
 // Stored by name in the database and in backups: renaming a value needs a
 // migration.
 
+/// How an imported recipe came into the app.
+enum ImportMethod { text, photo, transcript, link, localAi }
+
 enum RecipeStatus { draft, ready }
 
 enum Difficulty { easy, medium, hard }

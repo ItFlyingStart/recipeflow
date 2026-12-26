@@ -1005,4 +1005,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keepBoth => 'Keep both';
+
+  @override
+  String get importOption => 'Import from text, photo or subtitles';
+
+  @override
+  String get importRecipe => 'Import a recipe';
+
+  @override
+  String get importIntro =>
+      'Paste a recipe or a transcript, or take a photo of a recipe. This phone reads it; nothing is sent anywhere. You check everything before it is saved.';
+
+  @override
+  String get chooseSubtitles => 'Choose subtitles';
+
+  @override
+  String get recipeText => 'Recipe or transcript';
+
+  @override
+  String get creator => 'Made by (optional)';
+
+  @override
+  String get youtubeHint =>
+      'Only the link is saved; the app does not open or watch the video. To use what is said in it: open the video in YouTube, choose \"Show transcript\" in the description, copy the text and paste it here.';
+
+  @override
+  String get importContinue => 'Continue and check';
+
+  @override
+  String get readingPhoto => 'Reading the photo…';
+
+  @override
+  String get aiWorking =>
+      'The AI on this phone is sorting the recipe. This can take a minute.';
+
+  @override
+  String get oneMoment => 'One moment…';
+
+  @override
+  String get photoNotRead =>
+      'The photo could not be read. Type or paste the text instead.';
+
+  @override
+  String get noTextInPhoto =>
+      'No text was found in the photo. Try again with more light, from straight above.';
+
+  @override
+  String get notATextFile => 'This file cannot be read as text.';
+
+  @override
+  String get nothingToImport => 'Add a text or a link first.';
+
+  @override
+  String get tooLongForAi =>
+      'This text is too long for the AI on this phone, so the app read it without AI.';
+
+  @override
+  String get aiFailed =>
+      'The AI could not read this, so the app read it without AI.';
+
+  @override
+  String get chooseRecipe => 'Which recipe?';
+
+  @override
+  String get stopImport => 'Stop importing?';
+
+  @override
+  String get stopImportMessage => 'The text on this page is not kept.';
+
+  @override
+  String get aiTitle => 'AI on this phone';
+
+  @override
+  String get aiUse => 'Use the AI on this phone';
+
+  @override
+  String get aiUseHint => 'Works without internet. Can make mistakes.';
+
+  @override
+  String get aiUnavailable =>
+      'Not available on this phone. The app recognises headings, amounts and numbered steps instead.';
+
+  @override
+  String get aiDownloadable => 'Available after a download by Android.';
+
+  @override
+  String get aiDownloading => 'Android is downloading the model…';
+
+  @override
+  String get aiAvailable => 'Ready to use. Works without internet.';
+
+  @override
+  String get aiDownloadTitle => 'Download the AI model?';
+
+  @override
+  String get aiDownloadMessage =>
+      'Android downloads the model from Google. It can be large, so use Wi-Fi. After that it works without internet, and your recipes stay on this phone.';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get importPrivacy =>
+      'You can import text, photos and subtitles (SRT or VTT). They are read on this phone, and the app keeps no copy of the original. The app has no access to the internet.';
+
+  @override
+  String get reviewTitle => 'Check the imported recipe';
+
+  @override
+  String get reviewMessage =>
+      'Compare amounts, times and temperatures with the original. Nothing is saved to your recipes until you choose Save.';
+
+  @override
+  String get titleUnknown => 'No title found';
+
+  @override
+  String get servingsUnknown => 'Number of portions unknown';
+
+  @override
+  String get timesUnknown => 'Preparation and cooking time unknown';
+
+  @override
+  String get ingredientsUnknown => 'No ingredients found';
+
+  @override
+  String get stepsUnknown => 'No steps found';
+
+  @override
+  String get showSource => 'Show the original text';
+
+  @override
+  String recipeNumber(int number) {
+    return 'Recipe $number';
+  }
+
+  @override
+  String amountsUnknown(String names) {
+    return 'Amount unknown: $names';
+  }
+
+  @override
+  String stepsDoubtful(String steps) {
+    return 'These steps mention a number that is not in the text: $steps';
+  }
 }

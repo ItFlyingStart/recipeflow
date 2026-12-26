@@ -278,6 +278,8 @@ class _RecipeView extends StatelessWidget {
               if (recipe.category case final category?)
                 (categoryIcon(category), l10n.categoryName(category)),
               if (recipe.cuisine case final cuisine?) (Icons.public, cuisine),
+              if (recipe.creator case final creator?)
+                (Icons.person_outline, creator),
             ])
               _Fact(icon: icon, text: text),
           ],

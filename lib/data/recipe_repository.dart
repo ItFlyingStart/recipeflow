@@ -118,6 +118,9 @@ class RecipeRepository {
       cookMinutes: r.cookMinutes,
       difficulty: r.difficulty,
       sourceUrl: r.sourceUrl,
+      creator: r.creator,
+      importMethod: r.importMethod,
+      reviewedAt: r.reviewedAt,
       favourite: r.favourite,
       revision: r.revision,
       createdAt: r.createdAt,
@@ -183,6 +186,7 @@ class RecipeRepository {
       ..revision = (old?.revision ?? 0) + 1
       ..createdAt = old?.createdAt ?? now
       ..updatedAt = now
+      ..reviewedAt ??= recipe.importMethod == null ? null : now
       // May have changed on the details screen in the meantime.
       ..favourite = old?.favourite ?? recipe.favourite;
     await write(recipe);
@@ -210,6 +214,9 @@ class RecipeRepository {
             cookMinutes: Value(recipe.cookMinutes),
             difficulty: Value(recipe.difficulty),
             sourceUrl: Value(recipe.sourceUrl),
+            creator: Value(recipe.creator),
+            importMethod: Value(recipe.importMethod),
+            reviewedAt: Value(recipe.reviewedAt),
             favourite: Value(recipe.favourite),
             status: recipe.status,
             revision: Value(recipe.revision),

@@ -15,6 +15,7 @@ import '../../domain/links.dart';
 import '../../domain/quantity.dart';
 import '../../domain/recipe.dart';
 import '../../domain/recipe_types.dart';
+import '../import/import_review.dart';
 import 'media_editor.dart';
 import 'part_pages.dart';
 
@@ -72,11 +73,16 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     setState(() {
       _recipe = recipe;
       _missing = recipe == null;
-      _language = language;
+      // An imported text is checked in its own language.
+      _language = recipe?.needsReview ?? false
+          ? recipe!.originalLocale
+          : language;
       _changed = restored;
     });
     if (!restored) return;
-    context.showMessage(context.l10n.restoredDraft);
+    if (!recipe!.needsReview) {
+      context.showMessage(context.l10n.restoredDraft);
+    }
     await _recoverMedia();
   }
 
@@ -257,6 +263,16 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (recipe.needsReview) ImportReview(recipe: recipe),
+              if (widget.recipeId == null && !_changed)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: OutlinedButton.icon(
+                    onPressed: () => context.pushReplacement('/import'),
+                    icon: const Icon(Icons.content_paste_go),
+                    label: Text(l10n.importOption),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: Column(
@@ -495,6 +511,14 @@ class _Basics extends StatelessWidget {
                 : l10n.invalidUrl,
             onChanged: (text) => onChange(
               () => recipe.sourceUrl = text.trim().isEmpty ? null : text.trim(),
+            ),
+          ),
+          TextFormField(
+            initialValue: recipe.creator,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(labelText: l10n.creator),
+            onChanged: (text) => onChange(
+              () => recipe.creator = text.trim().isEmpty ? null : text.trim(),
             ),
           ),
         ],

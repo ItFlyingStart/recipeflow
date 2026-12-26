@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../domain/recipe_types.dart';
+import 'database.steps.dart';
 
 part 'database.g.dart';
 
@@ -19,6 +20,9 @@ class Recipes extends Table {
   IntColumn get cookMinutes => integer().nullable()();
   TextColumn get difficulty => textEnum<Difficulty>().nullable()();
   TextColumn get sourceUrl => text().nullable()();
+  TextColumn get creator => text().nullable()();
+  TextColumn get importMethod => textEnum<ImportMethod>().nullable()();
+  DateTimeColumn get reviewedAt => dateTime().nullable()();
   BoolColumn get favourite => boolean().withDefault(const Constant(false))();
   TextColumn get status => textEnum<RecipeStatus>()();
 
@@ -257,10 +261,18 @@ class AppDatabase extends _$AppDatabase {
   /// After changing a table, raise this, run `dart run drift_dev
   /// make-migrations` and add the upgrade step.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: stepByStep(
+      // Where an imported recipe comes from.
+      from1To2: (m, schema) async {
+        await m.addColumn(schema.recipes, schema.recipes.creator);
+        await m.addColumn(schema.recipes, schema.recipes.importMethod);
+        await m.addColumn(schema.recipes, schema.recipes.reviewedAt);
+      },
+    ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
 

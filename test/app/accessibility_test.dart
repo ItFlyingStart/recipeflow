@@ -232,6 +232,16 @@ void main() {
               navigator.pop();
               await tester.pumpAndSettle();
             }
+            unawaited(
+              router.push(
+                '/import',
+                extra: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+              ),
+            );
+            await tester.pumpAndSettle();
+            await checkAll('import');
+            await tapOn(tester, find.byType(FilledButton));
+            await checkAll('review');
             unawaited(router.push('/edit/$id'));
             await tester.pumpAndSettle();
             await checkAll('editor');

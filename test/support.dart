@@ -16,6 +16,7 @@ import 'package:recipeflow/domain/recipe.dart';
 import 'package:recipeflow/domain/recipe_types.dart';
 import 'package:recipeflow/services/backup_service.dart';
 import 'package:recipeflow/services/bell.dart';
+import 'package:recipeflow/services/import_device.dart';
 import 'package:recipeflow/services/media_picker.dart';
 import 'package:recipeflow/services/media_store.dart';
 import 'package:recipeflow/services/notifications.dart';
@@ -43,6 +44,7 @@ Future<void> pumpApp(
   MediaStore? mediaStore,
   MediaPicker? mediaPicker,
   BackupFiles? backupFiles,
+  ImportDevice? importDevice,
   List<Override> overrides = const [],
 }) async {
   if (tester.view.devicePixelRatio != 1) {
@@ -63,6 +65,9 @@ Future<void> pumpApp(
         mediaStoreProvider.overrideWithValue(mediaStore ?? FakeMediaStore()),
         mediaPickerProvider.overrideWithValue(mediaPicker ?? FakeMediaPicker()),
         backupFilesProvider.overrideWithValue(backupFiles ?? FakeBackupFiles()),
+        importDeviceProvider.overrideWithValue(
+          importDevice ?? FakeImportDevice(),
+        ),
         ...overrides,
       ],
       child: const RecipeFlowApp(),
@@ -167,6 +172,46 @@ class FakeBackupFiles implements BackupFiles {
     if (bytes == null) return false;
     target.writeAsBytesSync(bytes!);
     return true;
+  }
+}
+
+class FakeImportDevice implements ImportDevice {
+  FakeImportDevice({this.status = AiStatus.unavailable, this.shared});
+
+  AiStatus status;
+
+  /// What another app shared before this app started.
+  String? shared;
+  void Function(String text)? share;
+  String photoText = '';
+  String? fileText;
+
+  /// The answer of the model.
+  Future<String> Function(String prompt)? answer;
+  bool cancelled = false;
+
+  @override
+  Future<String> readPhoto(File photo) async => photoText;
+
+  @override
+  Future<String?> pickTextFile() async => fileText;
+
+  @override
+  Future<AiStatus> aiStatus() async => status;
+
+  @override
+  Future<void> downloadAi() async => status = AiStatus.available;
+
+  @override
+  Future<String> askAi(String prompt) => answer!(prompt);
+
+  @override
+  Future<void> cancelAi() async => cancelled = true;
+
+  @override
+  Future<void> listen(void Function(String text) onText) async {
+    share = onText;
+    if (shared case final text?) onText(text);
   }
 }
 

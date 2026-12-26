@@ -17,6 +17,7 @@ import '../domain/shopping.dart';
 import '../services/backup_service.dart';
 import '../services/bell.dart';
 import '../services/cooking_service.dart';
+import '../services/import_device.dart';
 import '../services/media_picker.dart';
 import '../services/media_store.dart';
 import '../services/notifications.dart';
@@ -101,6 +102,42 @@ final mediaStoreProvider = Provider<MediaStore>(
 );
 
 final mediaPickerProvider = Provider<MediaPicker>((ref) => DeviceMediaPicker());
+
+final importDeviceProvider = Provider<ImportDevice>(
+  (ref) => AndroidImportDevice(),
+);
+
+final aiStatusProvider = FutureProvider.autoDispose<AiStatus>(
+  (ref) => ref.watch(importDeviceProvider).aiStatus(),
+);
+
+/// The text behind the last import, to compare with while checking it. Kept in
+/// memory only: once the app closes, the text of others is gone.
+class ImportSource {
+  const ImportSource({
+    required this.recipeId,
+    required this.text,
+    this.doubtful = const {},
+  });
+
+  final String recipeId;
+  final String text;
+
+  /// Ids of steps with numbers that the text does not mention.
+  final Set<String> doubtful;
+}
+
+class ImportSourceNotifier extends Notifier<ImportSource?> {
+  @override
+  ImportSource? build() => null;
+
+  void set(ImportSource? source) => state = source;
+}
+
+final importSourceProvider =
+    NotifierProvider<ImportSourceNotifier, ImportSource?>(
+      ImportSourceNotifier.new,
+    );
 
 final backupServiceProvider = Provider<BackupService>(
   (ref) => BackupService(

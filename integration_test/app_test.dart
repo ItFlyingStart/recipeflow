@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show ImageByteFormat, PictureRecorder;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +10,9 @@ import 'package:recipeflow/app/app.dart';
 import 'package:recipeflow/app/providers.dart';
 import 'package:recipeflow/data/database.dart';
 import 'package:recipeflow/data/open_database.dart';
+import 'package:recipeflow/domain/import/recipe_text.dart';
 import 'package:recipeflow/services/backup_service.dart';
+import 'package:recipeflow/services/import_device.dart';
 import 'package:recipeflow/services/media_store.dart';
 
 /// Keeps the backup in a file instead of asking where to put it.
@@ -35,6 +38,34 @@ class _Files implements BackupFiles {
 /// touches the recipes of the user.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('the phone reads a photo and reports on its AI', (tester) async {
+    final photo = File(p.join(Directory.systemTemp.path, 'import_test.png'));
+    addTearDown(() => photo.deleteSync());
+    final recorder = PictureRecorder();
+    final canvas = Canvas(recorder)..drawColor(Colors.white, BlendMode.src);
+    TextPainter(
+        text: const TextSpan(
+          text: 'Ingredients\n200 g pasta\nMethod\nBoil the pasta.',
+          style: TextStyle(color: Colors.black, fontSize: 48),
+        ),
+        textDirection: TextDirection.ltr,
+      )
+      ..layout()
+      ..paint(canvas, const Offset(40, 40));
+    final image = await recorder.endRecording().toImage(800, 400);
+    final png = await image.toByteData(format: ImageByteFormat.png);
+    await photo.writeAsBytes(png!.buffer.asUint8List());
+
+    final device = AndroidImportDevice();
+    final recipe = readRecipes(
+      await device.readPhoto(photo),
+      language: 'en',
+    ).single;
+    expect(recipe.ingredients.single.quantity, 200);
+    expect(recipe.steps.single.instruction.en, 'Boil the pasta.');
+    expect(AiStatus.values, contains(await device.aiStatus()));
+  });
 
   testWidgets('create, cook, shop, back up, wipe and restore', (tester) async {
     final root = Directory.systemTemp.createTempSync('recipeflow');

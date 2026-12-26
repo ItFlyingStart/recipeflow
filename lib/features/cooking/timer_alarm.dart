@@ -8,7 +8,7 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 
 /// Shows finished timers above every screen, and opens the cooking screen when
-/// the user taps a notification.
+/// the user taps a notification. Also receives what other apps share.
 class TimerAlarm extends ConsumerStatefulWidget {
   const TimerAlarm({required this.child, super.key});
 
@@ -25,6 +25,7 @@ class _TimerAlarmState extends ConsumerState<TimerAlarm> {
   void initState() {
     super.initState();
     unawaited(ref.read(notificationsProvider).listen(_openCooking));
+    unawaited(ref.read(importDeviceProvider).listen(_openImport));
     unawaited(ref.read(startUpProvider)());
   }
 
@@ -32,6 +33,11 @@ class _TimerAlarmState extends ConsumerState<TimerAlarm> {
     if (!mounted) return;
     final router = ref.read(routerProvider);
     if (router.state.uri.path != '/cook') unawaited(router.push('/cook'));
+  }
+
+  void _openImport(String text) {
+    if (!mounted) return;
+    unawaited(ref.read(routerProvider).push('/import', extra: text));
   }
 
   @override

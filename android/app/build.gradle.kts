@@ -69,5 +69,8 @@ flutter {
 }
 
 dependencies {
+    // Both run on the device: reading text in photos, and Gemini Nano.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:genai-prompt:1.0.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }

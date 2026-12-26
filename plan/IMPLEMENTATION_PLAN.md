@@ -16,6 +16,8 @@ M1 to M6 are built. M7 is done as far as an emulator allows. Still open, on a re
 - [ ] A timer with the screen off, with battery saver on, and after a restart of the phone
 - [ ] Listen to the bell, and walk through the app with TalkBack
 - [ ] Save a backup to Google Drive and restore it
+- [ ] Import with the on-device AI, on a phone that has it (section 11)
+- [ ] Import from a photo of a real cookbook page
 - [ ] Scroll through a large library (1,000 recipes are only tested without a screen)
 
 The empty screens and category pictures were made with ComfyUI instead of Blender, with one style for the whole set.
@@ -114,6 +116,8 @@ Based on `05-Data.md`, with the changes from section 2:
 - **timers:** as specified, plus `notification_id`
 - **shopping_lists, shopping_items:** as specified, plus `position` and `recipe_id` (where an item came from)
 - **settings:** `key`, `value`
+
+Version 2 of the database adds `creator`, `import_method` and `reviewed_at` to **recipes**.
 
 Rules:
 
@@ -244,4 +248,24 @@ None of these block M1, except the first if real recipes are entered early.
 | Large videos make backups slow or fail | Stream everything; show size and progress; test with 500 MB in M5 |
 | Generated food pictures show wrong cooking | Check each by eye; leave out a step picture rather than show a wrong one |
 
-**Later, not in version 1:** importing recipes from websites, scanning from photos, voice guidance, translation and sync.
+**Later, not in version 1:** importing recipes from websites, speech in videos (section 11), voice guidance, translation and sync.
+
+## 11. Importing recipes
+
+Added after version 1 was built, from the second specification (`RecipeFlow-Native-Dart-Package`, documents 11 to 16).
+
+**What it does:** the user pastes a recipe or transcript, takes photos of a recipe, opens a subtitle file (SRT or VTT), or shares text or a link from another app. The app makes a first version, which opens in the editor with a list of what is still unknown and the original text next to it. Nothing is added to the recipes until the user saves.
+
+| Question | Decision |
+|---|---|
+| Fetching subtitles from YouTube | **Not built.** The two libraries in the specification were checked. One poses as an Android client to get around YouTube's protection; the other takes captions out of the web page. YouTube's terms allow neither, and the official API gives captions only to the owner of a video. It would also need internet permission. The user copies the transcript instead, and the app explains how |
+| Reading a text | Rules for English and Dutch: headings, amounts, numbered steps, times. This works on every phone |
+| AI | Gemini Nano through ML Kit, only on phones that have it, and only after asking to download it. It sorts the text; the app itself reads the amounts and times. A number that is not in the source is dropped or reported. If the AI fails, the rules take over |
+| Photos | ML Kit text recognition, included in the app (this makes the download about 15 MB larger). It reads Latin script only |
+| Internet permission | Still none. The ML Kit libraries ask for it to send statistics; the manifest removes it, and the check on GitHub guards that |
+| Transcripts without AI | Divided into steps, each with a link to its moment in the video. Ingredients are not guessed |
+| `import_jobs` table | Not needed: an import takes seconds, and its result is stored as a draft, which survives closing the app |
+| Original text | Kept in memory only, until the app closes. The link, the maker, the way of importing and the date of approval are stored |
+| Speech in local videos | Not built. The specification asks to evaluate this first; it needs a large speech model |
+
+**Checked on an emulator, with a release build in flight mode:** a photo of a printed Dutch recipe, a subtitle file, and links shared with the app closed and open. **Not checked:** the on-device AI, which emulators do not have, and photos of real cookbook pages. The app's handling of the AI's answers is tested with a stand-in.

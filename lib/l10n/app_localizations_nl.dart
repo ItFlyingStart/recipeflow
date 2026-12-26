@@ -1007,4 +1007,147 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get keepBoth => 'Allebei houden';
+
+  @override
+  String get importOption => 'Importeren uit tekst, foto of ondertiteling';
+
+  @override
+  String get importRecipe => 'Recept importeren';
+
+  @override
+  String get importIntro =>
+      'Plak een recept of een transcript, of maak een foto van een recept. Deze telefoon leest het; er wordt niets verstuurd. Je controleert alles voordat het wordt opgeslagen.';
+
+  @override
+  String get chooseSubtitles => 'Ondertiteling kiezen';
+
+  @override
+  String get recipeText => 'Recept of transcript';
+
+  @override
+  String get creator => 'Gemaakt door (optioneel)';
+
+  @override
+  String get youtubeHint =>
+      'Alleen de link wordt bewaard; de app opent of bekijkt de video niet. Wil je gebruiken wat er wordt gezegd? Open de video in YouTube, kies \"Transcript tonen\" in de beschrijving, kopieer de tekst en plak die hier.';
+
+  @override
+  String get importContinue => 'Verder en controleren';
+
+  @override
+  String get readingPhoto => 'De foto wordt gelezen…';
+
+  @override
+  String get aiWorking =>
+      'De AI op deze telefoon zet het recept op een rij. Dit kan een minuut duren.';
+
+  @override
+  String get oneMoment => 'Een ogenblik…';
+
+  @override
+  String get photoNotRead =>
+      'De foto kon niet worden gelezen. Typ of plak de tekst.';
+
+  @override
+  String get noTextInPhoto =>
+      'Er is geen tekst gevonden in de foto. Probeer het opnieuw met meer licht, recht van boven.';
+
+  @override
+  String get notATextFile => 'Dit bestand kan niet als tekst worden gelezen.';
+
+  @override
+  String get nothingToImport => 'Voeg eerst een tekst of een link toe.';
+
+  @override
+  String get tooLongForAi =>
+      'Deze tekst is te lang voor de AI op deze telefoon. De app heeft hem zonder AI gelezen.';
+
+  @override
+  String get aiFailed =>
+      'De AI kon dit niet lezen. De app heeft het zonder AI gelezen.';
+
+  @override
+  String get chooseRecipe => 'Welk recept?';
+
+  @override
+  String get stopImport => 'Stoppen met importeren?';
+
+  @override
+  String get stopImportMessage => 'De tekst op deze pagina wordt niet bewaard.';
+
+  @override
+  String get aiTitle => 'AI op deze telefoon';
+
+  @override
+  String get aiUse => 'AI op deze telefoon gebruiken';
+
+  @override
+  String get aiUseHint => 'Werkt zonder internet. Kan fouten maken.';
+
+  @override
+  String get aiUnavailable =>
+      'Niet beschikbaar op deze telefoon. De app herkent in plaats daarvan kopjes, hoeveelheden en genummerde stappen.';
+
+  @override
+  String get aiDownloadable => 'Beschikbaar na een download door Android.';
+
+  @override
+  String get aiDownloading => 'Android downloadt het model…';
+
+  @override
+  String get aiAvailable => 'Klaar voor gebruik. Werkt zonder internet.';
+
+  @override
+  String get aiDownloadTitle => 'AI-model downloaden?';
+
+  @override
+  String get aiDownloadMessage =>
+      'Android downloadt het model van Google. Het kan groot zijn, dus gebruik wifi. Daarna werkt het zonder internet, en blijven je recepten op deze telefoon.';
+
+  @override
+  String get download => 'Downloaden';
+
+  @override
+  String get importPrivacy =>
+      'Je kunt tekst, foto\'s en ondertiteling (SRT of VTT) importeren. Ze worden op deze telefoon gelezen, en de app bewaart geen kopie van het origineel. De app heeft geen toegang tot internet.';
+
+  @override
+  String get reviewTitle => 'Controleer het geïmporteerde recept';
+
+  @override
+  String get reviewMessage =>
+      'Vergelijk hoeveelheden, tijden en temperaturen met het origineel. Er komt niets bij je recepten totdat je Opslaan kiest.';
+
+  @override
+  String get titleUnknown => 'Geen titel gevonden';
+
+  @override
+  String get servingsUnknown => 'Aantal porties onbekend';
+
+  @override
+  String get timesUnknown => 'Voorbereidings- en kooktijd onbekend';
+
+  @override
+  String get ingredientsUnknown => 'Geen ingrediënten gevonden';
+
+  @override
+  String get stepsUnknown => 'Geen stappen gevonden';
+
+  @override
+  String get showSource => 'Oorspronkelijke tekst tonen';
+
+  @override
+  String recipeNumber(int number) {
+    return 'Recept $number';
+  }
+
+  @override
+  String amountsUnknown(String names) {
+    return 'Hoeveelheid onbekend: $names';
+  }
+
+  @override
+  String stepsDoubtful(String steps) {
+    return 'Deze stappen noemen een getal dat niet in de tekst staat: $steps';
+  }
 }
